@@ -1,13 +1,13 @@
 {
- "updated": "2026-11-27T19:31:42Z",
+ "updated": "2026-11-28T18:17:50Z",
  "items": [
   {
    "section": "privacy",
-   "title": "HHS Finalizes Major HIPAA Privacy Rule Changes: What Covered Entities And Business Associates Need To Know",
-   "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQZWt5dFpGdWw3ckFFWW1IVlVPMW1sZkNCZ092NjFJRHRNc0RlTWpxd2dlSHJ4MkRReUU3NDZPS3loTlVpNGstZDdEMnRkSzVYNlh4UUZ6LTU5NUlDMUF1cE5HbWRxanpqQ09BOGJSaDJ5V2hmSTctX01zQTViaWJub1dfSm9vMXd6bGlyQ2lUaHMwa0VnV1BsVTMwZF8xb0REUlNKN1ZEdnY5bnlvcWx3dzlXLWM3QjlUSHQ4S2lna1RmSm9pMWxDWVRUVlFsN3dFME9MdmNGSGNTRmtYYUlER2FfdHRmTmpBYzNXc1JMU2tKSWJlUWxqeGZMTDJ4NXdMVnoxMnVPMThWT1YtTzEw?oc=5",
-   "source": "Legal 500",
-   "date": "2026-11-27T16:39:17Z",
-   "feed": "privacy-news"
+   "title": "Data Reporting Requirements for Certain Event Contracts",
+   "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24209/data-reporting-requirements-for-certain-event-contracts",
+   "source": "Federal Register",
+   "date": "2026-11-30T00:00:00Z",
+   "feed": "fr-privacy"
   },
   {
    "section": "privacy",
@@ -27,6 +27,14 @@
   },
   {
    "section": "privacy",
+   "title": "New HIPAA Privacy Rule Halves Response Time For Patient Records Requests",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVm52NThhVU1ja1RrNnJYMXpNZEZ2UWN2ODR6OS1rZGlRYmtBUjloc19PZkRLZHFHUmxCcElMcVpQWDhWcFJPVThzbWlCZEVteGRoLW01Rjh1UnVIZkU5ZGVuem5QLWkwOEtmN3ZReTdmbTRGQk9wWXdwTm41R1p4Q2pfUWRibjQ1aGUtTnNfQnpFSVdzNGlrVzgxNjI5Qk44akxrNTJ0eHhtdkJNcDY5dkx0d1h4dFpJd1pIYWV6R2hCR3FteUl6cnJrVDZ3b3ktd1BQbE9pdE5jNWlC?oc=5",
+   "source": "Legal 500",
+   "date": "2026-11-27T10:08:14Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
    "title": "New York Attorney General Establishes First-of-its-Kind AI Enforcement Unit",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRW5Uc0RySHRnb2ZfU3c4bEJidmxjRk1ZendaOXFQaW9pMzIxdWJsRC1oSHByQXpCUjVscXN2NlNIMlU3aTRuMGdUcGJ4RmxfcFNNMGlYTGFLOVQxOVM1d0tFYXJZWFIwZnBKQ3MxdDlhUEhlWl9DSTc4Q0lvLTZnNXFLeHBZMVdZRUEtYlo0OTZJZzZMNVRZX09CQ2FBa1Z4RERqNmdLQmR1blBPOGpXUU5UQnR3Yk4xcVB4R2dvbjkyN1hLQ21EYXIybDhkbThx?oc=5",
    "source": "Legal 500",
@@ -43,16 +51,16 @@
   },
   {
    "section": "privacy",
-   "title": "New HIPAA Privacy Rule Update Shortens Record Access Deadlines, Impacts BAAs",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQYWVyZHdNUFFwVDJGYzBmb1RZc0VxQjdHV0tuUURNMEZGTkZjYWUyNWEyc2NhY3F4RjA0U1U0NGtPQ3ZoR2dMODVvQVlRRm05ZXpSQlRsTjZmdWtKRU16ZndHY2V6Nk0xUTdkYTdZRVRmcVdBbHNxN0pvWUk3T1Mwc3pSeWt1d3Z4MTlVbnMxUzB4cEV1OUtpZnpOTmN2VU9NRmxUV01sVXozczJtaVVFTnZYVV9hYnBhekxwX2ViRzBHRVZxcUd3cFhvSFZYUmd2UEktZm1iU1NGQ1hYYUJsUlRoV3JoY0ZWTk5Od1ZUNEdtZU1tb2c?oc=5",
+   "title": "OCR Finalizes HIPAA Privacy Rule Changes: What Providers, Plans, And Business Associates Need To Know",
+   "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPLTVXLTRoT3M3UUdXbVY5ZHNPcDVjOXZESEpNMkdoR21GMWFjQ3Vqb2w0YWdZNTNqZmlrMWJiVzQyTXRiOTY1NWUxTkhFOGNyWGI3ZGVlZnFPUTN1a1k3X0JKWlNDRlFjWkZkaGRNeVJsNUxscTVEaVhaMUsyZjFaeW9iU1lYUmtKT2Q0V2NJckVxNlhFY3o2eGlDbVA3OExlQ1haYk55LWVzcTVvMEdPNVZGdWpNbXZNLXhmTXVkbmxYM2tmUEY5eG5uMUtiTWRXTDYyZHFOTlkzT0JhOTZQS0pxTVNCVnZVNF9QMlUtS0xRa2dob2hZRVduLS1GdWtQbWxUNjQyMmJ5QzRfY3dhVklUcEI?oc=5",
    "source": "Legal 500",
    "date": "2026-11-27T08:56:33Z",
    "feed": "privacy-news"
   },
   {
    "section": "privacy",
-   "title": "OCR Finalizes HIPAA Privacy Rule Changes: What Providers, Plans, And Business Associates Need To Know",
-   "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPLTVXLTRoT3M3UUdXbVY5ZHNPcDVjOXZESEpNMkdoR21GMWFjQ3Vqb2w0YWdZNTNqZmlrMWJiVzQyTXRiOTY1NWUxTkhFOGNyWGI3ZGVlZnFPUTN1a1k3X0JKWlNDRlFjWkZkaGRNeVJsNUxscTVEaVhaMUsyZjFaeW9iU1lYUmtKT2Q0V2NJckVxNlhFY3o2eGlDbVA3OExlQ1haYk55LWVzcTVvMEdPNVZGdWpNbXZNLXhmTXVkbmxYM2tmUEY5eG5uMUtiTWRXTDYyZHFOTlkzT0JhOTZQS0pxTVNCVnZVNF9QMlUtS0xRa2dob2hZRVduLS1GdWtQbWxUNjQyMmJ5QzRfY3dhVklUcEI?oc=5",
+   "title": "New HIPAA Privacy Rule Update Shortens Record Access Deadlines, Impacts BAAs",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQYWVyZHdNUFFwVDJGYzBmb1RZc0VxQjdHV0tuUURNMEZGTkZjYWUyNWEyc2NhY3F4RjA0U1U0NGtPQ3ZoR2dMODVvQVlRRm05ZXpSQlRsTjZmdWtKRU16ZndHY2V6Nk0xUTdkYTdZRVRmcVdBbHNxN0pvWUk3T1Mwc3pSeWt1d3Z4MTlVbnMxUzB4cEV1OUtpZnpOTmN2VU9NRmxUV01sVXozczJtaVVFTnZYVV9hYnBhekxwX2ViRzBHRVZxcUd3cFhvSFZYUmd2UEktZm1iU1NGQ1hYYUJsUlRoV3JoY0ZWTk5Od1ZUNEdtZU1tb2c?oc=5",
    "source": "Legal 500",
    "date": "2026-11-27T08:56:33Z",
    "feed": "privacy-news"
@@ -83,18 +91,18 @@
   },
   {
    "section": "privacy",
-   "title": "Data Commissioner nominee pledges tougher privacy enforcement, proposes camera-free church zones",
-   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPQ29uaHVJck1CM29fVWJfZndrT3hsYmhORGhEdFhNTC1OTFRmRHJ0Vl9HZEVwb2F1TnVybTZVd3M3T0hkeVZIQVh2WGFSR2ZQTkRZLVdHUmEyWHc1MldJUGVJZm9JMWtpaURRUVpwekRiSmhHc3JfbEoyTy16a3FCTW45RzNaQVF1eEM5b0lGVDlRZGs3R1E3T2JrWUptenJJUmM3T1ZfbDhjdVdGZTdYdXljc19oWHRFOGo1YUpzZ2RHYXdzUGE5SGNNcTFCSHFzRlNKYnBPOU5UcUFsYXFCMWN5ZFkyTVRhdWNN?oc=5",
-   "source": "The Standard",
-   "date": "2026-11-26T18:09:37Z",
+   "title": "Claude User Claims Anthropic Violated Illinois Biometric Privacy Law 11/19/2026",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOXBSMGx4MTVDMGdfV25Ea2h1bGJvTmgwX1RVTm9RbjVIekNjZDViejV1WkZuLV94Um85YWFRTnNKQ0lJdnZfZXN1bVlfRzJvRTRBSF9OdkQwZmFtaXZHeDhQSjhzZk13MWpmOEk1R2ZpcVktMWt1VThjYks1UnkxUTlyVDlIcjlEeWdxNXNuNnFxVWpBRU1rMEdGSWZIallzYXpJS0cxTDJibkNod3c?oc=5",
+   "source": "MediaPost",
+   "date": "2026-11-26T18:43:19Z",
    "feed": "privacy-news"
   },
   {
    "section": "privacy",
-   "title": "Cardiology Associates of Mobile and Teklinks Pay $1.25M to Settle Data Breach Lawsuit",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZW1yYk52V2RmcDhJLTkwN3ZzbFlQRExod29sNndSYWVmakN1SnFFMVRaWGYzT29NSjllWVNPS1ltY2s5cDRkTlAzN2VSVWFTREdLb2pfdUMtWnpib0tPNTl6X21SWmZHQll4YUJXSm9RZjJVZ1kzOW9tUmJvbDFQbHFaTkoxMTZxUm9VaDg3MjlKYURH?oc=5",
-   "source": "The HIPAA Journal",
-   "date": "2026-11-26T11:39:54Z",
+   "title": "Data Commissioner nominee pledges tougher privacy enforcement, proposes camera-free church zones",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPQ29uaHVJck1CM29fVWJfZndrT3hsYmhORGhEdFhNTC1OTFRmRHJ0Vl9HZEVwb2F1TnVybTZVd3M3T0hkeVZIQVh2WGFSR2ZQTkRZLVdHUmEyWHc1MldJUGVJZm9JMWtpaURRUVpwekRiSmhHc3JfbEoyTy16a3FCTW45RzNaQVF1eEM5b0lGVDlRZGs3R1E3T2JrWUptenJJUmM3T1ZfbDhjdVdGZTdYdXljc19oWHRFOGo1YUpzZ2RHYXdzUGE5SGNNcTFCSHFzRlNKYnBPOU5UcUFsYXFCMWN5ZFkyTVRhdWNN?oc=5",
+   "source": "The Standard",
+   "date": "2026-11-26T18:09:37Z",
    "feed": "privacy-news"
   },
   {
@@ -691,14 +699,6 @@
   },
   {
    "section": "privacy",
-   "title": "Supplemental Nutrition Assistance Program: Electronic Benefits Transfer Card Security Measures",
-   "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21658/supplemental-nutrition-assistance-program-electronic-benefits-transfer-card-security-measures",
-   "source": "Federal Register",
-   "date": "2026-10-23T00:00:00Z",
-   "feed": "fr-privacy"
-  },
-  {
-   "section": "privacy",
    "title": "A Comparison of the EU Cloud and AI Development Act Requirements Against the U.S. FOCI Regime and FedRAMP",
    "url": "https://www.insideprivacy.com/cloud-computing/a-comparison-of-the-eu-cloud-and-ai-development-act-requirementsagainst-the-u-s-foci-regime-and-fedramp/",
    "source": "Inside Privacy (Covington)",
@@ -1023,7 +1023,7 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (36)",
+  "privacy-news": "ok (40)",
   "cg-president": "ok (5)",
   "govtrack-enacted": "ok (20)",
   "govtrack-bills": "error: HTTP 404 (kept 0)",
