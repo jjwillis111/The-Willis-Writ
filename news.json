@@ -1,6 +1,78 @@
 {
- "updated": "2026-11-29T18:44:33Z",
+ "updated": "2026-11-30T23:27:53Z",
  "items": [
+  {
+   "section": "privacy",
+   "title": "HHS releases updated HIPAA guidance: What to know",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRmZnbVk3dzZsZ1pLekxLOFZqS29nMWpxRGstTGpJUnZ4OGM0bnliVkhPZFB0X19UR0UyeXBLQ3dRWlJrcnVWa3REUkFkbGN6WXVUS0E1cXhiVmR1YlZ0RzdEX1cyekp4d2NXMTVDUGlRdjF2U0IwQUI5a1RVaTdtVHJjOFdMeHlZU0NHLTNiRlhMQjRleUE?oc=5",
+   "source": "Association of Health Care Journalists",
+   "date": "2026-11-30T22:36:56Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "OCR Updates HIPAA Privacy Rule: 5 Key Takeaways for Covered Entities",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTkludmZCd3RQUVFMWk1jYU1fOVhwNWw2Q2R6LVItQ2NGR1BsaXgxQlQ4VEtDb19kS00tZ1ZpVW1uUmFBZHZydDdzbFd5d2FxUmJGb0F3QUV5MktxaEV3eFRQSU9nVF9TTDJ5eGF3NGNZUklhLXpJSzBtV29iVDJ2ZXhEZWxQT3ZEb3podWd4em90akhCczhVR2E3UDjSAaIBQVVfeXFMT0M5eEdkNzRhUnVndTNVSGtJOXQxOFJMOHo3clBSOWNyV0lqU2RaV1k2UUFUWDE3MFNzMWt2RHAzU1hEczZHYmtZUWdmbW4xOTlDY01rOVdSZU5jMVVNSWZXMGFvckgzRDhaa2FmeHB5cFVvRzBLalVIX1RsVUN3aXRGTEU0OWZYeWxMZlNDMmxYS29POHRKeDJSZ0FiRV9zV09n?oc=5",
+   "source": "The National Law Review",
+   "date": "2026-11-30T19:13:02Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "HHS Finalizes HIPAA Privacy Rule Changes: What Covered Entities and Business Associates Need to Know",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbFBWUzdtc1U1OFM3UDJuTEs3RHZPTDhiR1BXVGRQclZDQ0NQNEdoakZhcUdVX3RpTUtKbDU1WUY5UjVqeUNDaXhiN1dYS2l1YzZkYmlSM041eXBCRm91V1VHM3F4MlRfbmZ2OGtUcEpJM0lvZVpsVXdVMlBrdFFtOG4tNTh3clpOTEdtaFlSLW9sT1hwd2VDOFQ5V2daYk1aTzZpdlRETXBiOFo4Mm8wamZjQWMxTFZzbWtZRGQ4VGxONmVFQWRZX2pxdWxzYXRXakE?oc=5",
+   "source": "Spencer Fane",
+   "date": "2026-11-30T17:31:08Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "The ADM moment: Why privacy law, not AI law, will govern AI agents",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQ3ZkWGY3OVpSRWpRc21aOUN6SEhmUmRaa245S2Z5aEZpcVpXaEJiWUNqblVPZ3RNM2p3SUVoczMzTGlRLTlqeGhRd3hjc2prVFR0eTJqcE5pWEIwN1JRcHBsMGtFRjV5WHFzUE5qbGRldTE3aG1JNkZod2MzdXN4dURub2JpNElaUnVSaEtKd0Y?oc=5",
+   "source": "IAPP",
+   "date": "2026-11-30T16:21:10Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "scotus",
+   "title": "The major questions doctrine’s mistaken premise",
+   "url": "https://www.scotusblog.com/2026/11/the-major-questions-doctrines-mistaken-premise/",
+   "source": "SCOTUSblog",
+   "date": "2026-11-30T15:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "Court to hear major gun-rights case on whether AR-15s and similar semiautomatic rifles can be banned",
+   "url": "https://www.scotusblog.com/2026/11/court-to-hear-major-gun-rights-case-on-whether-ar-15s-and-similar-semiautomatic-rifles-can-be-ba/",
+   "source": "SCOTUSblog",
+   "date": "2026-11-30T14:30:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "The December oral argument session begins",
+   "url": "https://www.scotusblog.com/2026/11/the-december-oral-argument-session-begins/",
+   "source": "SCOTUSblog",
+   "date": "2026-11-30T14:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "GoodRx settles data privacy suit for $32 million. Here's who's eligible for payment",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOajZtbmlWcjA1WmhYTllFWlVhTkNoVk5hdjNOREdMUlJGRExIeS1VT3pycVVXTjk0RlpFQTlfeEJzNTBPbHM2cWs2akFvRGxjbnJBS1NtME1CSjZOYlN0U29BY0libk9acmtfOWM2Q0ZmSEpEdVNod3RWTVhLZEJuUGRrLUIzN0VoTHBlYmRObUV6STJTQWJJSWk2MDBxb2hzV2NwcEVpYUJ5djZ3WllVUUhad3lKS3RXRHFldnNyMUd5TklrX3ZJdDhhNmp4NXFKRjMzVFFLT29Vc2JrNW5ielNnVTgzLWc?oc=5",
+   "source": "WTHR",
+   "date": "2026-11-30T11:21:00Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "HIPAA’s New Privacy Rule: Faster Access, Fewer Signatures and the Long Road to Patient Control",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNV3JGNTYzTktfLXlmMTgtejNUcFlTbm5ZY29XZnNBM2FZeGtZVklxQXpkbXdqMUtlci1iWTB4T0pOZ3k4TWVqejVVSENGSmI4Q2FIcHdKU3pnTFhsMWFsNElyMTVRMkMxMjhkV2NZWkdmMFBMNVhocXp4cGNwQ1k4RWNJdndlU2dXZ0t0QmhFQXhkcDZIbm5wazJzcmdSSlpmWEs2cWlSbUg0SzdUUFkyMzA0NjhfOExKUjBTMVpDWEhEaTVROVdzVjln?oc=5",
+   "source": "Security Boulevard",
+   "date": "2026-11-30T08:00:19Z",
+   "feed": "privacy-news"
+  },
   {
    "section": "privacy",
    "title": "Data Reporting Requirements for Certain Event Contracts",
@@ -8,6 +80,14 @@
    "source": "Federal Register",
    "date": "2026-11-30T00:00:00Z",
    "feed": "fr-privacy"
+  },
+  {
+   "section": "privacy",
+   "title": "Meta faces Dutch sales ban if it says camera glasses can't meet privacy law",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdXYyVlpsaFF5M0lWQUh0QTZaTjB1Vy10bmkyT1RhN3hwaDhJVlFkYmg4MndQS2xhWl85RjZzcnJnT05jWWlObmNJTmM0T1RZTVV6ZmR5T0J6ci1IQ3Y5ZVJ3QXJ0bEFFTzhjWnAwTHJLaE1rWGpDakd5a29ISnljZnVVbk5Bd283RDF2NW5IVE9rNGZKMU5j?oc=5",
+   "source": "PPC Land",
+   "date": "2026-11-29T19:30:45Z",
+   "feed": "privacy-news"
   },
   {
    "section": "privacy",
@@ -22,71 +102,15 @@
    "title": "HIPAA Privacy Rule Updated to Expand Patient Access, Cut Red Tape",
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5CUU11Q1VfOHhMNl9oRWRpNDRvWjcySzluT0k4SlJNZEpRdlVLSmhOWnNzdDk0eHVKVWhRd25CTUk4aUh3bk95QXJkbWo4ZnZFVVJfMkg3U3I0QVZxelpUTm1fVjREREE4emF2NWNSNUowNXF2dUhfbXJJeTVwUQ?oc=5",
    "source": "Legis1",
-   "date": "2026-11-29T15:09:13Z",
+   "date": "2026-11-29T15:09:15Z",
    "feed": "privacy-news"
   },
   {
    "section": "privacy",
-   "title": "GoodRx settles data privacy suit for $32 million. Here's who's eligible for payment",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNQzJIUkJ5dnJ6ejQ0bFliUGdLS3I3cFB2SE1uUVROY0JrWGpaUDcwNy1sdWNzdDhXQmZCRDNqNVdYOFVRWV9iT09XdFQydTlBX05zMk5NdWUyUXgwSGdzOS1QOTM5OU5LXzdoMFBURHFET20weEktRnBkQlZCeWUwam9FMFhxR3VyUHNPUVBwWDZpT015dWYxcmlkUzZlMzRsS0NmeGswblRpZ094ZGkzTGowYVl3Z2ZPNGxpUnR3WnJ6NEI2cnFjTGFGSGhyUjEyaTlGdnU5MA?oc=5",
-   "source": "9News",
-   "date": "2026-11-29T02:46:00Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "GoodRx settles data privacy suit for $32 million. Here's who's eligible for payment | wcnc.com",
-   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE05dHNGSUJQQTFmSFZ5ejYtRzhiTWpZZEJVRnZKcm1xdWhmMF8zdTdtRjAtWW44MFd5YzVr?oc=5",
-   "source": "Howl.Link",
-   "date": "2026-11-29T02:46:00Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Global Privacy Assembly affirms AI agents must follow existing privacy law",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdDF1bzBRWGNXckFzSDAyU0gwN213andiSHNVZDd0Q0prT0swVWRMOVR1MElxZGNuQnZiUTNnaGtWenRxS2lZTkMxN09Ua2M5WF9FXzU0OXFPcklWMEU4dFB6UllzUDVxUGdRaHdLaEx3NmtJeVBWajRVUllOTlpfR1RoZER6c3hWN0dZWllyemdTVnQ0QkVaLUZCMjB0NzU1YXJnMTdiQm9rcngy?oc=5",
-   "source": "Superpower Daily",
-   "date": "2026-11-29T00:49:00Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Tezuka and Song sign Japan-Korea pact to share privacy enforcement records",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPa3h0WkxrV19PblJmS2I5bkVkVHNkYnc2cUJuTnNsNU02OFktSlV0M0tQT05KS0lNYm13MklCQVZVczlpd1d3LVJPaG1uTjFiN2lYeFJrazg5SjNWMFh2cDQ5NDUta0M5UXRjQlhBc3hYSEx0RW0xYmZFb0xIUHQtZVBEU19pd2E2SllubzNkMU5sZ215R1Jv?oc=5",
-   "source": "PPC Land",
-   "date": "2026-11-28T22:36:56Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Global Privacy Assembly tells AI agent makers privacy law already applies",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZ0tiUllZMnFjTjE4MUl4XzdFTUdaVi1ScXpldU9kTTZDd2xxV28wUnN0NzgyYXRqX04xajlmQkh1X3ctR2ZXVE5jY2RVM21Hb2FySmxJLTI5RDItMHdmWlU0RUNaWlhuOGhCZDF0ZnpvVkwzeUI1VXVkU0o3ZF9wNjE3WHpPTU54RDNJX0tKMkFrNV93akE?oc=5",
-   "source": "PPC Land",
-   "date": "2026-11-28T21:35:45Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Dr Drew rejects public inquiry into J.N.F. deaths, calls for medical privacy law",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeWctU1V5UHlmbU9wcURjWTlhV0FQTnRWMDduWnhwdUI2SFIyd2JQNjZEcmpWN2pmQ0NMZTNMTXRIUmZYWVJaUFZBMVp0aktfcW0td3JDYXVnRENPSDR1LVRlRUtJVjVveFFBbTN6bF9LV3BLbjRxZU5lMnpkV19zVDh0SWhtVkNsYkUycjRTWUZrb2RlNk5QdFpQV3R3dmtvTWFVVzNra05ZUHpp?oc=5",
-   "source": "Winn FM",
-   "date": "2026-11-28T15:30:17Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "HHS Finalizes Major HIPAA Privacy Rule Changes: What Covered Entities And Business Associates Need To Know",
-   "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQZWt5dFpGdWw3ckFFWW1IVlVPMW1sZkNCZ092NjFJRHRNc0RlTWpxd2dlSHJ4MkRReUU3NDZPS3loTlVpNGstZDdEMnRkSzVYNlh4UUZ6LTU5NUlDMUF1cE5HbWRxanpqQ09BOGJSaDJ5V2hmSTctX01zQTViaWJub1dfSm9vMXd6bGlyQ2lUaHMwa0VnV1BsVTMwZF8xb0REUlNKN1ZEdnY5bnlvcWx3dzlXLWM3QjlUSHQ4S2lna1RmSm9pMWxDWVRUVlFsN3dFME9MdmNGSGNTRmtYYUlER2FfdHRmTmpBYzNXc1JMU2tKSWJlUWxqeGZMTDJ4NXdMVnoxMnVPMThWT1YtTzEw?oc=5",
-   "source": "Legal 500",
-   "date": "2026-11-27T16:39:17Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "DPC intensifies efforts to strengthen data privacy enforcement - Executive Director",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZXM5UWRnOXluZm9feFVIdVdySmc5aGx6TUMzNFNMOG5sX19kd2ZhYnVSOW1nTUtKMjN2SVpnUnBveGh3SG9wcjAwZW9Zb1RyNFZrakRwcVlrdkxCdXE5bjdfX3dBajN0d1kzaEV6cDVfbE9WSlZqX19hY0xfZm1HOUN1UjgzT3NGYlJiSDdURGttc1pJOUd1WHNPUdIBmwFBVV95cUxPZXM5UWRnOXluZm9feFVIdVdySmc5aGx6TUMzNFNMOG5sX19kd2ZhYnVSOW1nTUtKMjN2SVpnUnBveGh3SG9wcjAwZW9Zb1RyNFZrakRwcVlrdkxCdXE5bjdfX3dBajN0d1kzaEV6cDVfbE9WSlZqX19hY0xfZm1HOUN1UjgzT3NGYlJiSDdURGttc1pJOUd1WHNPUQ?oc=5",
-   "source": "Modern Ghana",
-   "date": "2026-11-27T14:38:00Z",
+   "title": "Better Late Than Never: My Take on the HIPAA Privacy Rule Final Rule",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBfUW1jV0hCMXdOQ1pNMTdkOVZGd2JGOFIwV2E1MzZGaThGaEpZYUxPMFFsSVNRMkdzaHdwR2tnVXZ0YnFXbGRrVVdIX21lb3pPejJaTFgwWGJEcmREeU0tbEZ5U2VNMTM2Z1FxMGIyc2pzcXo4?oc=5",
+   "source": "The HIPAA Journal",
+   "date": "2026-11-29T08:00:00Z",
    "feed": "privacy-news"
   },
   {
@@ -240,30 +264,6 @@
    "source": "Federal Register",
    "date": "2026-11-24T00:00:00Z",
    "feed": "fr-sec"
-  },
-  {
-   "section": "scotus",
-   "title": "The Second Amendment and an \"unusually dangerous\" approach to dicta",
-   "url": "https://www.scotusblog.com/2026/11/the-second-amendment-and-an-unusually-dangerous-approach-to-dicta/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-23T15:30:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "Justice Ketanji Brown Jackson and the arc of the law",
-   "url": "https://www.scotusblog.com/2026/11/justice-ketanji-brown-jackson-and-the-arc-of-the-law/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-23T15:00:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "The Supreme Court and profanity",
-   "url": "https://www.scotusblog.com/2026/11/the-supreme-court-and-profanity/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-23T14:30:00Z",
-   "feed": "scotusblog"
   },
   {
    "section": "congress",
@@ -1023,7 +1023,7 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (40)",
+  "privacy-news": "ok (21)",
   "cg-president": "ok (5)",
   "govtrack-enacted": "ok (20)",
   "govtrack-bills": "error: HTTP 404 (kept 0)",
