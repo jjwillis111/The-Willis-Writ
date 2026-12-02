@@ -1,37 +1,149 @@
 {
- "updated": "2026-11-30T23:27:53Z",
+ "updated": "2026-12-02T08:05:00Z",
  "items": [
   {
    "section": "privacy",
-   "title": "HHS releases updated HIPAA guidance: What to know",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRmZnbVk3dzZsZ1pLekxLOFZqS29nMWpxRGstTGpJUnZ4OGM0bnliVkhPZFB0X19UR0UyeXBLQ3dRWlJrcnVWa3REUkFkbGN6WXVUS0E1cXhiVmR1YlZ0RzdEX1cyekp4d2NXMTVDUGlRdjF2U0IwQUI5a1RVaTdtVHJjOFdMeHlZU0NHLTNiRlhMQjRleUE?oc=5",
-   "source": "Association of Health Care Journalists",
-   "date": "2026-11-30T22:36:56Z",
+   "title": "Utah attorney general challenges DEA's cannabis regulations",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONkVpLWpEdzNGS3phRXQyd0Z1LW56c3VBRlAzTXZMUnk5UExNNDVoenBLNkxZR0h0ZlpJNjBtZWI2X2NyWVdNcHhxU1hPTnV6eG9EUVloSlgwNTNuZlA4R3hJUkJlU0lfdEJCcVJKOTlST2lYbWkzZmYyMmxmS1FyVXZuc0FSQUVHYmRjT2dnSGFJeFRXY3pwSnhYTQ?oc=5",
+   "source": "KSL News",
+   "date": "2026-12-02T01:27:00Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "scotus",
+   "title": "Justices send mixed signals about how to decide case on Alaska’s seizure of plane for carrying beer",
+   "url": "https://www.scotusblog.com/2026/12/justices-send-mixed-signals-on-how-to-decide-case-on-alaskas-seizure-of-plane-for-carrying-beer/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-01T22:39:35Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "Flurry of Privacy Enforcement Actions Highlights Importance of Website Privacy Controls",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPR0gyVzluM25EMkYySWZVWUtwZWJLeFZGSGJVQXBtS2RFY2tXZWp6VnRkT0JBUHRqQWpJMEl4UDlQS3FTbDBzU1NUam91aFJ1LW4za0VxdFA2WlJVanBBbmVqTjZEZFJkWlBNVkVoZWVaR2dwVTBIUGd6UGJiYlNpcXVNMFp0QUU?oc=5",
+   "source": "JD Supra",
+   "date": "2026-12-01T21:46:11Z",
    "feed": "privacy-news"
   },
   {
    "section": "privacy",
-   "title": "OCR Updates HIPAA Privacy Rule: 5 Key Takeaways for Covered Entities",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTkludmZCd3RQUVFMWk1jYU1fOVhwNWw2Q2R6LVItQ2NGR1BsaXgxQlQ4VEtDb19kS00tZ1ZpVW1uUmFBZHZydDdzbFd5d2FxUmJGb0F3QUV5MktxaEV3eFRQSU9nVF9TTDJ5eGF3NGNZUklhLXpJSzBtV29iVDJ2ZXhEZWxQT3ZEb3podWd4em90akhCczhVR2E3UDjSAaIBQVVfeXFMT0M5eEdkNzRhUnVndTNVSGtJOXQxOFJMOHo3clBSOWNyV0lqU2RaV1k2UUFUWDE3MFNzMWt2RHAzU1hEczZHYmtZUWdmbW4xOTlDY01rOVdSZU5jMVVNSWZXMGFvckgzRDhaa2FmeHB5cFVvRzBLalVIX1RsVUN3aXRGTEU0OWZYeWxMZlNDMmxYS29POHRKeDJSZ0FiRV9zV09n?oc=5",
+   "title": "Toledo council legislates broader data privacy rules amid Flock debate",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNR3FiS29MUUVDYXA1bDJOck1fMmZzM1NnUXRJNEJRN3NqejVnNjdjVmRMc0tKeDNUYzBCbTN2NW5jQjJKWDFoQzJrQVI4ejRxRm9ObzAzejRBVXQwdG5fdTMyOTdneXhraUt4U005bFVBX254dU1tVTZIcHVxaWhXN0FIcE8tLVcxRnB0QndJTkpWWTlzZW03b1pFYWUyRnBmdmxodGYyR3VCaXR4dHA0cFprTl9BcXRMVWw3TlF0cGFTUkJrbGRRQkRfdXNBVHh3Q28wY09mSQ?oc=5",
+   "source": "Toledo Blade",
+   "date": "2026-12-01T21:15:39Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+   "source": "SEC Press Releases",
+   "date": "2026-12-01T21:00:52Z",
+   "feed": "sec-press"
+  },
+  {
+   "section": "privacy",
+   "title": "New HIPAA Privacy Rule Speeds Patient Access, Expands Care Coordination",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaGhEdENmbkk0YlVRQml1ZmZIWFVxa00xVlBUcnB4eGM0dUlVZXczaVk4STBuTmdqYV95WEhOS0hTbFZ6NkFvVm5WaUtxTmZZMGcxZ3JOeWZzcWhWSmlxYjdac0IwWm5fbWR4WFBQZkpJaVpDVjNMYllqRGRqQmZQLVVmMlJxdWxPd0RpNUY3SU16TzFseUtCQXVxaF9GUnJ4T1FVUDNn0gGrAUFVX3lxTE1pdDgwV2FuSTRxUExmYVBvUnhuZ1VnRmdwMndldEhhSWtvTjdyZ2lQTEZKR0s3d2tXYm0zUWIyZ24wWEtJYU9LaWxyVXRJSjc0X2UxdTNDMEVmeVFNM3RnbFBiSVJPYURZakxzZ0tqODdvX252LUxVMTBpc1FKYlc5VFllODVXVGFaV0dpbTg3OVN1OWZmVDY2eWQyMWF1cEZUbzl1NURRcGVlRQ?oc=5",
    "source": "The National Law Review",
-   "date": "2026-11-30T19:13:02Z",
+   "date": "2026-12-01T20:26:07Z",
    "feed": "privacy-news"
   },
   {
    "section": "privacy",
-   "title": "HHS Finalizes HIPAA Privacy Rule Changes: What Covered Entities and Business Associates Need to Know",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbFBWUzdtc1U1OFM3UDJuTEs3RHZPTDhiR1BXVGRQclZDQ0NQNEdoakZhcUdVX3RpTUtKbDU1WUY5UjVqeUNDaXhiN1dYS2l1YzZkYmlSM041eXBCRm91V1VHM3F4MlRfbmZ2OGtUcEpJM0lvZVpsVXdVMlBrdFFtOG4tNTh3clpOTEdtaFlSLW9sT1hwd2VDOFQ5V2daYk1aTzZpdlRETXBiOFo4Mm8wamZjQWMxTFZzbWtZRGQ4VGxONmVFQWRZX2pxdWxzYXRXakE?oc=5",
-   "source": "Spencer Fane",
-   "date": "2026-11-30T17:31:08Z",
+   "title": "Trump FTC Nominee Aims to Prioritize Data Privacy, Kids’ Safety",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZGdVdmFZVFlVdGVSaF9zdUJlbllBX3k2NVZ3QjFMNi1MdzlWZWdaTTNJdzhjLVdaQlhIRmxFazRBdW4tNTlqLTNUZDhqbkpJTVRwdnR3cS15SGtkR3JVM1Y3cW9ZZ01vUGtjWThxT3VLWENiM2V6M0dCRlFQNWRNZ29QdEEyWDNhSTF6Wk5LbVFoSGR6TEFkbzRUQTF5bTZDcmFVbmZQazJKQVc2eWc?oc=5",
+   "source": "Bloomberg Government News",
+   "date": "2026-12-01T17:26:00Z",
    "feed": "privacy-news"
   },
   {
    "section": "privacy",
-   "title": "The ADM moment: Why privacy law, not AI law, will govern AI agents",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQ3ZkWGY3OVpSRWpRc21aOUN6SEhmUmRaa245S2Z5aEZpcVpXaEJiWUNqblVPZ3RNM2p3SUVoczMzTGlRLTlqeGhRd3hjc2prVFR0eTJqcE5pWEIwN1JRcHBsMGtFRjV5WHFzUE5qbGRldTE3aG1JNkZod2MzdXN4dURub2JpNElaUnVSaEtKd0Y?oc=5",
-   "source": "IAPP",
-   "date": "2026-11-30T16:21:10Z",
+   "title": "Trump FTC Nominee Aims to Prioritize Data Privacy, Kids’ Safety",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeTB2aXBHS054MGpNNVRzUi1kUW95MVozTDhHeTREVlV1S0FlTlpGeGppeVdzZ1Z6SGlJRFJqMTdNNmhialQ2ZFJja1FvLTNpcVNaU1lwQkd1c1BaWEQ1LVkyYkNlVGFkdmJuTkdjeXZBcVBiQ1JkaUVZeDNOcHJQVmU4d0dtZV9YT0R5endFck5EV2FnTHRBMlA2NlRUQU0?oc=5",
+   "source": "Bloomberg Law News",
+   "date": "2026-12-01T17:26:00Z",
    "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "HHS Finalizes HIPAA Privacy Rule Changes To Right Of Access And Promotes Care Coordination: Key Points",
+   "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQQVM5UWd6SG1nMlczN1ZLdDNxVWxaTXZoZW5ZTEJyWXl4ZkwtRkJ0MW5GTEtvbURjNUxaOGwzNVBYcDZ6Y3VFek14QjFOYUNzTlBwYTY5SzhFUlRLbENOQ25MRXYzZ1hIMWxYNVQyX2xrQUFZZWllMlZVRmgtV2pOUVpyWVNOSmtVWHJPblJIYzVGXzhzbkFQb29ST1RDMUpjaTNQbEJrNC1QMVgxdEpNNGRQRXpSU3FxNnN4UlZCVUVaTE93LUpKZjJ4SkFGZXYyQVFIOWJCa1BBbXRfVU8tUzY4ZS1SbjUySmJKdFlkQnFzZU84V0RnaVIzb2hGX2dTNWpkWGtsUnRJWUtVNS1Ec1RjTFFiZW41?oc=5",
+   "source": "Legal 500",
+   "date": "2026-12-01T17:00:16Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "scotus",
+   "title": "Are originalists listening to the past - or inventing it?",
+   "url": "https://www.scotusblog.com/2026/12/are-originalists-listening-to-the-past-or-inventing-it/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-01T15:30:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "HIPAA Final Rule requires updates to notice of privacy practices and additional changes",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQVU5NWXdLYkx6TTNxMENnMDI2dGNFLTg0cDZ1N19fSTVacXhjUTJBYk1WYU1XQXZ6VnZKM2VQQ2FkR1lRNVdELTlRalRPbE1JYTRGSmlMZXVHMGpyLUc3RG9QY2d5ek8tSEFxTjZVRnU0RE5ERjllMS0ybjdlcGVOM0NrWGtQZkpJRHkzM1FqQnhjMVBiaXliaUxId1J2VjFfRHhkcDdINGVQZE1jUmZfQmp2RlIxT2pvY1hOenlKQ2J5dXpnRDV6R01mZmo1NVE?oc=5",
+   "source": "Lockton",
+   "date": "2026-12-01T15:20:23Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "scotus",
+   "title": "The Supreme Court’s erosion of the ability to sue to enforce federal statutes",
+   "url": "https://www.scotusblog.com/2026/12/the-supreme-courts-steady-erosion-of-the-ability-to-sue-to-enforce-federal-statutes/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-01T15:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "What to know about SCOTUSblog’s new live blog",
+   "url": "https://www.scotusblog.com/2026/12/what-to-know-about-scotusblogs-new-live-blog/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-01T14:30:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "What a case on a seized airplane could mean for big business",
+   "url": "https://www.scotusblog.com/2026/12/what-a-case-on-a-seized-airplane-could-mean-for-big-business/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-01T14:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "Final HIPAA rule halves records response deadline",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWlRad2hhWkp6eFYzN3RaRUhvUkJKZGdoNW0wQ0VuTUVZbUdreXhKZmF5d01pNlJSWmV0VTdjc2dhRXd1eWx4MXBWa1Y4UTI0TkF0Z1Z1YXduSS1teDhjSnItd0o3dHN3VTUtVm5hWHl5UXZfYUh2S2ZyVEg1RTFnUnIzdFUzOUJsWkluSHZIS1U1NXZPY3gyNEVlZDlvNGlUQXRReGFtQnc4Uld1VWdOMWszUS13a1hVYy1XSjQyUWJNVl9Cb2JPS0ZSREpMU3dtblptb0Jn?oc=5",
+   "source": "DrBicuspid.com",
+   "date": "2026-12-01T08:04:13Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "Reddit Users Turn to Forums for Privacy Law Advice",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPenBKYVdiTzVkV2tlRVB5TllROTFnUE90SkNTTHZtVGhFXzFxdWUzQmlSaE91R3hzbUdTa0kzVDFZTnRmenBJQ1U0clYtRUlTeFQydi1RRDJfWFZFb1lrbGEtZWFxWXRwTVRkR2FlT2ppSURRN3lSWnhZMDFkaFpTcm12QVctWWN5?oc=5",
+   "source": "Wisevoter",
+   "date": "2026-12-01T01:35:18Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "scotus",
+   "title": "Court appears divided on whether school employees may sue for sex discrimination under Title IX",
+   "url": "https://www.scotusblog.com/2026/11/court-appears-divided-on-whether-school-employees-may-sue-for-sex-discrimination-under-title-ix/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-01T00:16:43Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "Justices appear likely to find that termination of asylum blocks green card access",
+   "url": "https://www.scotusblog.com/2026/11/justices-appear-likely-to-find-that-termination-of-asylum-blocks-green-card-access/",
+   "source": "SCOTUSblog",
+   "date": "2026-11-30T23:20:42Z",
+   "feed": "scotusblog"
   },
   {
    "section": "scotus",
@@ -59,59 +171,11 @@
   },
   {
    "section": "privacy",
-   "title": "GoodRx settles data privacy suit for $32 million. Here's who's eligible for payment",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOajZtbmlWcjA1WmhYTllFWlVhTkNoVk5hdjNOREdMUlJGRExIeS1VT3pycVVXTjk0RlpFQTlfeEJzNTBPbHM2cWs2akFvRGxjbnJBS1NtME1CSjZOYlN0U29BY0libk9acmtfOWM2Q0ZmSEpEdVNod3RWTVhLZEJuUGRrLUIzN0VoTHBlYmRObUV6STJTQWJJSWk2MDBxb2hzV2NwcEVpYUJ5djZ3WllVUUhad3lKS3RXRHFldnNyMUd5TklrX3ZJdDhhNmp4NXFKRjMzVFFLT29Vc2JrNW5ielNnVTgzLWc?oc=5",
-   "source": "WTHR",
-   "date": "2026-11-30T11:21:00Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "HIPAA’s New Privacy Rule: Faster Access, Fewer Signatures and the Long Road to Patient Control",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNV3JGNTYzTktfLXlmMTgtejNUcFlTbm5ZY29XZnNBM2FZeGtZVklxQXpkbXdqMUtlci1iWTB4T0pOZ3k4TWVqejVVSENGSmI4Q2FIcHdKU3pnTFhsMWFsNElyMTVRMkMxMjhkV2NZWkdmMFBMNVhocXp4cGNwQ1k4RWNJdndlU2dXZ0t0QmhFQXhkcDZIbm5wazJzcmdSSlpmWEs2cWlSbUg0SzdUUFkyMzA0NjhfOExKUjBTMVpDWEhEaTVROVdzVjln?oc=5",
-   "source": "Security Boulevard",
-   "date": "2026-11-30T08:00:19Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
    "title": "Data Reporting Requirements for Certain Event Contracts",
    "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24209/data-reporting-requirements-for-certain-event-contracts",
    "source": "Federal Register",
    "date": "2026-11-30T00:00:00Z",
    "feed": "fr-privacy"
-  },
-  {
-   "section": "privacy",
-   "title": "Meta faces Dutch sales ban if it says camera glasses can't meet privacy law",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdXYyVlpsaFF5M0lWQUh0QTZaTjB1Vy10bmkyT1RhN3hwaDhJVlFkYmg4MndQS2xhWl85RjZzcnJnT05jWWlObmNJTmM0T1RZTVV6ZmR5T0J6ci1IQ3Y5ZVJ3QXJ0bEFFTzhjWnAwTHJLaE1rWGpDakd5a29ISnljZnVVbk5Bd283RDF2NW5IVE9rNGZKMU5j?oc=5",
-   "source": "PPC Land",
-   "date": "2026-11-29T19:30:45Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Finance world resets for data privacy rules, faces DPDP compliance test",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQenlad3lkYzhQMW1CUWh5WXNJVVJSSzgtUldLQ0E4UF9SMHJKUXNXbU9IN0hNVy1xY3FfTjhvQk9ydTR5VnRucnlFUzEwVTJhNVFZR1VzRGg5WWtiZkZHemxkSGpEeWdpQkxQc2FCajFXckVMbGlBYm9MV0wtOWktLXJsOWVDSGdhRkMwajQ2N2lMRzdyMUxOQlVkNmRYM3NxZ2RXS0FyZFFaVUdSOU55WXFfN29kcDh1QUt0R3U4OE1RTDdXRjd5SUlOZHFmX3pGcGs40gHYAUFVX3lxTE9rR3BEajg5aGJNaWJvLUpfMlltOUN4Nk5xLVJPOFVNOG1aSnpnSHk3ZW9iVEd6WU1VVmhCV1RhRG9hNUJqM0dGQlVEcXlzcW1ZU1NvRnJSSTZlQlBoT3Riai1qa19Bckd4NDBFREVSdkptcFljV0ZackFVeDFZeHhRS3lrdm4wbDlhT3A3MlZ6TlM5MmYyMndBTDVZNTdXWm43QWd2OXkwNmVfeUJoX0RmSGNyeWZ0TEVjRzF6Wm5sblJoT2tnVFpCX2E1ZGZJeVRNaktkdU5hdw?oc=5",
-   "source": "Business Standard",
-   "date": "2026-11-29T16:16:52Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "HIPAA Privacy Rule Updated to Expand Patient Access, Cut Red Tape",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5CUU11Q1VfOHhMNl9oRWRpNDRvWjcySzluT0k4SlJNZEpRdlVLSmhOWnNzdDk0eHVKVWhRd25CTUk4aUh3bk95QXJkbWo4ZnZFVVJfMkg3U3I0QVZxelpUTm1fVjREREE4emF2NWNSNUowNXF2dUhfbXJJeTVwUQ?oc=5",
-   "source": "Legis1",
-   "date": "2026-11-29T15:09:15Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Better Late Than Never: My Take on the HIPAA Privacy Rule Final Rule",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBfUW1jV0hCMXdOQ1pNMTdkOVZGd2JGOFIwV2E1MzZGaThGaEpZYUxPMFFsSVNRMkdzaHdwR2tnVXZ0YnFXbGRrVVdIX21lb3pPejJaTFgwWGJEcmREeU0tbEZ5U2VNMTM2Z1FxMGIyc2pzcXo4?oc=5",
-   "source": "The HIPAA Journal",
-   "date": "2026-11-29T08:00:00Z",
-   "feed": "privacy-news"
   },
   {
    "section": "scotus",
@@ -138,44 +202,12 @@
    "feed": "scotusblog"
   },
   {
-   "section": "scotus",
-   "title": "Justices to consider whether noncitizens who lose asylum status may still obtain green cards",
-   "url": "https://www.scotusblog.com/2026/11/justices-to-consider-whether-noncitizens-who-lose-asylum-status-may-still-obtain-green-cards/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-25T14:30:00Z",
-   "feed": "scotusblog"
-  },
-  {
    "section": "sec",
    "title": "SEC Investor Advisory Committee to Host Dec. 3 Virtual Meeting",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-118-sec-investor-advisory-committee-host-dec-3-virtual-meeting",
    "source": "SEC Press Releases",
    "date": "2026-11-25T14:10:24Z",
    "feed": "sec-press"
-  },
-  {
-   "section": "scotus",
-   "title": "Heading into the Thanksgiving break",
-   "url": "https://www.scotusblog.com/2026/11/heading-into-the-thanksgiving-break/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-25T14:00:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "Supreme Court defers decision on whether to dismiss major gun case",
-   "url": "https://www.scotusblog.com/2026/11/supreme-court-defers-decision-on-whether-to-dismiss-major-gun-case/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-24T21:19:48Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "Refugees, asylum, and Supreme Court exceptionalism",
-   "url": "https://www.scotusblog.com/2026/11/refugees-asylum-and-supreme-court-exceptionalism/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-24T15:30:00Z",
-   "feed": "scotusblog"
   },
   {
    "section": "privacy",
@@ -186,36 +218,12 @@
    "feed": "calprivacy"
   },
   {
-   "section": "scotus",
-   "title": "Which justices favor the Trump administration the most (and least) on the emergency docket?",
-   "url": "https://www.scotusblog.com/2026/11/which-justices-favor-the-trump-administration-the-most-and-least-on-the-emergency-docket/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-24T15:00:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "What do these Supreme Court plaintiffs have in common?",
-   "url": "https://www.scotusblog.com/2026/11/what-do-these-supreme-court-plaintiffs-have-in-common/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-24T14:30:00Z",
-   "feed": "scotusblog"
-  },
-  {
    "section": "privacy",
    "title": "California Regulators Focus on CCPA Opt-Out Compliance",
    "url": "https://www.insideprivacy.com/state-privacy/california-regulators-focus-on-ccpa-opt-out-compliance/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-11-24T14:18:43Z",
    "feed": "insideprivacy"
-  },
-  {
-   "section": "scotus",
-   "title": "Last-minute surprise shuffles Second Amendment case",
-   "url": "https://www.scotusblog.com/2026/11/last-minute-surprise-shuffles-second-amendment-case/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-24T14:00:00Z",
-   "feed": "scotusblog"
   },
   {
    "section": "congress",
@@ -722,14 +730,6 @@
    "feed": "sec-press"
   },
   {
-   "section": "sec",
-   "title": "SEC, FSA Hold Autumn Financial Regulatory Dialogue",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-107-sec-fsa-hold-autumn-financial-regulatory-dialogue",
-   "source": "SEC Press Releases",
-   "date": "2026-10-20T12:51:00Z",
-   "feed": "sec-press"
-  },
-  {
    "section": "privacy",
    "title": "Open-Weight AI can bring hidden supply-chain risks",
    "url": "https://www.dataprotectionreport.com/2026/10/open-weight-ai-can-bring-hidden-supply-chain-risks/",
@@ -1023,7 +1023,7 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (21)",
+  "privacy-news": "ok (42)",
   "cg-president": "ok (5)",
   "govtrack-enacted": "ok (20)",
   "govtrack-bills": "error: HTTP 404 (kept 0)",
