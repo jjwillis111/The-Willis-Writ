@@ -1,37 +1,237 @@
 {
- "updated": "2026-12-03T12:41:57Z",
+ "updated": "2026-12-04T19:13:36Z",
  "items": [
   {
+   "section": "scotus",
+   "title": "Justices to hear challenge to Trump administration’s deportation of immigrants to third-party countries",
+   "url": "https://www.scotusblog.com/2026/12/justices-to-hear-challenge-to-trump-administrations-deportation-of-immigrants-to-third-party-cou/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-04T19:00:20Z",
+   "feed": "scotusblog"
+  },
+  {
    "section": "privacy",
-   "title": "New HIPAA Privacy Rule Speeds Patient Access, Concerns Providers - RACmonitor",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdGw0OFlselh1bDdWbEpGbUx3cUdDZkViMXZiazR5M2ZwVVdXQkVLdTZDVTYya2owRDRxY3lwanh5bzdCUTh5QTZHSVlmMHRsekVXbVpMOU5sWGZ4TzZXamF5dEs4dnRCVnprWVBHR2YwTFVWTnJZRzlYbmZJM1U3RW90elBJdXBSdFBhZkRmMHoxODl0by1yOHhRa2o?oc=5",
-   "source": "MedLearn Publishing",
-   "date": "2026-12-03T01:03:35Z",
+   "title": "CalPrivacy Releases Notice of Proposed Regulatory Action for Opt-out Preference Signals (OOPS)",
+   "url": "https://privacy.ca.gov/2026/12/calprivacy-releases-notice-of-proposed-regulatory-action-for-opt-out-preference-signals-oops/",
+   "source": "CalPrivacy",
+   "date": "2026-12-04T18:21:05Z",
+   "feed": "calprivacy"
+  },
+  {
+   "section": "privacy",
+   "title": "Mid Michigan Medical Billing Service Settles Class Action Data Breach Lawsuit",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOcmgtbnJNVTZuSEU1UWUzVFdlVTNrZnN3QlMwNTZacmxad0xjZ1RiMW5MSzN3VmtHUkVVSVFuUXBaek9GaTluc0NOcTBSN1RqLThyaW9SU3lnV1BKWkw2QWpnT0t6WFc2aTRTbVdWM19PM1FNTWtnYkN6XzhnUzZObnJ2eXVaZVhtc0N1YUdhR05WaFk?oc=5",
+   "source": "The HIPAA Journal",
+   "date": "2026-12-04T17:56:48Z",
    "feed": "privacy-news"
   },
   {
    "section": "privacy",
-   "title": "What HHS’ HIPAA Privacy Rule Changes Mean for Health Systems",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeHYxM2dPa05seEJBZjV1M1RJTDktaUZBaGF2WlpLMjR1Z0E3VHhsMDdTY2VEQXc3X2JZaVpJaUl0bTBsYk9Cb1lhTTV2c0MzT3hDWkpQcTg3RkZMYXhrU2U0ZVl2dWROaGI0Q2RlN0hKNVlvajNUemQ3SmtKZmdmZ0ZxUTFQYzljY0tVTXk0LU51RmFmcjVHZDJBVEdhVjFiWDV2RlFvNEdGQWxQZURSQ3JwUU96T3hONWdfQVJMeC1LLUNrSWJiLTBR?oc=5",
-   "source": "HCI Innovation Group",
-   "date": "2026-12-02T23:16:48Z",
+   "title": "Won Law Firm Holds Seminar on Revised Privacy Law's Business Impact",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1sdEpybXJUam1QdHZhLXNsNHMwb2lWM3VNYk1JN1hfd05najJKajZOR0FrZi1pTmdSelQxaUdUSk5nRy0zUXdtU2I1dXpVUmJERnptQXh6UDI?oc=5",
+   "source": "파이낸셜뉴스",
+   "date": "2026-12-04T16:48:03Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "scotus",
+   "title": "Justices to consider voting requirements in Arizona",
+   "url": "https://www.scotusblog.com/2026/12/justices-to-consider-voting-requirements-in-arizona/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-04T14:30:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "The December sitting so far",
+   "url": "https://www.scotusblog.com/2026/12/the-december-sitting-so-far/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-04T14:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Microcap IPO Applications",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
+   "source": "SEC Press Releases",
+   "date": "2026-12-04T13:55:00Z",
+   "feed": "sec-press"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+   "source": "SEC Press Releases",
+   "date": "2026-12-04T11:47:02Z",
+   "feed": "sec-press"
+  },
+  {
+   "section": "privacy",
+   "title": "Texas’ Incoming Attorney General Says He Won’t Enforce Women’s Privacy Law",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPWUVydE45bWNmczBEbkFDZkFoRUZPUEQzQnpJZzlIMm1EZ2tJOUF5ZkE0ZVRRa2tScmxZZHAtdzlubjJvd3NVeE5CWVBUcEhGVF9ySnRXbU9lbGJiZjVuNXNpTlBfSTdYN08wWkNFYTZyaENJbUlnSThJSVFOSXNZdFp1Q2VvNkZQYWJUMnBiTXFrRFdwSFBHTzgzZWt3YUNBakRoejlSUFl5YTgwclRJeUV2S0l5anhMaHA3a2Y3VGJ6UVpaSFdRRXQwLXVXWWctdUZVQWZRczIxbjN5Wk1JdUJZeGdLVDRoNkHSAcwBQVVfeXFMUFFEUzZ3WFFHdmlkMzF1QWZZaXRHcmU3dVZ5dFVTai1DZTBzbzE4cWc5Q0hycnM4ZGdXS3FqM1gyVUxjbGNNYnRmZmEzY3A5cHZQSGZ6a3RKWUtYQ3FBd18xLWYzdkRjYmhVbUM5WWZfWWszcjItUTBzbm1YcnZPYi1Ga3BCeWtZd3lvekNnRXFUUlFyNnlnV3RnanJFZzhHNWRHakVMS0RoamRtNzNEMVFzWXJyR0JWdXNaVXhhUzF2VWRwSnp2YkE2S0Ju?oc=5",
+   "source": "NewsRadio 740 KTRH",
+   "date": "2026-12-04T10:15:05Z",
    "feed": "privacy-news"
   },
   {
    "section": "privacy",
-   "title": "HHS Finalizes HIPAA Privacy Rule Modifications: Key Considerations and Recommended Action Items for Covered Entities and Business Associates",
-   "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPOTdpeU1UR3VGdmNUdHhMSjF4cFFyY0FrSDVDeXBuYTZDOFBnLUdOUEJxeGtPbWFPalJucWk0TFljRU1Fd3g3OC1HUGdnb3c2N2dxdjNQZGNycDVNNFJiNW9Cd1ZOZFFxRmU3TXAwWGZKYm5kZ3E5SUp4U2swdGtkcG1tYWZaZU12dTJNdEFoa2ktSEJRcllfei0xcmpaQktzWVRuTjJNWUQ1V1RoSEFBOEdEVGhnbDZQZjAySTNhVk1NWFZiVXZSSDFsV1dLYWRoMXpHb3dpaTBxcFd0VFRFRHkxMU1WWS1XWG9NbHVPTEEzMUVTMkdJb2lOaXo5MUlmQ2ktTms1LTkybEFPVUEzR3ZwVF9DVU5EX09QTTJLcG1jZDU5TjhWcA?oc=5",
-   "source": "McGuireWoods",
-   "date": "2026-12-02T20:56:05Z",
+   "title": "AI enforcement efforts continue with New York Attorney General unit",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTFdRRVhWWS1lZnJ2dHJwbi1Sb1JmSm5XMTkwcUlmZzNUZHdOVTVtQzdKajlHeGZhbnVWZ0kwMGpVZDhzVFp6aGhQSm1EVDVjeFA5M3lYZmo5X0tFTnRTdWZaZEJUVzlUMG1zQjY0UEV5UkxRTkUxRElkQ1pJUXF3X1hZdUp3R0pBRkg0?oc=5",
+   "source": "Lexology",
+   "date": "2026-12-04T09:23:14Z",
    "feed": "privacy-news"
   },
   {
    "section": "privacy",
-   "title": "Webinar on law and data privacy in AI-era to be held on December 5",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeVlLS3YyVVR1cWZEZW9rZGFxZWg2QllmWkhycHF1Qjd5elBMMzJUVGlTRmFjM0dqMFpuaFp0X2NHc3ROT2pheC11eHNRNGVDNVY2eGFjWDVXNmZCbmMzZVJuTmNPejZ1TnEwZzFzZllnTmNlTWdnSjRmVGRYamRhbFRlUWdwZndXM2Q1ZS1palR4X2VrWjAzVUFoX2hnMlkxdmVzdFpjS2YxVXdScDFQS3hqRzVOeml1bHhpc085VGp0OVhMVUUxd0FHRGx5bm0xWUhScTYyeTNQUdIB4AFBVV95cUxOb0c5cExmYzh0M3VIZnZHVmZkSFhqVzJPdHRKQ3hLVGdaUGFJOXJLSmg3MFFldDV1b25hU1lJbjZtblNiRVNUU0tBaXhLZWNzaFc5TGRJNGw3RHJjX0J5R1Zxd1ZxQmlldFUtb1E4QnhpMW9wS1dCMUFuaExhYmFrVU5pd0dBZHN5eVNXWng4amtLMGxzOV94emxZdEpOa040b2JLX1c2ZlB0aVJiX0hTSmV4MzlNUHJ5Zy1YR3A4ZmQxTFd1UjByZWpZbXFSOHBZaV9JLVMxYjdFUEtRMTlNOQ?oc=5",
-   "source": "The Hindu",
-   "date": "2026-12-02T20:38:00Z",
+   "title": "What HHS' New HIPAA Privacy Rule Means for Clinical Research Sites, Sponsors, and Behavioral Health Programs",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRWN6X3BWOFIzOGF0Nl9NN2JuVHl1Ujdfb3dhdUNVbTJkcFBWam1NUWptNW9Hb20wMkFka2V5NVhzeEdmM3laYlVxOEwyd2tRVUFaM0pQYzRlUjNIODB4TWdHT3IxTU1JalJpRVBxYVQ1U3Z2YnFOZXF5TEJIbEdBblBhZjRoWHdmV05pUUc1LXRFWkZpcmlRX3BhXzRtdmVyVzJIR0Z2eU5DZXcyYmphcV80SkM4R2FPUl9TUDRyVXNPZVhzQTJTRzA3eng4RDNxQ2xMWkNHQVhRRm5VYkkyN3NQSGQwbEk?oc=5",
+   "source": "Husch Blackwell",
+   "date": "2026-12-04T01:41:30Z",
    "feed": "privacy-news"
+  },
+  {
+   "section": "regs",
+   "title": "Supplement to Commission Guidance Regarding Proxy Voting Responsibilities of Investment Advisers",
+   "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24680/supplement-to-commission-guidance-regarding-proxy-voting-responsibilities-of-investment-advisers",
+   "source": "Federal Register",
+   "date": "2026-12-04T00:00:00Z",
+   "feed": "fr-sec"
+  },
+  {
+   "section": "scotus",
+   "title": "Court declines to block enforcement of school vaccine requirement",
+   "url": "https://www.scotusblog.com/2026/12/court-declines-to-block-enforcement-of-school-vaccine-requirement/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-03T23:23:58Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "sec",
+   "title": "Breaking with the Proxy Voting Status Quo",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-remarks-new-york-bar-association-120326",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-03T23:00:43Z",
+   "feed": "sec-speech"
+  },
+  {
+   "section": "sec",
+   "title": "Responsible Use of Super Intelligence in Financial Reporting: The Guiding Principles Still Hold",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/hohl-statement-responsible-use-of-super-intelligence-in-financial-reporting-the-guiding-principles-still-hold-120326",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-03T20:11:37Z",
+   "feed": "sec-speech"
+  },
+  {
+   "section": "privacy",
+   "title": "New York Attorney General Creates Dedicated AI Enforcement Unit",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOaHJqRFliTS1HQlNsUlFjN0h2SzdvWFAta1VxRlVNOWc5WXdtOWF3MnA0QXBLckgxbnpGX1Zpdlp0cnBxM291MmtSZUtuTjhZM2hNbHEycGY1eDEyQ0FXZTNoUDB0aVl4a0NOOFI3bjVsVmVHNWZCaHpYbTRtbnJac3JR?oc=5",
+   "source": "JD Supra",
+   "date": "2026-12-03T20:11:02Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "2026 HIPAA Privacy Rule: New Compliance Obligations",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQ1h4MHFCOHNHQ0VWLUVFUlhfdHRVYWJRWDR2WW9DRGhnNzlSUXpZTnZqQjF4V25QVmVzclJLdFpsRnk1N0J4aWdMSW0zeFA3ejVzZ3dSNWo0UDZ4dTZuUU84dUk1WUg3LVc3UklrLXVtSXBMa2NmRTlUQVItbEFGRVdlelFkS0VRNmMw0gGQAUFVX3lxTFBYbzVYWVRXNU9ZUEI4Nk41T0VfNEItVUpyZWRvWFlETmEtbUIwUU8xWUFTVmNwdkFLbk9tZTVIWWljZmpLa3ZFd3V4MmFwUmN3RGptbVI5TDBzeDlVemZWdjBPMjZmaUFKOEZ5eU9QVl94c25pbjJiY05iSjFMSjhrM1VRZVBMVGxjZzBOZE0xbg?oc=5",
+   "source": "The National Law Review",
+   "date": "2026-12-03T18:40:39Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "sec",
+   "title": "Remarks at the Investor Advisory Committee Meeting",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-remarks-investor-advisory-committee-meeting-120326",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-03T18:17:36Z",
+   "feed": "sec-speech"
+  },
+  {
+   "section": "privacy",
+   "title": "The year AI changed discovery: eDiscovery lessons from 2026",
+   "url": "https://www.dataprotectionreport.com/2026/12/the-year-ai-changed-discovery-ediscovery-lessons-from-2026/",
+   "source": "Data Protection Report",
+   "date": "2026-12-03T17:55:45Z",
+   "feed": "dataprotection"
+  },
+  {
+   "section": "scotus",
+   "title": "Fort Hood shooter asks Supreme Court to put his execution on hold",
+   "url": "https://www.scotusblog.com/2026/12/fort-hood-shooter-asks-supreme-court-to-put-his-execution-on-hold/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-03T15:32:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "The Trump administration’s troubling erasure of due process in third-country removals",
+   "url": "https://www.scotusblog.com/2026/12/the-trump-administrations-troubling-erasure-of-due-process-in-third-country-removals/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-03T15:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "FedEx's $2.975M CCPA Fine: What CalPrivacy Found and How to Check Your Own Site",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBGal9FVmdXRnAtZjd6TVFGdUQzUEZ2bUZXNDlLbjhkUWN2QWhGLVFSN24waWJycFpXSlpZNVp6YVI0SHJIUWhEZHU5d091dGZJSEZaTFMySm1Dbjd2WkVtWnc2NmxNTDAwZWxRNm5sMmtmb2hFdkVYT280b0Y?oc=5",
+   "source": "JD Supra",
+   "date": "2026-12-03T14:44:56Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "sec",
+   "title": "Opening Remarks at the Investor Advisory Committee Meeting",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-opening-remarks-investor-advisory-committee-meeting-120326",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-03T14:40:50Z",
+   "feed": "sec-speech"
+  },
+  {
+   "section": "privacy",
+   "title": "What to think about with the HIPAA Security Rule update",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPUEFDMjYzeWh4S1JFcDdDTS1waE10bWdyWDk0Z0FYR3RpQUNnRHpfM3NkUEFwSTk4TXhzWDB4QUNtb2lKMjZsWmFFSnAxSEJlX0VuYzY0dXIzSmJDU1h2eEpTdnBDWENJWjlWaVRIQkZLNzcwWjdfOUtYWTEza1dBT1J2OA?oc=5",
+   "source": "Healthcare IT News",
+   "date": "2026-12-03T14:33:00Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "scotus",
+   "title": "School shootings hang over a solemn argument",
+   "url": "https://www.scotusblog.com/2026/12/school-shootings-hang-over-a-solemn-argument/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-03T14:30:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "Key takeaways from a major argument on gun rights",
+   "url": "https://www.scotusblog.com/2026/12/key-takeaways-from-a-major-argument-on-gun-rights/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-03T14:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "Five Takeaways from HIPAA's Updated Privacy Rule",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQc2hxR09fN2ZGSmotY1BUV2NHLS0xaHJkS2tMUGFBYlJmOHpOd3pDNlFiQ2NoNU5fZ1VROFVYNlR5TFB2NHN4TTBnOXRPVEJhZFk0SW1pa1ZleUhHd0Q0TGllTUV5NUlIQ1NSbmpYZWE3WU85N2NqV0Q4NU1xUHhkVldMZFM?oc=5",
+   "source": "JD Supra",
+   "date": "2026-12-03T13:59:56Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority",
+   "url": "https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-03T12:57:29Z",
+   "feed": "insideprivacy"
+  },
+  {
+   "section": "congress",
+   "title": "Muhammad Ali American Boxing Revival Act of 2026",
+   "url": "https://www.govtrack.us/congress/bills/119/hr4624?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "H.R. 4624 (GovTrack, signed into law)",
+   "date": "2026-12-03T05:00:00Z",
+   "feed": "govtrack-enacted"
   },
   {
    "section": "scotus",
@@ -50,14 +250,6 @@
    "feed": "scotusblog"
   },
   {
-   "section": "privacy",
-   "title": "Wellstar Settles Patient Data Privacy Suit for $4.25M",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOckJ4NFB2bkhjYjRRcjVleGVMam5ORGVvc2JzUE9BTzN0ZEhoanRrVWRoYkc1M1FtLXBEZE9TRXhVSFUzQVAyMFJOY2hsd2hCYldkYXpFLThCTWsyUllXSnhiRDcyQ3ZMVkIxR3dYdUNab05uWF9qdGtLWlpJbGJKeDVNZEFicTBLcWZWSW5R?oc=5",
-   "source": "Wisevoter",
-   "date": "2026-12-02T18:28:24Z",
-   "feed": "privacy-news"
-  },
-  {
    "section": "sec",
    "title": "SEC Publishes Guidance Regarding Proxy Voting Responsibilities for Investment Advisers",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers",
@@ -66,36 +258,12 @@
    "feed": "sec-press"
   },
   {
-   "section": "privacy",
-   "title": "HHS Finalizes HIPAA Privacy Rule Changes to Expand Patient Access to Health Records",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONFo4M090bUNvSXdhTVRiRUxmZDk3c1kydEkyX1JSbmsxSkw4NFZXMnROTWlMSElNV0s5UUVPYjRiaXYtVkh3TUpzOXNjWGQ4X3RXMFgwaTQ1QXNPWXBLRHlZblVEak1Jb2pTU052MlVaSkJ5RjVYeUlUYlVfQXpkMFRyeGpubzczRGc1WEVZcGotUnlkTm96NHpkc1R6ZVcyeTJTbEZsdnYxbXRpTjBWWXVn?oc=5",
-   "source": "Telehealth.org",
-   "date": "2026-12-02T17:00:00Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "HIPAA’s Deregulatory Plunge: What You Need to Know About the New HIPAA Privacy Rule",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNUE0wQ2pjR2JIRVh3ZkxJOW1jX0M5WU15Q0ZuUUxYbFhLaW1qc1NpT3ZETm5WSjRmMThablJfS0ZFUTlqQVJLcEJuY0xWcDlvX094UVg3Y2phVlJraE5ZdDBDWmxKMVJtWnhRY1NCdkVrOHRXdHZqRXNNR2FSYmdwdFRjcVlFRzhPU2pPVlNkb2V0NFdXVkFranh1S01SNXB5cUhRTDNUVVJPT2pDR004MXNlNHFlTENmdUZhcE1YSjU?oc=5",
-   "source": "Dykema",
-   "date": "2026-12-02T15:03:36Z",
-   "feed": "privacy-news"
-  },
-  {
    "section": "scotus",
-   "title": "Justices to consider parents’ right to challenge gender transition policies for children in shelters",
+   "title": "Court to hear parents’ right to challenge gender transition policies for children in shelters",
    "url": "https://www.scotusblog.com/2026/12/justices-to-consider-parents-right-to-challenge-gender-transition-policies-for-children-in-shelt/",
    "source": "SCOTUSblog",
    "date": "2026-12-02T14:30:00Z",
    "feed": "scotusblog"
-  },
-  {
-   "section": "privacy",
-   "title": "New privacy law | Companies will face stricter rules on the personal data they collect in this state",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPNmdNOU9XVWgzT3M5cXJobkFZUUdPenBlbEViVTB5M202OW9yakVIWi0zU0ZlZmlGTXpibGRLWlNSWk1PTmJ6TVpuMHRFYmNXX1owZkgySkV2bHZPd1pBb3FXZ3E3TzVPVUYyWG9jYU9GSUkwc1MtdkdGaElpR1JMWGRvZ1ppeU5jbmNKVjJDNEV1LUdvbGZna2h6SjNPYlBSLVNBc1d3NUdzUFZVMmRTaGlfZ3RuRFpqUGtEaUxMTmM2bzFNRmtwcFc0NjFkUQ?oc=5",
-   "source": "El Cronista",
-   "date": "2026-12-02T14:00:47Z",
-   "feed": "privacy-news"
   },
   {
    "section": "scotus",
@@ -114,108 +282,68 @@
    "feed": "sec-speech"
   },
   {
-   "section": "privacy",
-   "title": "Data Protection Commission sets four-year privacy enforcement plan",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA3am1VZUM2ME5HbnRyVXNrVUs1OW85eTZ0bEtvNXZOdFpwbWdNUkkxWnF2Y2VRTXN0dDdodkdyM3NDRVpaYThVZE5uUzlTRUp1cUJwdzlnemRDU1Y2TmRsUWZZekl4UUNVUEd1emZHTDEyUmp4R1E?oc=5",
-   "source": "NewsGhana",
-   "date": "2026-12-02T08:25:41Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "CalPrivacy’s Latest CCPA Actions Underscore Opt-Out as Centerpiece of Enforcement Agenda; Minnesota Joins In",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOHFFV054NXE4U2pfak9ONFQxWXBLREM2T3hWUnIxeFM2LVQ4NkdYMFZ4YklqT0dlNFl5aHJOY0thOUJhU3pVTDFpZnVzV2JhNzlmOHZoM1NxaDhOV3dpZUVyLVNZOFE5aWNFdVVuakphLXI4N2JkQ2FfeVZlWWJZdXdKVV90LTg5TUFTSGZhaVcyTEMtTHpraTEtS0lncm5qY2dvWGducXlrN1N3bW1lbnFCT3c?oc=5",
-   "source": "ArentFox Schiff",
-   "date": "2026-12-02T05:00:00Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "congress",
-   "title": "End Tax Penalties on American Hostages Act",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496",
-   "source": "H.R.9496 (Congress.gov, sent to the President)",
-   "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
-   "title": "Skills-Based Federal Contracting Act of 2025",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235",
-   "source": "H.R.5235 (Congress.gov, sent to the President)",
-   "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
-   "title": "Expanding Access to Capital for Rural Job Creators Act",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190",
-   "source": "H.R.1190 (Congress.gov, sent to the President)",
-   "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
-   "title": "Financial Exploitation Prevention Act of 2025",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478",
-   "source": "H.R.2478 (Congress.gov, sent to the President)",
-   "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
-   "title": "Setting Consumer Standards for Lithium-Ion Batteries Act",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/973",
-   "source": "H.R.973 (Congress.gov, sent to the President)",
-   "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
    "section": "congress",
    "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/8454",
-   "source": "H.R.8454 (Congress.gov, sent to the President)",
+   "url": "https://www.govtrack.us/congress/bills/119/hr8454?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "H.R. 8454 (GovTrack, signed into law)",
    "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
+   "feed": "govtrack-enacted"
   },
   {
    "section": "congress",
    "title": "Safe Cloud Storage Act",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7834",
-   "source": "H.R.7834 (Congress.gov, sent to the President)",
+   "url": "https://www.govtrack.us/congress/bills/119/hr7834?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "H.R. 7834 (GovTrack, signed into law)",
    "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
+   "feed": "govtrack-enacted"
+  },
+  {
+   "section": "congress",
+   "title": "Safe Cloud Storage Act",
+   "url": "https://www.govtrack.us/congress/bills/119/s3023?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "S. 3023 (GovTrack, signed into law)",
+   "date": "2026-12-02T05:00:00Z",
+   "feed": "govtrack-enacted"
+  },
+  {
+   "section": "congress",
+   "title": "A bill to provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+   "url": "https://www.govtrack.us/congress/bills/119/s2881?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "S. 2881 (GovTrack, signed into law)",
+   "date": "2026-12-02T05:00:00Z",
+   "feed": "govtrack-enacted"
   },
   {
    "section": "congress",
    "title": "Gateway Partnership Act",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254",
-   "source": "H.R.5254 (Congress.gov, sent to the President)",
+   "url": "https://www.govtrack.us/congress/bills/119/s2767?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "S. 2767 (GovTrack, signed into law)",
    "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
+   "feed": "govtrack-enacted"
+  },
+  {
+   "section": "congress",
+   "title": "Gateway Partnership Act",
+   "url": "https://www.govtrack.us/congress/bills/119/hr5254?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "H.R. 5254 (GovTrack, signed into law)",
+   "date": "2026-12-02T05:00:00Z",
+   "feed": "govtrack-enacted"
   },
   {
    "section": "congress",
    "title": "Pit River Land Transfer Act of 2026",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400",
-   "source": "H.R.2400 (Congress.gov, sent to the President)",
+   "url": "https://www.govtrack.us/congress/bills/119/hr2400?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "H.R. 2400 (GovTrack, signed into law)",
    "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
+   "feed": "govtrack-enacted"
   },
   {
    "section": "congress",
    "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302",
-   "source": "H.R.2302 (Congress.gov, sent to the President)",
+   "url": "https://www.govtrack.us/congress/bills/119/hr2302?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "H.R. 2302 (GovTrack, signed into law)",
    "date": "2026-12-02T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "scotus",
-   "title": "Justices send mixed signals about how to decide case on Alaska’s seizure of plane for carrying beer",
-   "url": "https://www.scotusblog.com/2026/12/justices-send-mixed-signals-on-how-to-decide-case-on-alaskas-seizure-of-plane-for-carrying-beer/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-01T22:39:35Z",
-   "feed": "scotusblog"
+   "feed": "govtrack-enacted"
   },
   {
    "section": "sec",
@@ -224,62 +352,6 @@
    "source": "SEC Press Releases",
    "date": "2026-12-01T21:00:52Z",
    "feed": "sec-press"
-  },
-  {
-   "section": "scotus",
-   "title": "Are originalists listening to the past - or inventing it?",
-   "url": "https://www.scotusblog.com/2026/12/are-originalists-listening-to-the-past-or-inventing-it/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-01T15:30:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "The Supreme Court’s erosion of the ability to sue to enforce federal statutes",
-   "url": "https://www.scotusblog.com/2026/12/the-supreme-courts-steady-erosion-of-the-ability-to-sue-to-enforce-federal-statutes/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-01T15:00:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "What to know about SCOTUSblog’s new live blog",
-   "url": "https://www.scotusblog.com/2026/12/what-to-know-about-scotusblogs-new-live-blog/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-01T14:30:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "What a case on a seized airplane could mean for big business",
-   "url": "https://www.scotusblog.com/2026/12/what-a-case-on-a-seized-airplane-could-mean-for-big-business/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-01T14:00:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "Court appears divided on whether school employees may sue for sex discrimination under Title IX",
-   "url": "https://www.scotusblog.com/2026/11/court-appears-divided-on-whether-school-employees-may-sue-for-sex-discrimination-under-title-ix/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-01T00:16:43Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "Justices seem likely to find that termination of asylum blocks green card access",
-   "url": "https://www.scotusblog.com/2026/11/justices-appear-likely-to-find-that-termination-of-asylum-blocks-green-card-access/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-30T23:20:42Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "The major questions doctrine’s mistaken premise",
-   "url": "https://www.scotusblog.com/2026/11/the-major-questions-doctrines-mistaken-premise/",
-   "source": "SCOTUSblog",
-   "date": "2026-11-30T15:00:00Z",
-   "feed": "scotusblog"
   },
   {
    "section": "privacy",
@@ -384,54 +456,6 @@
    "source": "SEC Press Releases",
    "date": "2026-11-20T14:28:28Z",
    "feed": "sec-press"
-  },
-  {
-   "section": "congress",
-   "title": "Common Cents Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr10167?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 10167 (GovTrack, signed into law)",
-   "date": "2026-11-20T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "To authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans’ State home, and for other purposes.",
-   "url": "https://www.govtrack.us/congress/bills/119/hr10159?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 10159 (GovTrack, signed into law)",
-   "date": "2026-11-20T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Criminal History Access Act of 2026",
-   "url": "https://www.govtrack.us/congress/bills/119/hr8352?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 8352 (GovTrack, signed into law)",
-   "date": "2026-11-20T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Claiming Age Clarity Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr5284?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 5284 (GovTrack, signed into law)",
-   "date": "2026-11-20T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Peace Officer Standards and Training Agency Information Access Clarification Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr5211?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 5211 (GovTrack, signed into law)",
-   "date": "2026-11-20T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Common Cents Act",
-   "url": "https://www.govtrack.us/congress/bills/119/s1525?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "S. 1525 (GovTrack, signed into law)",
-   "date": "2026-11-20T05:00:00Z",
-   "feed": "govtrack-enacted"
   },
   {
    "section": "privacy",
@@ -562,36 +586,12 @@
    "feed": "sec-speech"
   },
   {
-   "section": "sec",
-   "title": "Remarks at the 2026 Corporate Financial Reporting Insights (CFRI) Conference",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-remarks-2026-cfri-conference-111226-remarks-2026-corporate-financial-reporting-insights-cfri-conference",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-11-12T13:54:08Z",
-   "feed": "sec-speech"
-  },
-  {
    "section": "privacy",
    "title": "Housing and Community Development Act of 1980: Verification of Eligible Status",
    "url": "https://www.federalregister.gov/documents/2026/11/12/2026-23003/housing-and-community-development-act-of-1980-verification-of-eligible-status",
    "source": "Federal Register",
    "date": "2026-11-12T00:00:00Z",
    "feed": "fr-privacy"
-  },
-  {
-   "section": "sec",
-   "title": "The Economics of Attention",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/white-economics-attention-nacd-111126",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-11-11T19:01:58Z",
-   "feed": "sec-speech"
-  },
-  {
-   "section": "sec",
-   "title": "Remarks at the 26th Annual A.A. Sommer Lecture",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/woodcock-remarks-aa-sommer-lecture-111026",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-11-10T18:58:02Z",
-   "feed": "sec-speech"
   },
   {
    "section": "sec",
@@ -610,44 +610,12 @@
    "feed": "calprivacy"
   },
   {
-   "section": "congress",
-   "title": "Bankruptcy Threshold Adjustment Act of 2026",
-   "url": "https://www.govtrack.us/congress/bills/119/s3977?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "S. 3977 (GovTrack, signed into law)",
-   "date": "2026-11-10T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Bankruptcy Threshold Adjustment Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr7730?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 7730 (GovTrack, signed into law)",
-   "date": "2026-11-10T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "America’s National Churchill Museum National Historic Landmark Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr1945?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 1945 (GovTrack, signed into law)",
-   "date": "2026-11-10T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
    "section": "privacy",
    "title": "Pennsylvania Enacts Artificial Intelligence Deceptive Advertising Act",
    "url": "https://www.insideprivacy.com/artificial-intelligence/pennsylvania-enacts-artificial-intelligence-deceptive-advertising-act/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-11-09T21:22:07Z",
    "feed": "insideprivacy"
-  },
-  {
-   "section": "sec",
-   "title": "Closing Remarks at Roundtable on Machine-Understandable Data in the Age of Super Intelligence",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-remarks-super-intelligence-110926",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-11-09T20:27:14Z",
-   "feed": "sec-speech"
   },
   {
    "section": "privacy",
@@ -722,22 +690,6 @@
    "feed": "insideprivacy"
   },
   {
-   "section": "sec",
-   "title": "Two Entities Charged in $130 Million Fraud Scheme That Used False SEC Filings to Boost Investor Confidence",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-110-two-entities-charged-130-million-fraud-scheme-used-false-sec-filings-boost-investor-confidence",
-   "source": "SEC Press Releases",
-   "date": "2026-10-29T16:42:37Z",
-   "feed": "sec-press"
-  },
-  {
-   "section": "sec",
-   "title": "SEC Announces Fiscal Year 2027 Examination Priorities",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-109-sec-announces-fiscal-year-2027-examination-priorities",
-   "source": "SEC Press Releases",
-   "date": "2026-10-23T14:10:00Z",
-   "feed": "sec-press"
-  },
-  {
    "section": "regs",
    "title": "List of Rules To Be Reviewed Pursuant to the Regulatory Flexibility Act",
    "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21657/list-of-rules-to-be-reviewed-pursuant-to-the-regulatory-flexibility-act",
@@ -792,14 +744,6 @@
    "source": "Federal Register",
    "date": "2026-10-15T00:00:00Z",
    "feed": "fr-sec"
-  },
-  {
-   "section": "privacy",
-   "title": "New AI Transparency Requirements Enacted for Advertisers and Deployers",
-   "url": "https://www.insideprivacy.com/advertising-marketing/new-ai-transparency-requirements-enacted-for-advertisers-and-deployers/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-10-14T17:28:50Z",
-   "feed": "insideprivacy"
   },
   {
    "section": "privacy",
@@ -914,14 +858,6 @@
    "feed": "fr-ftc"
   },
   {
-   "section": "privacy",
-   "title": "California Expands Privacy Protections by Strengthening Deletion Rights",
-   "url": "https://privacy.ca.gov/2026/09/california-expands-privacy-protections-by-strengthening-deletion-rights/",
-   "source": "CalPrivacy",
-   "date": "2026-09-28T00:03:19Z",
-   "feed": "calprivacy"
-  },
-  {
    "section": "regs",
    "title": "Rules of Practice",
    "url": "https://www.federalregister.gov/documents/2026/09/24/2026-19598/rules-of-practice",
@@ -944,14 +880,6 @@
    "source": "Federal Register (FTC)",
    "date": "2026-09-22T00:00:00Z",
    "feed": "fr-ftc-notices"
-  },
-  {
-   "section": "regs",
-   "title": "Rescission of Rule 14a-8's Federal Regulation of Shareholder Proposals and Amendments to Rule 14a-4",
-   "url": "https://www.federalregister.gov/documents/2026/09/21/2026-19260/rescission-of-rule-14a-8s-federal-regulation-of-shareholder-proposals-and-amendments-to-rule-14a-4",
-   "source": "Federal Register",
-   "date": "2026-09-21T00:00:00Z",
-   "feed": "fr-sec"
   },
   {
    "section": "privacy",
@@ -1034,14 +962,6 @@
    "feed": "fr-ftc"
   },
   {
-   "section": "privacy",
-   "title": "The EU AI Act - when does it become enforceable now?",
-   "url": "https://www.dataprotectionreport.com/2026/07/the-eu-ai-act-when-does-it-become-enforceable-now/",
-   "source": "Data Protection Report",
-   "date": "2026-07-24T13:37:00Z",
-   "feed": "dataprotection"
-  },
-  {
    "section": "regs",
    "title": "Petition for Rulemaking of Animal Rescuers for Change",
    "url": "https://www.federalregister.gov/documents/2026/04/24/2026-07997/petition-for-rulemaking-of-animal-rescuers-for-change",
@@ -1063,8 +983,8 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (35)",
-  "cg-president": "ok (10)",
+  "privacy-news": "ok (36)",
+  "cg-president": "ok (0)",
   "govtrack-enacted": "ok (20)",
   "govtrack-bills": "error: HTTP 404 (kept 0)",
   "scotusblog": "ok (25)"
