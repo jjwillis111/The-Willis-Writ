@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-05T18:49:38Z",
+ "updated": "2026-12-06T18:46:33Z",
  "items": [
+  {
+   "section": "scotus",
+   "title": "Fort Hood shooter executed by firing squad after Supreme Court again denies request to put his execution on hold",
+   "url": "https://www.scotusblog.com/2026/12/fort-hood-shooter-asks-supreme-court-to-put-his-execution-on-hold/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-05T19:54:49Z",
+   "feed": "scotusblog"
+  },
   {
    "section": "privacy",
    "title": "California Proposed Rules Would Add New Regulatory Layer to CCUS Projects",
@@ -26,14 +34,6 @@
    "feed": "scotusblog"
   },
   {
-   "section": "scotus",
-   "title": "Supreme Court denies Fort Hood shooter's request to put his execution on hold",
-   "url": "https://www.scotusblog.com/2026/12/fort-hood-shooter-asks-supreme-court-to-put-his-execution-on-hold/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-04T19:26:55Z",
-   "feed": "scotusblog"
-  },
-  {
    "section": "privacy",
    "title": "HHS Finalizes Significant HIPAA Privacy Rule Updates",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOM1ZkeWgyRkJOcU5YbXh0WkxPRFNMcUpxQkVQbXoyZ21Jc19Yck53U0Z3enVETlpBTmkxNVRnLWN0Z1ZTdVJGbDZZRXI5NDVZUkxRWUZETGZFRkRlX0FWWWlUWHZnUDFoNzRjbDV4LXFYUnhzb19aaXZHclZhc0h1QXQyWEZ1bXZmUlNyVlFWWVE2NlFsdG5SckNhdFJZU2Rid00yU05ja3BQejQ5UmM5dm53?oc=5",
@@ -56,14 +56,6 @@
    "source": "CalPrivacy",
    "date": "2026-12-04T18:21:05Z",
    "feed": "calprivacy"
-  },
-  {
-   "section": "privacy",
-   "title": "Won Law Firm Holds Seminar on Revised Privacy Law's Business Impact",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1sdEpybXJUam1QdHZhLXNsNHMwb2lWM3VNYk1JN1hfd05najJKajZOR0FrZi1pTmdSelQxaUdUSk5nRy0zUXdtU2I1dXpVUmJERnptQXh6UDI?oc=5",
-   "source": "파이낸셜뉴스",
-   "date": "2026-12-04T16:48:03Z",
-   "feed": "privacy-news"
   },
   {
    "section": "privacy",
@@ -208,6 +200,14 @@
    "source": "H.R.973 (Congress.gov, sent to the President)",
    "date": "2026-12-04T05:00:00Z",
    "feed": "cg-president"
+  },
+  {
+   "section": "privacy",
+   "title": "Meta tells Canadian privacy regulator it will improve aid to hacked users",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQaUR2a3dMbXd0WXpnb0kwbWFBWVZYVGtSa3ppLWY1ZEJVSHUxaHg0V3VOaHlFeGxET3NYcFZrX3ZhWWpWcWE1enJsUWFKRWE2dFFScDRHRTFvLWhxTF9TSUtpVWU0MGllcm1EWEJJWktGZG9BNEdOZVFGVVpNaVNSRGdJYVR1WVFOQ1lNTXFPaXZLLW1BQ25wODMzSnhIUDR4cVNOT2tMTzRpQWpMSkF6TTJEWGI5eTFDZC1XUWg1ZmJ4ZzVPZTV4N1ZucW52VFNvdXhLatIBWkFVX3lxTE5XSklqbEdQd2lfa00tNzNwTjZTRUpCaVZ3QS1CY2hjZHNrQ3JDd1JfX1BJNVozVEpVWUZZVWZJRWEwTG9weWlFVUtnMktwRkdSU3JlMlRqRnJOUQ?oc=5",
+   "source": "MLex",
+   "date": "2026-12-04T00:26:04Z",
+   "feed": "privacy-news"
   },
   {
    "section": "regs",
@@ -1047,7 +1047,7 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (47)",
+  "privacy-news": "ok (31)",
   "cg-president": "ok (8)",
   "govtrack-enacted": "ok (20)",
   "govtrack-bills": "error: HTTP 404 (kept 0)",
