@@ -1,6 +1,134 @@
 {
- "updated": "2026-12-06T18:46:33Z",
+ "updated": "2026-12-07T23:52:29Z",
  "items": [
+  {
+   "section": "sec",
+   "title": "Statement in Connection With the 2026 AICPA Conference on Current SEC and PCAOB Developments",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/hohl-statement-aicpa-conference-120726",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-07T20:55:15Z",
+   "feed": "sec-speech"
+  },
+  {
+   "section": "privacy",
+   "title": "Brazilian regulator finds public schools violated biometric data privacy",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORGx1NmVZeWl5My1kY1ctTENLQWNKUXFwY3RNZjdZaDRlSVdjUzctcGxkTWpBOUVJT1l2aWJxX09OWGVyUVBNd1hlTDFaY091R0Zua2tieF90RXdvZlBZVU9kQmhsRmQzQTVtcF83X3hybWlfdzhIbGZKbW1qZzhjejFjZHV4UkNkdm1Ba0g0X3lQem9FM21uT0ZZSm9XUURZSkwyMFl1TFhZLUhCb3pzMw?oc=5",
+   "source": "Biometric Update",
+   "date": "2026-12-07T20:10:00Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "sec",
+   "title": "Statement on the Commencement of Overnight Trading on U.S. Exchanges",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-statement-commencement-overnight-trading-120726-statement-commencement-overnight-trading-us-exchanges",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-07T19:23:06Z",
+   "feed": "sec-speech"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges Recently Extradited Russian National in $40 Million Fake CD Investment Scheme",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+   "source": "SEC Press Releases",
+   "date": "2026-12-07T17:58:00Z",
+   "feed": "sec-press"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges Co-Founders, Former CFO, and Tennessee-Based Whiskey Company Uncle Nearest for Fraudulently Inflating Millions of Dollars of Revenue to Attract Private Investors",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+   "source": "SEC Press Releases",
+   "date": "2026-12-07T17:09:00Z",
+   "feed": "sec-press"
+  },
+  {
+   "section": "scotus",
+   "title": "Supreme Court declines to act on several Trump-linked petitions; turns down cases involving pro-Palestinian student protests and former Illinois House speaker",
+   "url": "https://www.scotusblog.com/2026/12/supreme-court-declines-to-act-on-several-trump-linked-petitions-turns-down-cases-involving-pro-p/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-07T17:09:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "New HIPAA Privacy Rule: Why Covered Entities and Business Associates Need to Review Their BAAs",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMGUwckFIaU1KaDdkcGNueEIxak5HTFhSR0Q3S2ZadHRjTGVja3ViOWllUk5vUnU2RkppOHN6N3ZSZER0d29MLVNyUDdlQUk2ejA3cEdFa1F3eEdVNnhka3ZuR2J1aEtiYXpOLUFua1JvcldnN2hBZ29Td0RLRmF2Rm9ZSnlhT3I5cEVMVFZueEpoMjhCTmRBQWc4dEd6bnA0NTFtQXhielJXZzdHSVJQaWh3YUk?oc=5",
+   "source": "Buchanan Ingersoll & Rooney PC",
+   "date": "2026-12-07T17:00:29Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "scotus",
+   "title": "Court to hear argument on whether man’s religious-rights case can go forward",
+   "url": "https://www.scotusblog.com/2026/12/court-to-hear-argument-on-whether-mans-religious-rights-case-can-go-forward/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-07T14:30:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "SCOTUSblog Forums: In conversation with the ACLU",
+   "url": "https://www.scotusblog.com/2026/12/scotusblog-forums-in-conversation-with-the-aclu/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-07T14:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "A new addition to the oral argument docket",
+   "url": "https://www.scotusblog.com/2026/12/new-addition-to-the-oral-argument-docket/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-07T14:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "Reddit Withdraws Appeal Over £14.5m Data Privacy Fine",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMjF5dzY5QVhYc2dkRUFhU09PZ1RGTV9oS25oLTc0R01ydmNLU3BmWDIxbXV6YkFCNTlEaldLVzdSRzlzSlFZZnBIYXVBdDZORElYNF9ZUnBnZ0pSMmJwb25SX3NyNEVZUTZHYzEwcmROaGJpbDZkX1dDd1hZdDgtQkwtSQ?oc=5",
+   "source": "Infosecurity Magazine",
+   "date": "2026-12-07T10:45:00Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "AI and health care - clinic’s ambient audio recordings not discoverable",
+   "url": "https://www.dataprotectionreport.com/2026/12/ai-and-health-care-clinics-ambient-audio-recordings-not-discoverable/",
+   "source": "Data Protection Report",
+   "date": "2026-12-07T06:00:00Z",
+   "feed": "dataprotection"
+  },
+  {
+   "section": "privacy",
+   "title": "Is it legal for banks to share your Social Security number with Reddit or X? What privacy law says",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQY1o1STgxTmd4dmxRdEpXTExIWVZWQV95NUppaEh5S3A3T0duQS03WmF0LTFfU2RSYjBGQXVhaFpYX1dPMVEtcWlsLUZ3NVBSM2N5ekRuSFRodlhZOU5CeHp3ZTlsVVRleXdhdFJUOWZTSElfaFU0QWt2M3N2SjE2T0NBM3pNZG1LeFdTcmUwdVFiaDRpalp2UzVMWEVPM2Y0d1pxUTE5RzcxcWJJSFNwWVp0eUpKR2ZNVFIxMG5sTHg?oc=5",
+   "source": "Nacionale",
+   "date": "2026-12-07T04:35:00Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "Trump administration routed $300M from TikTok's children's privacy settlement to White House ballroom and DC arch projects, NYT reports",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOTGV4ZGs0dEJKRC1rdjEzRUpkZk8yRzJ2ekNOT3BfVlRXd05TRUk1WVR1cFducDA5dnNKdloyWWNhVmlaLVFLYmhaT0VOMUhlc0ZDY1U4QXI2Tl8tZHk1OUEzaE45eS1Db3BKNGZVeFFaeVJoS0lCYy1EUV9vaTVhdmVRUzdZb1MyNmJpckNLVDZIN1Y2XzFmRTE0emRGbmJkMVI0MEs4d0VGLVlwMTEwcGladEo2X29uZGo2TW5IMDRYWVdKVlFQcmVGU0piUHdIUjFqTS1TdGlkS1R3ZHRISnFJcDQ3MHc?oc=5",
+   "source": "MLQ.ai",
+   "date": "2026-12-07T01:45:06Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "Claude User Claims Anthropic Violated Illinois Biometric Privacy Law 11/19/2026",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOXBSMGx4MTVDMGdfV25Ea2h1bGJvTmgwX1RVTm9RbjVIekNjZDViejV1WkZuLV94Um85YWFRTnNKQ0lJdnZfZXN1bVlfRzJvRTRBSF9OdkQwZmFtaXZHeDhQSjhzZk13MWpmOEk1R2ZpcVktMWt1VThjYks1UnkxUTlyVDlIcjlEeWdxNXNuNnFxVWpBRU1rMEdGSWZIallzYXpJS0cxTDJibkNod3c?oc=5",
+   "source": "MediaPost",
+   "date": "2026-12-07T01:01:24Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "Flock announces security changes after dozens of reports of law enforcement abuse and public backlash",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUnN0UGQ1dXZYdng3WWlya25qdWVCRGk0ZWNBcEFkbVp6ZEY3Z214U0pyZVRsRU9KM0FHU2NYV2ZCNnhXNXpMSnZkTndKbjZqUy1aZ2dJMkZza240SjlIRHE4d0dHZW9zV3daNWJveDRoZlpwU0IzT3NrNWp6d21BTU9PSzhCNnJuM2Fnd2RSZUdWempCTlcwWHlUQWFNai1H0gGmAUFVX3lxTE9SR1FwSjJzTEFHdVdMdzQyRlV1SkZDWVBSMHAxLUVEcTJuRWRQY250LV9HR3RtOHAwMElQbHBVTXhCcVh1d1l1SkxNcEZTcnQ0cGw1aVJqT3NQSW8tU0RVS3JPbmNzYktDMDcyaWJXWmpwOF9GQmRuTXdndnRRWTNuTHEzNC1LRkJNWEE5WElzVlBWN25fSDZmOVJVcmFhbzZsb1ROeWc?oc=5",
+   "source": "ABC News - Breaking News, Latest News and Videos",
+   "date": "2026-12-06T21:08:56Z",
+   "feed": "privacy-news"
+  },
   {
    "section": "scotus",
    "title": "Fort Hood shooter executed by firing squad after Supreme Court again denies request to put his execution on hold",
@@ -58,28 +186,12 @@
    "feed": "calprivacy"
   },
   {
-   "section": "privacy",
-   "title": "Reddit defends privacy, safety record despite dropping UK fine appeal",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdVIwU2ktVjUtOWNlb2VLYlRIV08wVzM1R3Y0VldUS1Q0UEMtUFRac0pCNTNnYWRpZ1ZNYi1fRkRLNDVuUHZvNFR1TDJBS2pDYnA4cWdtdmQ0Rmtjd0hlRjJ2bVduTWlvRTlyNEM0eXRrbDNMVlBhaEdwckttc3RhbHhUY05idjVNZi0tbldGZm5PZGRzalI4OXJzYTlhODQzRWlOS1pQWklHU01tWm5DMklUUmpCN09vS25NX1Flem5Mal93V3lWVTJJMk1QUdIBWkFVX3lxTFB6c0lCVTRDZGxxb2tlVHUyUGtnYzR0anFWNUJnTTg4Q3JnbExneDVyN0pvNUZURkMzdUQtM2RlbGFMdkptOGNfOEpKTWgxTXF1cHJLT01JRXY2QQ?oc=5",
-   "source": "MLex",
-   "date": "2026-12-04T14:56:27Z",
-   "feed": "privacy-news"
-  },
-  {
    "section": "scotus",
    "title": "Justices to consider voting requirements in Arizona",
    "url": "https://www.scotusblog.com/2026/12/justices-to-consider-voting-requirements-in-arizona/",
    "source": "SCOTUSblog",
    "date": "2026-12-04T14:30:00Z",
    "feed": "scotusblog"
-  },
-  {
-   "section": "privacy",
-   "title": "Reddit withdraws appeal against UK children’s privacy fine",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMW94WjRQbDR6Z1BSdUdiVmw5dW1SVmV3enFQZzVWUHVIWmFzcWdpUk5PLVdvQ2JvSTl3S05tR1YweU9RbG1jd3RuTVcya2dBSUozUWxGTDhrakszUEstQU8xZElXUEhFa3E3anRtUEdRTGRQdVBLZm14VmpvQlUta0ZQNkRJRUJueHA1LW5QRlM1dUpPbFN3T01zb04wbDYtSjhuckk4a1pxVXQ2bmFSQ1RpcThraThLcFdZYThqNDbSAVpBVV95cUxOS1Q4MElvYXU5Y0docVUwLTRpRzlhRUZTdFFoeUZULUFUdzZNaGRSZjc5Mk5KX2Z3UVZmWVUzZWpUczBMR3hZb202YUFTajg3Umo0REM3LUx5TEE?oc=5",
-   "source": "MLex",
-   "date": "2026-12-04T14:01:06Z",
-   "feed": "privacy-news"
   },
   {
    "section": "scotus",
@@ -98,44 +210,12 @@
    "feed": "sec-press"
   },
   {
-   "section": "privacy",
-   "title": "Flock announces security changes after dozens of reports of law enforcement abuse and public backlash",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUnN0UGQ1dXZYdng3WWlya25qdWVCRGk0ZWNBcEFkbVp6ZEY3Z214U0pyZVRsRU9KM0FHU2NYV2ZCNnhXNXpMSnZkTndKbjZqUy1aZ2dJMkZza240SjlIRHE4d0dHZW9zV3daNWJveDRoZlpwU0IzT3NrNWp6d21BTU9PSzhCNnJuM2Fnd2RSZUdWempCTlcwWHlUQWFNai1H0gGmAUFVX3lxTE9SR1FwSjJzTEFHdVdMdzQyRlV1SkZDWVBSMHAxLUVEcTJuRWRQY250LV9HR3RtOHAwMElQbHBVTXhCcVh1d1l1SkxNcEZTcnQ0cGw1aVJqT3NQSW8tU0RVS3JPbmNzYktDMDcyaWJXWmpwOF9GQmRuTXdndnRRWTNuTHEzNC1LRkJNWEE5WElzVlBWN25fSDZmOVJVcmFhbzZsb1ROeWc?oc=5",
-   "source": "ABC News - Breaking News, Latest News and Videos",
-   "date": "2026-12-04T13:09:45Z",
-   "feed": "privacy-news"
-  },
-  {
    "section": "sec",
    "title": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
    "source": "SEC Press Releases",
    "date": "2026-12-04T11:47:02Z",
    "feed": "sec-press"
-  },
-  {
-   "section": "privacy",
-   "title": "Texas’ Incoming Attorney General Says He Won’t Enforce Women’s Privacy Law",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPWUVydE45bWNmczBEbkFDZkFoRUZPUEQzQnpJZzlIMm1EZ2tJOUF5ZkE0ZVRRa2tScmxZZHAtdzlubjJvd3NVeE5CWVBUcEhGVF9ySnRXbU9lbGJiZjVuNXNpTlBfSTdYN08wWkNFYTZyaENJbUlnSThJSVFOSXNZdFp1Q2VvNkZQYWJUMnBiTXFrRFdwSFBHTzgzZWt3YUNBakRoejlSUFl5YTgwclRJeUV2S0l5anhMaHA3a2Y3VGJ6UVpaSFdRRXQwLXVXWWctdUZVQWZRczIxbjN5Wk1JdUJZeGdLVDRoNkHSAcwBQVVfeXFMUFFEUzZ3WFFHdmlkMzF1QWZZaXRHcmU3dVZ5dFVTai1DZTBzbzE4cWc5Q0hycnM4ZGdXS3FqM1gyVUxjbGNNYnRmZmEzY3A5cHZQSGZ6a3RKWUtYQ3FBd18xLWYzdkRjYmhVbUM5WWZfWWszcjItUTBzbm1YcnZPYi1Ga3BCeWtZd3lvekNnRXFUUlFyNnlnV3RnanJFZzhHNWRHakVMS0RoamRtNzNEMVFzWXJyR0JWdXNaVXhhUzF2VWRwSnp2YkE2S0Ju?oc=5",
-   "source": "NewsRadio 740 KTRH",
-   "date": "2026-12-04T10:15:05Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "AI enforcement efforts continue with New York Attorney General unit",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTFdRRVhWWS1lZnJ2dHJwbi1Sb1JmSm5XMTkwcUlmZzNUZHdOVTVtQzdKajlHeGZhbnVWZ0kwMGpVZDhzVFp6aGhQSm1EVDVjeFA5M3lYZmo5X0tFTnRTdWZaZEJUVzlUMG1zQjY0UEV5UkxRTkUxRElkQ1pJUXF3X1hZdUp3R0pBRkg0?oc=5",
-   "source": "Lexology",
-   "date": "2026-12-04T09:23:14Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Won Law Firm holds seminar on corporate data privacy and AI",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbnhwV2RuMW51NFNoVWZ1dzZ0N3MwREtHRWozVGtfZzNYVHBncVZlblhpSmFRNkdxMWxDQ0tJMWoxR3JHTmJYb3dUX3pnR1BrSDBHUWZ4MWdXUXgwa1RhUnY4Vm5UUXFpT1l5Qk90eW1UOFQ5bEF6Nl81WWgwel9SYWFCRGhmTHBPR193TGlHdUJjX1gz0gGUAUFVX3lxTE1ueHBXZG4xbnU0U2hVZnV3NnQ3czBES0dFajNUa19nM1hUcGdxVmVuWGlKYVE2R3ExbENDS0kxajFHckdOYlhvd1RfemdHUGtIMEdRZngxZ1dReDBrVGFSdjhWblRRcWlPWXlCT3R5bVQ4VDlsQXo2XzVZaDB6X1JhYUJEaGZMcE9HX3dMaUd1QmNfWDM?oc=5",
-   "source": "Chosunbiz",
-   "date": "2026-12-04T07:48:00Z",
-   "feed": "privacy-news"
   },
   {
    "section": "congress",
@@ -200,14 +280,6 @@
    "source": "H.R.973 (Congress.gov, sent to the President)",
    "date": "2026-12-04T05:00:00Z",
    "feed": "cg-president"
-  },
-  {
-   "section": "privacy",
-   "title": "Meta tells Canadian privacy regulator it will improve aid to hacked users",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQaUR2a3dMbXd0WXpnb0kwbWFBWVZYVGtSa3ppLWY1ZEJVSHUxaHg0V3VOaHlFeGxET3NYcFZrX3ZhWWpWcWE1enJsUWFKRWE2dFFScDRHRTFvLWhxTF9TSUtpVWU0MGllcm1EWEJJWktGZG9BNEdOZVFGVVpNaVNSRGdJYVR1WVFOQ1lNTXFPaXZLLW1BQ25wODMzSnhIUDR4cVNOT2tMTzRpQWpMSkF6TTJEWGI5eTFDZC1XUWg1ZmJ4ZzVPZTV4N1ZucW52VFNvdXhLatIBWkFVX3lxTE5XSklqbEdQd2lfa00tNzNwTjZTRUpCaVZ3QS1CY2hjZHNrQ3JDd1JfX1BJNVozVEpVWUZZVWZJRWEwTG9weWlFVUtnMktwRkdSU3JlMlRqRnJOUQ?oc=5",
-   "source": "MLex",
-   "date": "2026-12-04T00:26:04Z",
-   "feed": "privacy-news"
   },
   {
    "section": "regs",
@@ -282,14 +354,6 @@
    "feed": "scotusblog"
   },
   {
-   "section": "scotus",
-   "title": "Key takeaways from a major argument on gun rights",
-   "url": "https://www.scotusblog.com/2026/12/key-takeaways-from-a-major-argument-on-gun-rights/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-03T14:00:00Z",
-   "feed": "scotusblog"
-  },
-  {
    "section": "privacy",
    "title": "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority",
    "url": "https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/",
@@ -306,36 +370,12 @@
    "feed": "govtrack-enacted"
   },
   {
-   "section": "scotus",
-   "title": "A half-dozen Thanksgiving leftovers",
-   "url": "https://www.scotusblog.com/2026/12/a-half-dozen-thanksgiving-leftovers/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-02T20:00:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "Supreme Court appears divided over whether bans on AR-15-style semiautomatic rifles violate the Second Amendment",
-   "url": "https://www.scotusblog.com/2026/12/supreme-court-appears-divided-over-whether-bans-on-ar-15-style-semiautomatic-rifles-violate-the-/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-02T19:15:58Z",
-   "feed": "scotusblog"
-  },
-  {
    "section": "sec",
    "title": "SEC Publishes Guidance Regarding Proxy Voting Responsibilities for Investment Advisers",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers",
    "source": "SEC Press Releases",
    "date": "2026-12-02T18:15:00Z",
    "feed": "sec-press"
-  },
-  {
-   "section": "scotus",
-   "title": "Court to hear parents’ right to challenge gender transition policies for children in shelters",
-   "url": "https://www.scotusblog.com/2026/12/justices-to-consider-parents-right-to-challenge-gender-transition-policies-for-children-in-shelt/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-02T14:30:00Z",
-   "feed": "scotusblog"
   },
   {
    "section": "sec",
@@ -627,27 +667,11 @@
   },
   {
    "section": "sec",
-   "title": "Statement on Proposing Release for Executive Compensation Disclosure Reform",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-statement-executive-compensation-111326",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-11-13T16:58:40Z",
-   "feed": "sec-speech"
-  },
-  {
-   "section": "sec",
    "title": "SEC Proposes Executive and Director Compensation Disclosure Reforms",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-114-sec-proposes-executive-director-compensation-disclosure-reforms",
    "source": "SEC Press Releases",
    "date": "2026-11-13T16:57:00Z",
    "feed": "sec-press"
-  },
-  {
-   "section": "sec",
-   "title": "Mo’ Data, Mo’ Problems",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/selway-remarks-baruch-college-conference-111326",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-11-13T14:00:00Z",
-   "feed": "sec-speech"
   },
   {
    "section": "privacy",
@@ -714,14 +738,6 @@
    "feed": "fr-ftc"
   },
   {
-   "section": "sec",
-   "title": "SEC Adopts Amendments to Update Definitions of Small Entity for Investment Companies and Investment Advisers",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-112-sec-adopts-amendments-update-definitions-small-entity-investment-companies-investment-advisers",
-   "source": "SEC Press Releases",
-   "date": "2026-11-04T16:28:00Z",
-   "feed": "sec-press"
-  },
-  {
    "section": "privacy",
    "title": "CPPA Proposes Amendments to Opt-Out Preference Signal Regulations",
    "url": "https://www.insideprivacy.com/ccpa/cppa-proposes-amendments-to-opt-out-preference-signal-regulations/",
@@ -736,14 +752,6 @@
    "source": "Federal Register",
    "date": "2026-11-03T00:00:00Z",
    "feed": "fr-privacy"
-  },
-  {
-   "section": "sec",
-   "title": "SEC Issues Exemptive Relief from Treasury Clearing Requirements for Certain Inter-Affiliate and Non-U.S. Repo Transactions",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-111-sec-issues-exemptive-relief-treasury-clearing-requirements-certain-inter-affiliate-non-us-repo",
-   "source": "SEC Press Releases",
-   "date": "2026-10-30T19:30:00Z",
-   "feed": "sec-press"
   },
   {
    "section": "privacy",
@@ -1002,14 +1010,6 @@
    "feed": "fr-ftc-notices"
   },
   {
-   "section": "privacy",
-   "title": "NYDFS levies $250,000 fine on licensee for inadequate cyber risk assessment",
-   "url": "https://www.dataprotectionreport.com/2026/08/nydfs-levies-250000-fine-on-licensee-for-inadequate-cyber-risk-assessment/",
-   "source": "Data Protection Report",
-   "date": "2026-08-18T05:00:00Z",
-   "feed": "dataprotection"
-  },
-  {
    "section": "regs",
    "title": "Petition for Rulemaking of Matheus Garcia Pereira",
    "url": "https://www.federalregister.gov/documents/2026/08/04/2026-15824/petition-for-rulemaking-of-matheus-garcia-pereira",
@@ -1047,7 +1047,7 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (31)",
+  "privacy-news": "ok (27)",
   "cg-president": "ok (8)",
   "govtrack-enacted": "ok (20)",
   "govtrack-bills": "error: HTTP 404 (kept 0)",
