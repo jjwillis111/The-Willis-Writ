@@ -1,17 +1,185 @@
 {
- "updated": "2026-12-10T00:57:57Z",
+ "updated": "2026-12-11T03:37:07Z",
  "items": [
   {
+   "section": "scotus",
+   "title": "Trump administration asks justices to overturn or pause lower court ruling allowing protections for Venezuelan nationals",
+   "url": "https://www.scotusblog.com/2026/12/trump-administration-asks-justices-to-overturn-or-pause-lower-court-ruling-allowing-protections-/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-10T23:13:43Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "Court hears argument arising from man’s attempt to have Jewish services in his home",
+   "url": "https://www.scotusblog.com/2026/12/court-hears-argument-stemming-from-mans-attempt-to-have-jewish-services-in-his-home/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-10T23:06:43Z",
+   "feed": "scotusblog"
+  },
+  {
    "section": "privacy",
-   "title": "Supreme Court allows suit over data sharing based on decades-old video privacy law to proceed",
+   "title": "Unanimous Supreme Court Adopts Broad Reading of VPPA “Consumer” in Salazar v. Paramount Global",
+   "url": "https://www.insideprivacy.com/data-privacy/unanimous-supreme-court-adopts-broad-reading-of-vppa-consumer-in-salazar-v-paramount-global/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-10T22:12:08Z",
+   "feed": "insideprivacy"
+  },
+  {
+   "section": "privacy",
+   "title": "An old video privacy law just got new life. Here’s why internet users should care",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQekxLVHZreVc4aTVpTzYtWWN3blcySUl0UVh0blg2TnZDaHotbUhfd0J5enBVUmNiUmpVNEtxWTBwRlR3eGJocTd1YThlNklVV185Y1RsdXdwUTZlY1NlMFZFd2RnUUxfV2xrN1FUREUtaHhwdUt4NHBUWGVibnI0Ump6aTZTODFnUUNIRjFKcw?oc=5",
+   "source": "Yahoo",
+   "date": "2026-12-10T22:09:52Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "Congress Can Learn Lessons From a Video Privacy Law Passed in the 1980s",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOHVuUEhhc0MwU21KWVBIckxKUXc5QjhyczF0U3ltMHpzeHF0dV9BWVVTNEhoRnRhLVQ4ZDJGVnFISXVMbWd0QS1QY2Y3ZVhQcDFyUHd4SnJVRVBSaGY2cWxQbkxteHI5c3M3NTFjT09oa0dOTUxBMjdQZEo4Q0pFa3NaRUhMMkpOSHROZEVyMldWVkhfMHhUcTk4bw?oc=5",
+   "source": "Electronic Frontier Foundation",
+   "date": "2026-12-10T21:45:25Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "sec",
+   "title": "Remarks Before the Financial Stability Oversight Council",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-remarks-fsoc-meeting-121026",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-10T21:11:48Z",
+   "feed": "sec-speech"
+  },
+  {
+   "section": "privacy",
+   "title": "CCPA Compliance vs GDPR: 4% Fines vs Opt-Out Rules",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNTdTcHdyX2w3cnFZSG9BYUJsVXFycXZueWJ2TTBSUXhZMzFMSGI2aTlxLVQtYXowY0hDQzlSWkktQTI0bmJkaFZDSkNEano3MGdwZThYX3Z5T210cHh6MEhNTGt6RElWb01hZGVhNUduVFRqcjhhYTlsbmZhQ1A4V1pHTV9Gb3lSc3ZCRloyVQ?oc=5",
+   "source": "shattered.io",
+   "date": "2026-12-10T20:40:25Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "Data Privacy and Cybersecurity Client Alert | December 2026 | Bought The Candy, Not The Movie? The Supreme Court Grants You Consumer Status Under The VPPA",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOUUNUN0poZ2pTdlJKSTBwMkxqWVlJX3B2MFZxX0VlbVlUU3pXWjB2WVYzOUFvWWZSMnd4blZNb05paE9vUC15c1RJdlZsWHlUeW56ZDg3QWxBakRXM0xtczFaUG5BdGQzckRDMTFaVXZJUFdSWUpjeVlERGhFREtpZS02ZWFCeTA?oc=5",
+   "source": "JD Supra",
+   "date": "2026-12-10T20:18:46Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "The privacy law of algorithmic pricing",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWjNmNXI2dUJDMmR4UFVhNGJoLVlvZG8yU24zRkxlZjA1c2NVSnpwMjFHRzYwd2MwMnFiV3ZxakdESVc3Y1ZlWUlTOGFfOHc0NEs1SkVkVGdEMXRwZjdlRzhjTVpYeE85TzJNa0QwRlJ3X0h1TUdabDFwX2l6U3pHYUhJWGNYc1pHMTRrVTM3bHFOZnpzNVhCQVpaRUxYLXZ2M2c?oc=5",
+   "source": "Dentons",
+   "date": "2026-12-10T19:30:59Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "CalPrivacy, Nationwide Partners Announce Bipartisan Privacy Sweep to Enforce Consumers’ Right to Opt-Out of the Sale of Their Personal Information through Opt-out Preference Signals",
+   "url": "https://privacy.ca.gov/2026/12/calprivacy-nationwide-partners-announce-bipartisan-privacy-sweep-opt-out-preference-signals/",
+   "source": "CalPrivacy",
+   "date": "2026-12-10T17:00:55Z",
+   "feed": "calprivacy"
+  },
+  {
+   "section": "sec",
+   "title": "Statement on Proposed Amendments to Modernize the Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-channel-121026-statement-proposed-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-10T15:29:48Z",
+   "feed": "sec-speech"
+  },
+  {
+   "section": "scotus",
+   "title": "Guiding the lower courts?",
+   "url": "https://www.scotusblog.com/2026/12/guiding-the-lower-courts/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-10T15:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
+   "source": "SEC Press Releases",
+   "date": "2026-12-10T14:57:00Z",
+   "feed": "sec-press"
+  },
+  {
+   "section": "scotus",
+   "title": "Forecasting the Supreme Court’s AR-15 decision: Five votes, but for what?",
+   "url": "https://www.scotusblog.com/2026/12/forecasting-the-supreme-courts-ar-15-decision-five-votes-but-for-what/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-10T14:30:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "Major HIPAA Privacy Rule Changes Coming in 2027: An Update for Hospitals, Providers and Healthcare Organizations",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQRW10UXhOeXhZZlFZMDBFNjR4VFhzUzhDQUNlN3pzU3BHQ1k4SWhmekVjbG1LSXhiMDRybUVxRFpCT0k5cGE2TW5vUFhXUFRCTnpnQXA4RGctdWh1bHhzeFRsUUVWSmJZXzFVM1FNMUc4MXZOeE1GQ2kxNlJHdWxnVDBSaXZQWnU1NXc?oc=5",
+   "source": "JD Supra",
+   "date": "2026-12-10T14:28:14Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "sec",
+   "title": "Statement on the Off-Channel Communications Safe Harbor and Amendments to the Investment Advisers Recordkeeping Rule",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-statement-recordkeeping-rule-121026-statement-channel-communications-safe-harbor-amendments-investment-advisers-recordkeeping-rule",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-10T14:09:36Z",
+   "feed": "sec-speech"
+  },
+  {
+   "section": "scotus",
+   "title": "Justices hear third-country deportation case",
+   "url": "https://www.scotusblog.com/2026/12/justices-hear-third-country-deportation-case/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-10T14:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "Unanimous Supreme Court Ruling Broadens Consumer Protections Under 1988 Privacy Law",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZ0I5RWpURnQ2T1pBdUxobl9aZ2ZMUkpvYU85Q0VTV21ZdFJMeVJERzE5ekpXRVMxZHBCYU5ZYUl6RzhiT0hadTJlN0F3S29vd1RxaEFMa1JHUER0eXdqNWxNQm40NlFKM0JVZTZCeEttYWFlck9hUTZ1SGJGN09QOXNIZXVSNWlzU2djeHVlWkFyY2hicTNDSnNjMDlXaXktNlFfQWNYSGVHbEpmZ0RzODBpWlZBNFhZc09ONi1n?oc=5",
+   "source": "The Maine Wire",
+   "date": "2026-12-10T13:30:49Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "Flock announces security changes after dozens of reports of law enforcement abuse and public backlash",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUnN0UGQ1dXZYdng3WWlya25qdWVCRGk0ZWNBcEFkbVp6ZEY3Z214U0pyZVRsRU9KM0FHU2NYV2ZCNnhXNXpMSnZkTndKbjZqUy1aZ2dJMkZza240SjlIRHE4d0dHZW9zV3daNWJveDRoZlpwU0IzT3NrNWp6d21BTU9PSzhCNnJuM2Fnd2RSZUdWempCTlcwWHlUQWFNai1H0gGmAUFVX3lxTE9SR1FwSjJzTEFHdVdMdzQyRlV1SkZDWVBSMHAxLUVEcTJuRWRQY250LV9HR3RtOHAwMElQbHBVTXhCcVh1d1l1SkxNcEZTcnQ0cGw1aVJqT3NQSW8tU0RVS3JPbmNzYktDMDcyaWJXWmpwOF9GQmRuTXdndnRRWTNuTHEzNC1LRkJNWEE5WElzVlBWN25fSDZmOVJVcmFhbzZsb1ROeWc?oc=5",
+   "source": "ABC News - Breaking News, Latest News and Videos",
+   "date": "2026-12-10T10:50:55Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "US Supreme Court broadly interprets 1980s video privacy law for digital era",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNenN1OS1MNkQ5OUhodzhwQ1duU1c5SURYSzRMamJTNF9zNVZrczloak1NRGE3LVpoT1gtU29kbXUtSXBFSDdRMW45eWItQTdpQU1wNnB2RWJPcDZ5TVZldXppazQ2UjBteHZlM2c5Znl1S0RyWnhHV3pvcTJ2MVFUU2M0bTgybWE2a2dPdlBXSFFHd1lRZW9JMXhyMVZFLWZlMnNSRUUtYUcwSlVJd0xyZm9wRzluQU5EWjVRS1RlSGRYdFBGN2RBMVlZREtPR3dqZzNUclRQTWtMUUVFUHl0Z1FqUENNZ9IB5gFBVV95cUxNenN1OS1MNkQ5OUhodzhwQ1duU1c5SURYSzRMamJTNF9zNVZrczloak1NRGE3LVpoT1gtU29kbXUtSXBFSDdRMW45eWItQTdpQU1wNnB2RWJPcDZ5TVZldXppazQ2UjBteHZlM2c5Znl1S0RyWnhHV3pvcTJ2MVFUU2M0bTgybWE2a2dPdlBXSFFHd1lRZW9JMXhyMVZFLWZlMnNSRUUtYUcwSlVJd0xyZm9wRzluQU5EWjVRS1RlSGRYdFBGN2RBMVlZREtPR3dqZzNUclRQTWtMUUVFUHl0Z1FqUENNZw?oc=5",
+   "source": "ETLegalWorld",
+   "date": "2026-12-10T07:10:55Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "Transparency in Property Broker Transactions",
+   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
+   "source": "Federal Register",
+   "date": "2026-12-10T00:00:00Z",
+   "feed": "fr-privacy"
+  },
+  {
+   "section": "privacy",
+   "title": "Court allows suit over data sharing based on decades-old video privacy law to proceed",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRjZBeWhjNGJ5RmwwS0xZUmt5OUxSaWlJTmIzSkRNa3lyLUxEUlFrc3RNTEJUSm9lVGdyMVM5Z1JxX1Rvd2h4Tk04R0tWcnpER1FmX1JhM3dDc0NWM2hrX0pSSVpadU5yZVh4ZU5nNVNSZ0U4RTdQcVpFaVpjV3NGQUtmOG45dXRMRlVaTGc0YTU3NUt3bWs3NU1rcFBMSlI4VklHRzJYU2xFQUlLdDNobjFZYW1udTB3X2dTUlFlV1R5ZXNDcnFjcw?oc=5",
    "source": "SCOTUSblog",
-   "date": "2026-12-09T23:43:14Z",
+   "date": "2026-12-09T23:44:16Z",
    "feed": "privacy-news"
   },
   {
    "section": "scotus",
-   "title": "Supreme Court allows suit over data sharing based on decades-old video privacy law to proceed",
+   "title": "Court allows suit over data sharing based on decades-old video privacy law to proceed",
    "url": "https://www.scotusblog.com/2026/12/supreme-court-allows-suit-over-data-sharing-based-on-decades-old-video-privacy-law-to-proceed/",
    "source": "SCOTUSblog",
    "date": "2026-12-09T23:40:55Z",
@@ -34,38 +202,6 @@
    "feed": "scotusblog"
   },
   {
-   "section": "privacy",
-   "title": "U.S. Supreme Court revives lawsuit over 1988 video privacy law",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdF9tZG1sREhmbndkUzJkWkZNd1o4WnRla183el9McmVGbVJWa21jMmJtQUt4N0ViNlhaY25Jem54RlgzQjdmWXc4eU1YaDl1MGRRT09FUEVMSGcyaG9iVzE2TlNFYVNtQmxpek1HWlJFZDNJWWlCcXVjYjYwbkNqY2dOeHNqLXIyMmFtOWRtNHdHdGF1eDlyT1lBYzBzZ0JSVVQxRlVMV3J6UTlGRG1z0gG0AUFVX3lxTE9ueFRCVDJDU0VvUnB4TDdlTGdqS29GQTJ5ZGp0NHdLMkVESU9XeHpHbWdiT01JQW8teTJxekhXVi1uWE9EbkFQWTVjT0ZPNmNRWTNkdEl4SlgzX3BEbmVBcy1xcVlVUS14TFJTWEF1TGdvdzZSWWZVSUFYay1jazM3UnNUd0RRV2FrN0tyM1VfMjNFTXYxYkg2UmY2bE50SDBhMEZUZ1haRkU2TDJjN0JwdzNkag?oc=5",
-   "source": "upi",
-   "date": "2026-12-09T22:28:03Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "SCOTUS Expands Who Can Sue Under Video Privacy Law: 4 Steps for Any Business with Videos on Its Website",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPc3FwbEJDQ3owLXEyOFZpWGVzeHY4My0yM1N1ZnBBYVN0T3hvLWc0STlORmxyd1lxMU9qZDdfZ1JKU1lxTXJiOXY2MWE5cGExTGRrVW5LRzRIOHplcnJvZnhQSUtZLTh1Y0xtWG5pRlNfX29YSFpuM3NOX3dZOUNXOVp4TmpMTTMy?oc=5",
-   "source": "JD Supra",
-   "date": "2026-12-09T22:22:55Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Supreme Court Unanimously Rules Against Paramount in Video Privacy Law Dispute",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQeEVqWGlLUjVfM05iaWRUMUE1d1FaVWk1SFdtYnJkLTVQLWpUWU5icTJFbmhxU3d2TGRwb3pUd0piY1RsMk1TZm1hWEx0ZEFwLXJ2Z3NHSEl2VzRXMnVsSGNtWHhPVWFldjVLelBySlBNZlhBSmZURzBYWm15eFlNUEI1a0t0alVlc3k5RnIwYVdXb09Ec1JxdnBob3FGZlRvTkZjUVVUMEQzcFlnZVZxWWtxTlhWc09lWVpOcjhoUmZZOV9QbFplM295dDBZcFk?oc=5",
-   "source": "TheWrap",
-   "date": "2026-12-09T21:48:49Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "1988 VHS rental privacy law can apply to online video consumers, high court rules",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9MaFpub3lDRWNmMGctdnBaaEpBMGluWHpxa01sSl9oMW5iaGZPVi1McEFyVWVfLVpTdUtKVTlnbzk5OGo1dUwxbUVJbkRjS29SQWg1SG9uMzJDZnJmS2VmVVBqcTI3NGp0bElnZV9zOEdvUDl1bUE?oc=5",
-   "source": "The Record from Recorded Future News",
-   "date": "2026-12-09T21:48:34Z",
-   "feed": "privacy-news"
-  },
-  {
    "section": "sec",
    "title": "Clear Eyes, Full Hearts, Ambitious Agenda",
    "url": "https://www.sec.gov/newsroom/speeches-statements/selway-remarks-blockchain-association-120926",
@@ -80,46 +216,6 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-09T21:30:37Z",
    "feed": "sec-speech"
-  },
-  {
-   "section": "privacy",
-   "title": "What is the Video Privacy Protection Act? The 1988 law the Supreme Court just applied to newsletters",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOHpZbjZ6UnRyeHFLZlpiMFJUcC1ySXk2dW5IY3B2c0RCQm4yM0JlMGp5alVMNkdNckNGVi1aUFowYVhTUENMaVZNV3hKbGRrTHFUWG9CZUdkUVBvaHBDUEliZmRhRU52cWQtZmNDV1BYaHktTEpja1E2VDRnUzlhNUZYaXhlX2pSWm12QlQ1Y01NUko0cmI1SHptM1hIOU96WVd6bWMwVU42MjREVHQxSlZXcTlZQ3c?oc=5",
-   "source": "Nacionale",
-   "date": "2026-12-09T21:25:50Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Top US court applies 1980s video-rental privacy law to digital age",
-   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxORUpJcXpLWFhlRHpKU2RZalNsbjltbEN6Y3B6YnFHVXlWaDdlYUtKaHZzd3IyMDVxa05qQXFxODJ1NUhDLVdMQXJDNXVkTG0tM3Z3TFZjcnVPcWMtaGxQQTljbG5pd29JZDN0eDQtdjN4ZlZMRmFZV3Z1ODFwdjRmOGpuRGZGakFBbFVvWG5GVmV5MVVSbE0xUzctMi1wRzZXUVFHam4tZEY3QjR5NGdaZDRHTVFueWxZa3RZVC1tMkJCYVlpamU0OXo2QVdGX08tQmNNb0JaVEo5Y0pWaVJZZFBSZExBbjA0dEhlMlQ1T08?oc=5",
-   "source": "KMVU FOX 26 Medford",
-   "date": "2026-12-09T21:21:57Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Judges clash over privacy, law enforcement balance in US geofence warrant case",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5FSlQ2NVgyWEdFMEdVczJYWjVmWXBzVnB4eTJHTWlPaldYdkk5OEVRcXhiMHRnUmsybUJvWGVHOUhFZnFyUXJJVVc2N2NuQ296X3JYNy01cV94d9IBWkFVX3lxTE5FSlQ2NVgyWEdFMEdVczJYWjVmWXBzVnB4eTJHTWlPaldYdkk5OEVRcXhiMHRnUmsybUJvWGVHOUhFZnFyUXJJVVc2N2NuQ296X3JYNy01cV94dw?oc=5",
-   "source": "MLex",
-   "date": "2026-12-09T21:15:00Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "US Supreme Court broadly interprets 1980s video privacy law for digital era",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQ2p3aWw5cEN0Ymo5UXJNcGdmeHI2dFk3VDI2NmliQVU0ZlFoRThHZVU2LW1MbXJXU2NHUTR6TFAxWnZGcnBVQl9TTjZsZW1jczh3NkZUOV9FRjEwTVNGdVNPcFd2TFo0YWx0TGR5WkpBX3lYcE9fcHRKdndpaVc4dVFHeW9VUXBxczBTb0RMbGJSSmZ1OUVYd3hiTzhFWDBET19QU2l4MnhpWDFlS3lYVGhUUFlxNTkxV1hxdUR3enN6dw?oc=5",
-   "source": "Reuters",
-   "date": "2026-12-09T21:09:38Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Supreme Court lets 1988 video privacy law cover newsletter subscribers",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbGE4emxMd25RNFNIZ2xnRjlSeER3VW5kaVVmZFJHUXRTYUpORDg5TmdkT3Q3OFhvZm04LXY3bkpFajRGbktGY09mSTNtWXdFcjQ5ZkplR25WRnZOMGt2UDVrbHdMQUJLSEVjMnBOVHFNaFZ1cFZyazdOMHlJQ01wMzc0dENvVkdramt5bXlPbnlUSmN1WVE?oc=5",
-   "source": "MLQ.ai",
-   "date": "2026-12-09T20:32:08Z",
-   "feed": "privacy-news"
   },
   {
    "section": "scotus",
@@ -202,22 +298,6 @@
    "feed": "sec-speech"
   },
   {
-   "section": "scotus",
-   "title": "Justice Thomas delivers for you: USPS v. Konan",
-   "url": "https://www.scotusblog.com/2026/12/justice-thomas-delivers-for-you-usps-v-konan/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-08T15:00:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "The Roberts court’s treatment of precedent",
-   "url": "https://www.scotusblog.com/2026/12/the-roberts-courts-treatment-of-precedent/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-08T14:30:00Z",
-   "feed": "scotusblog"
-  },
-  {
    "section": "sec",
    "title": "Statement on Proposed Amendments to Financial Responsibility Rules for Broker-Dealers",
    "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-statement-proposed-amendments-financial-responsibility-120726-statement-proposed-amendments-financial-responsibility-rules-broker-dealers",
@@ -232,14 +312,6 @@
    "source": "SEC Press Releases",
    "date": "2026-12-08T14:06:33Z",
    "feed": "sec-press"
-  },
-  {
-   "section": "scotus",
-   "title": "Opinion(s) coming on Wednesday",
-   "url": "https://www.scotusblog.com/2026/12/opinion-announcements-coming-on-wednesday/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-08T14:00:00Z",
-   "feed": "scotusblog"
   },
   {
    "section": "sec",
@@ -306,22 +378,6 @@
    "feed": "sec-press"
   },
   {
-   "section": "scotus",
-   "title": "Supreme Court declines to act on several Trump-linked petitions; turns down cases involving pro-Palestinian student protests and former Illinois House speaker",
-   "url": "https://www.scotusblog.com/2026/12/supreme-court-declines-to-act-on-several-trump-linked-petitions-turns-down-cases-involving-pro-p/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-07T17:09:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "scotus",
-   "title": "Court to hear argument on whether man’s religious-rights case can go forward",
-   "url": "https://www.scotusblog.com/2026/12/court-to-hear-argument-on-whether-mans-religious-rights-case-can-go-forward/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-07T14:30:00Z",
-   "feed": "scotusblog"
-  },
-  {
    "section": "privacy",
    "title": "AI and health care - clinic’s ambient audio recordings not discoverable",
    "url": "https://www.dataprotectionreport.com/2026/12/ai-and-health-care-clinics-ambient-audio-recordings-not-discoverable/",
@@ -355,14 +411,6 @@
   },
   {
    "section": "congress",
-   "title": "Recovery of Stolen Checks Act",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155",
-   "source": "H.R.1155 (Congress.gov, sent to the President)",
-   "date": "2026-12-04T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
    "title": "Epstein Files Transparency Act II",
    "url": "https://www.congress.gov/bill/119th-congress/house-bill/185",
    "source": "H.R.185 (Congress.gov, sent to the President)",
@@ -374,46 +422,6 @@
    "title": "Muhammad Ali American Boxing Revival Act of 2026",
    "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624",
    "source": "H.R.4624 (Congress.gov, sent to the President)",
-   "date": "2026-12-04T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
-   "title": "End Tax Penalties on American Hostages Act",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496",
-   "source": "H.R.9496 (Congress.gov, sent to the President)",
-   "date": "2026-12-04T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
-   "title": "Skills-Based Federal Contracting Act of 2025",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235",
-   "source": "H.R.5235 (Congress.gov, sent to the President)",
-   "date": "2026-12-04T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
-   "title": "Expanding Access to Capital for Rural Job Creators Act",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190",
-   "source": "H.R.1190 (Congress.gov, sent to the President)",
-   "date": "2026-12-04T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
-   "title": "Financial Exploitation Prevention Act of 2025",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478",
-   "source": "H.R.2478 (Congress.gov, sent to the President)",
-   "date": "2026-12-04T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
-   "section": "congress",
-   "title": "Setting Consumer Standards for Lithium-Ion Batteries Act",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/973",
-   "source": "H.R.973 (Congress.gov, sent to the President)",
    "date": "2026-12-04T05:00:00Z",
    "feed": "cg-president"
   },
@@ -434,22 +442,6 @@
    "feed": "sec-speech"
   },
   {
-   "section": "sec",
-   "title": "Responsible Use of Super Intelligence in Financial Reporting: The Guiding Principles Still Hold",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/hohl-statement-responsible-use-of-super-intelligence-in-financial-reporting-the-guiding-principles-still-hold-120326",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-12-03T20:11:37Z",
-   "feed": "sec-speech"
-  },
-  {
-   "section": "sec",
-   "title": "Remarks at the Investor Advisory Committee Meeting",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-remarks-investor-advisory-committee-meeting-120326",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-12-03T18:17:36Z",
-   "feed": "sec-speech"
-  },
-  {
    "section": "privacy",
    "title": "The year AI changed discovery: eDiscovery lessons from 2026",
    "url": "https://www.dataprotectionreport.com/2026/12/the-year-ai-changed-discovery-ediscovery-lessons-from-2026/",
@@ -458,20 +450,20 @@
    "feed": "dataprotection"
   },
   {
-   "section": "sec",
-   "title": "Opening Remarks at the Investor Advisory Committee Meeting",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-opening-remarks-investor-advisory-committee-meeting-120326",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-12-03T14:40:50Z",
-   "feed": "sec-speech"
-  },
-  {
    "section": "privacy",
    "title": "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority",
    "url": "https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-03T12:57:29Z",
    "feed": "insideprivacy"
+  },
+  {
+   "section": "congress",
+   "title": "Unlocking Native Lands and Opportunities for Commerce and Key Economic Developments Act of 2025",
+   "url": "https://www.govtrack.us/congress/bills/119/s3383?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
+   "source": "S. 3383 (GovTrack, signed into law)",
+   "date": "2026-12-03T05:00:00Z",
+   "feed": "govtrack-enacted"
   },
   {
    "section": "congress",
@@ -626,14 +618,6 @@
    "feed": "fr-sec"
   },
   {
-   "section": "congress",
-   "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2026",
-   "url": "https://www.govtrack.us/congress/bills/119/hr8552?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 8552 (GovTrack, signed into law)",
-   "date": "2026-11-23T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
    "section": "sec",
    "title": "SEC Issues Proposal to Restructure the Consolidated Audit Trail",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-117-sec-issues-proposal-restructure-consolidated-audit-trail",
@@ -672,14 +656,6 @@
    "source": "CalPrivacy",
    "date": "2026-11-19T15:00:06Z",
    "feed": "calprivacy"
-  },
-  {
-   "section": "sec",
-   "title": "SEC: Eight Entities Used Fake Crypto Asset Trading Platforms to Steal More Than $37 Million From U.S. Investors",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-115-sec-eight-entities-used-fake-crypto-asset-trading-platforms-steal-more-37-million-us-investors",
-   "source": "SEC Press Releases",
-   "date": "2026-11-19T14:39:02Z",
-   "feed": "sec-press"
   },
   {
    "section": "regs",
@@ -762,14 +738,6 @@
    "feed": "fr-privacy"
   },
   {
-   "section": "privacy",
-   "title": "Medicare and Medicaid Programs; CY 2027 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program",
-   "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other",
-   "source": "Federal Register",
-   "date": "2026-11-09T00:00:00Z",
-   "feed": "fr-privacy"
-  },
-  {
    "section": "regs",
    "title": "Amendments to the “Small Business” and “Small Organization” Definitions for Investment Companies and Investment Advisers for Purposes of the Regulatory Flexibility Act",
    "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22741/amendments-to-the-small-business-and-small-organization-definitions-for-investment-companies-and",
@@ -791,14 +759,6 @@
    "url": "https://www.insideprivacy.com/ccpa/cppa-proposes-amendments-to-opt-out-preference-signal-regulations/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-11-04T01:31:37Z",
-   "feed": "insideprivacy"
-  },
-  {
-   "section": "privacy",
-   "title": "Algorithmic Pricing Laws: A Growing State Patchwork and What Businesses Should Know",
-   "url": "https://www.insideprivacy.com/consumer-protection/algorithmic-pricing-laws-a-growing-state-patchwork-and-what-businesses-should-know/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-10-30T15:40:10Z",
    "feed": "insideprivacy"
   },
   {
@@ -864,14 +824,6 @@
    "source": "Federal Register (FTC)",
    "date": "2026-10-14T00:00:00Z",
    "feed": "fr-ftc-notices"
-  },
-  {
-   "section": "privacy",
-   "title": "CalPrivacy Launches First‑Ever Delete Week to Help Californians Protect Their Personal Information",
-   "url": "https://privacy.ca.gov/2026/10/calprivacy-launches-first-ever-delete-week-to-help-californians-protect-their-personal-information/",
-   "source": "CalPrivacy",
-   "date": "2026-10-12T16:00:56Z",
-   "feed": "calprivacy"
   },
   {
    "section": "privacy",
@@ -1047,8 +999,8 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (54)",
-  "cg-president": "ok (8)",
+  "privacy-news": "ok (59)",
+  "cg-president": "ok (2)",
   "govtrack-enacted": "ok (20)",
   "govtrack-bills": "error: HTTP 404 (kept 0)",
   "scotusblog": "ok (25)"
