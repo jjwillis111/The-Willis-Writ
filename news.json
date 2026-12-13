@@ -1,12 +1,20 @@
 {
- "updated": "2026-12-12T03:28:20Z",
+ "updated": "2026-12-13T02:04:44Z",
  "items": [
+  {
+   "section": "regs",
+   "title": "Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, Security-Based Swap Dealers, Major Security-Based Swap Participants, Municipal Advisors, and Nationally Recognized Statistical Rating Organizations; Investment Adviser Recordkeeping Rule",
+   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25395/off-channel-communications-safe-harbor-for-investment-advisers-broker-dealers-security-based-swap",
+   "source": "Federal Register",
+   "date": "2026-12-14T00:00:00Z",
+   "feed": "fr-sec"
+  },
   {
    "section": "privacy",
    "title": "New HIPAA Rule Makes Data Easily Shareable, But Will it Keep it Safe?",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOaXpGU0tFaGlMUWFFQzVzNm8wWEt5ZzJmT3hQZjRkY3JHM3VnazNacUtjZ0hVRGl2YnplazFHb2hKX3FGdnNOcEhyWFhSS25WLURWa1k4cHBuVlJaMjZlQkdnZEgxN3djS19lZDFURlVwQnlLQUlQTUpEcV9oWXRXMmlCMFJVREg3cWxTVGd6Vm1yTi1tVzJQNFRzYTMyOWc4MWc?oc=5",
    "source": "MedCity News",
-   "date": "2026-12-11T23:57:19Z",
+   "date": "2026-12-12T00:04:49Z",
    "feed": "privacy-news"
   },
   {
@@ -58,6 +66,14 @@
    "feed": "sec-press"
   },
   {
+   "section": "privacy",
+   "title": "Nine Privacy Regulators Collaborate on Global Privacy Control Signal Enforcement: CalPrivacy, California Office of the Attorney General, and Seven Other State Attorneys General Launch Bipartisan Sweep Targeting Ignored Opt-Out Signals",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUkt3OXh0WDNxZk5yVlFlbUhLOEJSUm9SMjF2azZ3dXRQa1k0c3VNeXJUNC1TS2pKa19RcnhnR0t3cmo1NjNMVDJJZDFYdmZEM2pQTGgtMDBpYXRSVmptQnJ6QmxIaG55aVpSb2YxNjl0N0ZvcXQteG5XZGFMRl81YjZYbl9QQUdWNjRwM2pnVlM0Y0U5ODluRzJrdWdkNHJYaEgxRXZYa2MzVE1RdlNr0gG0AUFVX3lxTE9STDBnYlp1VVA2S21FNThRVlJYVzAxSlA5MDZBeWp6ekd4blZmNXRDdDdQNkgyUDloU0JocDZJSjdaNDFaR3AySXBUV0dJUV85czVRakNwbkpPY0N0aFNQZzR6eUF2aWgzdnZsUms5aGs3SG9VY1MxUVZSRVBhR3AwVlFyUU9yZkhTdGRjY3JKd3RlRV80emx5WnlsRXBsQ3VtZlI5aTViOFpULXMzRHBjUzJRWg?oc=5",
+   "source": "The National Law Review",
+   "date": "2026-12-11T18:04:49Z",
+   "feed": "privacy-news"
+  },
+  {
    "section": "sec",
    "title": "A Corp Fin Story",
    "url": "https://www.sec.gov/newsroom/speeches-statements/moloney-121126-holiday-corp-fin-story-corp-fin-story",
@@ -72,6 +88,22 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T17:39:07Z",
    "feed": "sec-press"
+  },
+  {
+   "section": "privacy",
+   "title": "Sax LLP fined $550,000 for failing to protect New Yorkers’ data",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNRWdTYklYeWRpc3pqZG91Zm1hT0lpX0lVVGhzb3FvVjRPaXdYRWE5TEVjUV9jSHN3WlBSN18wZldDRzJiY3U4ZGpXdzBhVzZBQ3dQZ04wTER3ZWJpVHpoZWNiaW1FWjVBSXlNM01QVUZCbXFmeWRmYndpcHBSSE9IVWI4Sng5YVdvM3NIV29QRXdLWFBDM3NUYlFXU3FSbWRGVHNLQjNYSUE4dFNHQUF1ZENnMlFmaUkyU2ZVUWlROEhOd2xSc1HSAVpBVV95cUxNLTZPMmJMS2Jlb0IxZkFJY3NwT2gyNGhCaWxEelJicFA4UzNWOUxRTkdfVGpfSjMtTHhjWmlOck1VU0tETnJJM1ZDLTlFOHYyS2g2eTJnOXFEUVE?oc=5",
+   "source": "MLex",
+   "date": "2026-12-11T17:34:33Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "UI Community HomeCare Pays $4 Million to Settle Data Breach Lawsuit",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE10TGg4YzkzRGlWNm5JV3kzbVJ3OVFVZFdTT0h4YndEQ1FYVlJqQjdXcmh2NER0S0JULWdEVl9OTGg4OTdOZFJ4bFFRX0tmdGIzNDRqQm5VV284UHhCVHVsczVXdFh2a0tfc1FpS3BIYVZhdnBlVm9sODFvLUVhNTA?oc=5",
+   "source": "The HIPAA Journal",
+   "date": "2026-12-11T17:06:25Z",
+   "feed": "privacy-news"
   },
   {
    "section": "sec",
@@ -123,6 +155,14 @@
   },
   {
    "section": "privacy",
+   "title": "SCOTUS Revives Claim Against Paramount Over Reagan-Era Privacy Law 12/10/2026",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc2pwTnQzd0IwY2hUQmJFNUloZHhNZEctM2JuekVlQU5tM0RnUkR2MllvbThmZndMTmpiejJMNExuOXR4a2pXZGdoWU4yWTJ3NjNNZDdta3pyOEUwRTZOdEdPVjg5VXVxT081WkJVZlFrRG1lSENfQkNHVnZ6WHk0S21HREo3aHAzNjJ6STI5VTc0cFd5Y1RNSXVxelUwenFYUy1fLTF5dE9ERktNZ1E?oc=5",
+   "source": "MediaPost",
+   "date": "2026-12-11T12:58:35Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
    "title": "Bill C-36 leaves gaps in health data privacy",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1wcDYtc0NXbm5XVGUxWjlQVmVlM2t2WEY0a3JqaTJoOHlra195b09URVBiT1V1VjYtUUdPbWh1TzMxSFNzTHE2T3BGaVc1alBncTM4ejJ0YUNQUTBDak4zbVJhOVV2RjhndDR1bzVtNUVBTjZmWmt2Qg?oc=5",
    "source": "Policy Options",
@@ -138,28 +178,20 @@
    "feed": "privacy-news"
   },
   {
-   "section": "privacy",
-   "title": "Viewpoint: California’s New Insurance Privacy Law - A To-Do List for Insurers, Producers",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB2NVhVZlRHRVlwelg0M2lQVlJyRmdna2JwbTFvWUgzRmoxLU5tTlJxTnlwU0ttSGhsbEkwcGQ2QkhNVVRVTkcxU29QdDVOUjl4R2ZKdTh2Qy1QTDl4UlM5cm50aXRiaFpmdEViYWxOT2pTQQ?oc=5",
-   "source": "Insurance Journal",
-   "date": "2026-12-11T06:11:48Z",
-   "feed": "privacy-news"
+   "section": "congress",
+   "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
+   "source": "H.R.1520 (Congress.gov, sent to the President)",
+   "date": "2026-12-11T05:00:00Z",
+   "feed": "cg-president"
   },
   {
-   "section": "privacy",
-   "title": "Massachusetts Legislature Passes Social Media Legislation That Combats Manipulative Design. Now, It Should Pass a Strong Data Privacy Law.",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOZXFLZTNFcW4tU1F4aFY4YVI2WnVuRzJ2TUNLUVRtdmRqcmdGS2JwTWxwWElzVmdGdDZZNmx2MnpPcVZndERXOU5VOE1Zak5wVlBUYzVJbTdfUnlKUzVyZ0JfLTZSSnFvT1hhREFPTEIyNEpLcDFGNkFSbkl3UGg1YW1vcFBvN1JnOW1JUDNhRTFXSnpWUV9maVV3eHA3am1yLVRKaXdVcmU5OWRpeExvSV83aFNqNmZLNm5mU08yalh0a3ZfVXZieV92NksxLW1OZ0hYSDEyWm91cko5Q2hEb01Fbzl3UVBJ?oc=5",
-   "source": "EPIC - Electronic Privacy Information Center",
-   "date": "2026-12-11T02:19:33Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "New HIPAA Privacy Rule: Why Covered Entities And Business Associates Need To Review Their BAAs",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNeU5YeWlTcGl6RUluQkV6QW94bEdsV2J3RXFqUlpYVS1SaXBpWjNyVEdQS0dPVThfTmR5TmRmeW1EME5IV1lLNk9tY29Wal83RkRTODI3R01Zb2VpMFBmOVVRYlBBZ3hVeUJMdmdUNm9Xc3VfYXZhNUJpSnViRWZLUmtjajdqNGttZzNJSVluMlh5bUREc0ZWbDVQRmJwTEV5Uk9VUW9oUUlza2FUUTI1VEY3d3E1RzU0TFh1amNDc3ZXV2pPMUZBWGJYRkxaQXRnQXJRcnNCZnVzbjJMNUpmeEI0dHVOc2RwM3pDaXNienJ0TUdkWWJYNQ?oc=5",
-   "source": "Legal 500",
-   "date": "2026-12-11T00:41:41Z",
-   "feed": "privacy-news"
+   "section": "congress",
+   "title": "Epstein Files Transparency Act II",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/185",
+   "source": "H.R.185 (Congress.gov, sent to the President)",
+   "date": "2026-12-11T05:00:00Z",
+   "feed": "cg-president"
   },
   {
    "section": "privacy",
@@ -184,14 +216,6 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-10T22:12:08Z",
    "feed": "insideprivacy"
-  },
-  {
-   "section": "privacy",
-   "title": "An old video privacy law just got new life. Here’s why internet users should care",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPM3FyQ3EyUm9vMk5weVdWc0t4akFlZ1FiWGpmNEQ5NC1ueG9zY1BIOC1OYXBieFZ0eVVGQll0RlhDZWN1V2N5am91ZndCdmNwbjdaOGxjNGwtbFB6bDkwRzg2XzV4SlJrclhXbUl1X3Nnb3dtaWdldU8yV3FHd2x2LUp5OWhGNEkzbWxiVS1YQQ?oc=5",
-   "source": "Yahoo",
-   "date": "2026-12-10T22:09:52Z",
-   "feed": "privacy-news"
   },
   {
    "section": "sec",
@@ -522,14 +546,6 @@
    "feed": "sec-press"
   },
   {
-   "section": "congress",
-   "title": "Epstein Files Transparency Act II",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/185",
-   "source": "H.R.185 (Congress.gov, sent to the President)",
-   "date": "2026-12-04T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
    "section": "regs",
    "title": "Supplement to Commission Guidance Regarding Proxy Voting Responsibilities of Investment Advisers",
    "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24680/supplement-to-commission-guidance-regarding-proxy-voting-responsibilities-of-investment-advisers",
@@ -707,14 +723,6 @@
   },
   {
    "section": "privacy",
-   "title": "Housing and Community Development Act of 1980: Verification of Eligible Status",
-   "url": "https://www.federalregister.gov/documents/2026/11/12/2026-23003/housing-and-community-development-act-of-1980-verification-of-eligible-status",
-   "source": "Federal Register",
-   "date": "2026-11-12T00:00:00Z",
-   "feed": "fr-privacy"
-  },
-  {
-   "section": "privacy",
    "title": "Federal Express to Change Practices and Pay Close to $3 Million Fine Over CCPA Privacy Violations",
    "url": "https://privacy.ca.gov/2026/11/federal-express-to-change-practices-and-pay-close-to-3-million-fine-over-ccpa-privacy-violations/",
    "source": "CalPrivacy",
@@ -875,14 +883,6 @@
   },
   {
    "section": "regs",
-   "title": "Commission Quorum Requirement",
-   "url": "https://www.federalregister.gov/documents/2026/10/02/2026-20262/commission-quorum-requirement",
-   "source": "Federal Register",
-   "date": "2026-10-02T00:00:00Z",
-   "feed": "fr-sec"
-  },
-  {
-   "section": "regs",
    "title": "Rule on Impersonation of Government and Businesses",
    "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20143/rule-on-impersonation-of-government-and-businesses",
    "source": "Federal Register",
@@ -991,8 +991,8 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (60)",
-  "cg-president": "ok (1)",
+  "privacy-news": "ok (59)",
+  "cg-president": "ok (2)",
   "govtrack-enacted": "ok (20)",
   "govtrack-bills": "error: HTTP 404 (kept 0)",
   "scotusblog": "ok (25)"
