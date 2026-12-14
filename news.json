@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T02:04:44Z",
+ "updated": "2026-12-14T01:59:55Z",
  "items": [
   {
    "section": "regs",
@@ -8,6 +8,14 @@
    "source": "Federal Register",
    "date": "2026-12-14T00:00:00Z",
    "feed": "fr-sec"
+  },
+  {
+   "section": "privacy",
+   "title": "Eight States Launch Privacy Enforcement Sweep Targeting Websites That Ignore Consumer Data Opt-Out Signals",
+   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNUUdjTUZ5R18tNXVsdEdkQTVWU3BTbFNscDhtMkVHdnNmZnlzZ1JJTmN3ZU1nVVF5T3BzQ2RLODBvTldRaHg1bTM4QjZ1dlpadWEwNFVqcGF6NWJjelJ2Vnkzd2dRMjB6THZ0YnNlNFhidWVsajBHcVNWWThKa2RmeU05WWNZTVdmOURTT0dkeFplSzdNVlBnajhuMFNIOTgzckFycmdpTkNraE5nRWFFelVQQXdsUUN0SnVXeDgzc1ZIV1FrcEtERkhidk9lUG5MRG9HZjF2cTRjTVV1dmtGQmxjQ1hTcVRIRWFKSzRIYm5rdjJPZmNMdHNn?oc=5",
+   "source": "NewsBreak: Local News & Alerts",
+   "date": "2026-12-13T22:44:23Z",
+   "feed": "privacy-news"
   },
   {
    "section": "privacy",
@@ -98,14 +106,6 @@
    "feed": "privacy-news"
   },
   {
-   "section": "privacy",
-   "title": "UI Community HomeCare Pays $4 Million to Settle Data Breach Lawsuit",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE10TGg4YzkzRGlWNm5JV3kzbVJ3OVFVZFdTT0h4YndEQ1FYVlJqQjdXcmh2NER0S0JULWdEVl9OTGg4OTdOZFJ4bFFRX0tmdGIzNDRqQm5VV284UHhCVHVsczVXdFh2a0tfc1FpS3BIYVZhdnBlVm9sODFvLUVhNTA?oc=5",
-   "source": "The HIPAA Journal",
-   "date": "2026-12-11T17:06:25Z",
-   "feed": "privacy-news"
-  },
-  {
    "section": "sec",
    "title": "SEC Appoints Steven D. Laughton to Second Term on PCAOB",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
@@ -119,6 +119,14 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbjZFcjlWeVIzN04wZjVzdFJyZ2pmTVZ6anRibENFZlJWVmQxOWFXRVY4Qy1sX2dJZGEtcVlyaE1jemtEQWlkVzJqYmVkMk5HaGg4cWVEbVdOTmZDdEdwSGVnV2I1TnJtd21ZSDYtRWlvTS1DVi1nLWVyVEd3dUpnUnJCSGlINUd0QnpGaklHNFNCZ2xNcGhhVF8tcTg5TjI3X3Bmbi1EOA?oc=5",
    "source": "Risk & Insurance",
    "date": "2026-12-11T16:17:17Z",
+   "feed": "privacy-news"
+  },
+  {
+   "section": "privacy",
+   "title": "N.L. department broke privacy law by destroying job interview notes",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORFVOeVlBekt5eFQ5Tk9uaXpsaGpISmlfMk5ZcTFYYnBDM1N6OGNjODJTNHZxdVhvTjVJRXFJdklPYktMR2U4ZjEwUTRTcmU2eWZMbkhxeUtfUndyenQyMzUzc2otcjNtTTRfYzhpRktqMzBMcVZobVMtSDNvb3VIZjB3aFFGVHpHcEVqNGpleEpHSVZsSHIxbGxlRzQ2VzQ2?oc=5",
+   "source": "HR Law Canada",
+   "date": "2026-12-11T15:51:17Z",
    "feed": "privacy-news"
   },
   {
@@ -159,14 +167,6 @@
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc2pwTnQzd0IwY2hUQmJFNUloZHhNZEctM2JuekVlQU5tM0RnUkR2MllvbThmZndMTmpiejJMNExuOXR4a2pXZGdoWU4yWTJ3NjNNZDdta3pyOEUwRTZOdEdPVjg5VXVxT081WkJVZlFrRG1lSENfQkNHVnZ6WHk0S21HREo3aHAzNjJ6STI5VTc0cFd5Y1RNSXVxelUwenFYUy1fLTF5dE9ERktNZ1E?oc=5",
    "source": "MediaPost",
    "date": "2026-12-11T12:58:35Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Bill C-36 leaves gaps in health data privacy",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1wcDYtc0NXbm5XVGUxWjlQVmVlM2t2WEY0a3JqaTJoOHlra195b09URVBiT1V1VjYtUUdPbWh1TzMxSFNzTHE2T3BGaVc1alBncTM4ejJ0YUNQUTBDak4zbVJhOVV2RjhndDR1bzVtNUVBTjZmWmt2Qg?oc=5",
-   "source": "Policy Options",
-   "date": "2026-12-11T11:31:05Z",
    "feed": "privacy-news"
   },
   {
@@ -991,7 +991,7 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (59)",
+  "privacy-news": "ok (60)",
   "cg-president": "ok (2)",
   "govtrack-enacted": "ok (20)",
   "govtrack-bills": "error: HTTP 404 (kept 0)",
