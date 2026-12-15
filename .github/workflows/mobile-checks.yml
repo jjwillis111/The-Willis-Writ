@@ -31,8 +31,8 @@ jobs:
           (async()=>{
             await Promise.all([webkit,chromium].map(async engine=>{
               const b=await engine.launch();
-              for(const [width,height] of [[412,846],[320,568],[844,390],[568,320],[768,1024]]){
-                const t=await b.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:true,hasTouch:true,timezoneId:'America/New_York'});
+              for(const [width,height] of [[320,568],[568,320],[412,846],[844,390],[768,1024],[390,664],[1366,768]]){
+                const t=await b.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:width<1000,hasTouch:true,timezoneId:'America/New_York'});
                 t.setDefaultTimeout(4000);
                 t.on('pageerror',e=>console.log('BUG',e.message));
                 await t.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8071/')?r.continue():r.abort());
@@ -61,6 +61,7 @@ jobs:
                     if(!result[0]||result[1].length||result[2].length||!result[3])console.log('BUG',engineTag,id,await t.locator('#plabel').textContent(),JSON.stringify(result));
                   };
                   await audit('home');
+                  if(width===412||width===320)await shot('home');
                   assert.equal((await t.request.get('http://127.0.0.1:8071/resume.pdf')).status(),200);
                   for(const id of ['experience','contact','about','writing','research']){
                     await go('.hot-book[data-id='+id+']');await ready();await t.waitForTimeout(200);
@@ -81,7 +82,7 @@ jobs:
                     await press('Escape');await done();await t.waitForTimeout(140);
                     assert.equal(await t.evaluate(()=>document.activeElement.dataset.id),id);
                   }
-                  await go('.hot-globe');await t.waitForSelector('#edition a');await audit('news');
+                  await go('.hot-globe');await t.waitForSelector('#edition a');await audit('news');if(width===320)await shot('news');
                   await t.locator('#tab-all').focus();
                   for(let id of ['sec','privacy','regs','congress','scotus','all']){
                     await press('ArrowRight');assert.equal(await t.locator('#tab-'+id).getAttribute('aria-selected'),'true');

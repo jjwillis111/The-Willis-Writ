@@ -719,6 +719,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
 .ui:not(.show) { visibility: hidden; }
 .pg, .st, .sources { overflow-wrap: anywhere; }
+.pg li.cont { list-style: none; }
+.pg .contact a { display: block; max-width: 100%; }
+@media (max-width: 360px), (max-height: 360px) {
+  .book.tight .face .pg.title { padding: .68em; }
+  .book.tight .pg.title .sub2 { letter-spacing: .04em; font-size: .92em; }
+  .pg h3::after { margin: .35em 0 .55em; }
+}
 .pg a:focus-visible, .paper :focus-visible, .lt-scroll:focus-visible { outline: 2px solid #681d17; outline-offset: -2px; }
 .sources, .p-body > [role=status] { margin: 0 0 12px; font-size: 16px; text-align: center; line-height: 1.5; }
 .sources a { color: #661c18; display: inline-block; }
@@ -731,8 +738,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   .paperwrap { top: calc(50% + 24px); width: calc(100% - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
   .paper { height: calc(100svh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   .p-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px; padding: 4px 0; }
-  .p-tab { font-size: clamp(13px, 3.6vw, 16px); white-space: normal; letter-spacing: .01em; line-height: 1.1; }
-  .mast-date { letter-spacing: normal; }
+  .p-tab { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; font-size: clamp(14px, 3.9vw, 17px); white-space: normal; letter-spacing: .01em; line-height: 1.1; }
+  .mast-date { font-family: 'EB Garamond', Georgia, serif; font-size: 14px; letter-spacing: normal; }
 }
 @media (max-width: 620px) {
   .p-cols { column-count: 1; }
@@ -745,7 +752,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   .mast-name, .mast-loc { display: none; }
   .mast-date { display: flex; justify-content: space-between; padding: 2px; }
   .p-tabs { grid-template-columns: repeat(6,minmax(0,1fr)); }
-  .p-tab { font-size: 13px; overflow-wrap: anywhere; }
+  .p-tab { font-size: 14px; overflow-wrap: anywhere; }
   .book.single .pg { padding: 1em 1.5em 2em; }
   .book.single .pg.title .mono { display: none; }
   .book.single .pg .orgmark { height: 3.5em; }
@@ -767,9 +774,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
 <body>
 <div id="viewport">
-  <div id="room" role="main">
+  <div id="room">
     <div id="bgblur"></div>
-    <div id="world"></div>
+    <div id="world" role="region" aria-label="Interactive bookshelf"></div>
     <div id="hud">
       <header id="top">
         <div class="brandrow">
@@ -779,11 +786,11 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         </div>
         <nav id="nav" aria-label="Portfolio volumes"></nav>
       </header>
-      <section id="hero">
+      <div id="hero" role="main">
         <h2>Welcome to my library.</h2>
         <div class="hr"></div>
         <p>Pick a book from the shelf for my experience, writing and research, <br>or open the globe for today&rsquo;s legal news.</p>
-      </section>
+      </div>
     </div>
   </div>
 
@@ -1012,7 +1019,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         <li>Four times a day an automated job collects the latest items from every source.</li>
         <li>Each source is fetched on its own. If one fails, its last good stories stay in the paper, with a notice about the gap in coverage.</li>
         <li>The paper carries headlines and links only. Nothing is rewritten or summarized, and every story opens at its source.</li>
-        <li>The site stays a single static page. The paper reads one small data file, and the scheduled job is what updates it.</li>
+        <li>The site stays a single static page. The paper checks for the latest edition, and the scheduled job is what updates it.</li>
       </ol>
     </article>
   </section>
@@ -1906,7 +1913,19 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         if (!fits(cur)) { shell.removeChild(li); node.insertBefore(li, node.firstChild); break; }
         k++;
       }
-      if (!k) { cur.removeChild(shell); return null; }
+      if (!k) {
+        // Even one long list entry may be taller than a landscape page.
+        if (cur.children.length === 1 && li && !li.querySelector('a')) {
+          var cuts = boundaries(li);
+          for (var i = cuts.length - 1; i >= 0; --i) {
+            var parts = cutAt(li, cuts[i]);
+            shell.appendChild(parts.head);
+            if (fits(cur)) { node.replaceChild(parts.tail, li); return node; }
+            shell.removeChild(parts.head);
+          }
+        }
+        cur.removeChild(shell); return null;
+      }
       if (!node.firstElementChild) return 'done';
       if (node.tagName === 'OL') node.setAttribute('start', (parseInt(node.getAttribute('start') || '1', 10) + k));
       return node;
@@ -1967,7 +1986,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       k = oi++;
       str = gap < 10 ? svgBand(k, false) : gap < 17 ? svgBand(k, true) : svgPlate(k);
       box = el('div', 'fillr', str);
-      box.style.height = Math.floor(r.room - r.em * .7) + 'px';
+      box.style.height = Math.floor(r.room - r.em * 1.35) + 'px';
       box.style.marginTop = (r.em * .35) + 'px';
       pg.appendChild(box);
       sv = box.firstChild;
@@ -2396,30 +2415,35 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       if (!d || !Array.isArray(d.items) || !d.items.length || !isFinite(Date.parse(d.updated))) { throw new Error('bad data'); }
       return d;
     }).catch(function () { return null; });
-    var t = new Promise(function (res) { setTimeout(function () { res(null); }, 7000); });
+    var t = new Promise(function (res) { setTimeout(function () { res(null); }, 5000); });
     return Promise.race([p, t]);
   }
 
   function loadNews() {
     if (S.newsP && Date.now() - S.newsAt < 600000) return S.newsP;
     S.newsAt = Date.now();
-    S.newsP = fetchJson(NEWS_URLS[0]).then(function (local) {
-      if (local && Date.now() - Date.parse(local.updated) < 8 * 3600000) return local;
-      return fetchJson(NEWS_URLS[1]).then(function (backup) {
-        return backup && (!local || Date.parse(backup.updated) > Date.parse(local.updated)) ? backup : local;
+    // Scheduled bot commits can be newer than the Pages deployment.
+    // Check both copies, and never regress to an older issue on a network failure.
+    S.newsP = Promise.all(NEWS_URLS.map(fetchJson)).then(function (copies) {
+      var best = S.newsData || null;
+      copies.forEach(function (d) {
+        if (d && (!best || Date.parse(d.updated) > Date.parse(best.updated))) best = d;
       });
-    }).then(function (d) {
-      if (!d) S.newsP = null;
-      return d;
+      if (!best || !copies.some(Boolean)) S.newsP = null;
+      return best;
     });
     return S.newsP;
   }
 
   function editionNote(data, tab) {
     var failed = Object.keys(data.status || {}).filter(function (k) { return /^error/.test(data.status[k]); });
+    var sources = { 'sec-press': 'SEC releases', 'sec-speech': 'SEC speeches', 'fr-sec': 'SEC rules',
+      'fr-ftc': 'FTC rules', 'fr-ftc-notices': 'FTC notices', 'fr-privacy': 'privacy rules',
+      'gpo-laws': 'public laws', 'gpo-bills': 'bill texts', scotusblog: 'SCOTUSblog',
+      insideprivacy: 'Inside Privacy', dataprotection: 'Data Protection Report', calprivacy: 'CalPrivacy' };
     var stale = Date.now() - Date.parse(data.updated) > 24 * 3600000;
     var msg = (stale ? 'Edition over 24 hours old. ' : '') +
-      (failed.length ? 'Incomplete coverage. Unavailable feeds: ' + failed.join(', ') + '.' : '');
+      (failed.length ? 'Incomplete coverage. Unavailable feeds: ' + failed.map(function (id) { return sources[id] || id; }).join(', ') + '.' : '');
     var links = {
       sec: [['Litigation releases', 'https://www.sec.gov/enforcement-litigation/litigation-releases'],
             ['Administrative proceedings', 'https://www.sec.gov/enforcement-litigation/administrative-proceedings'],
@@ -2435,6 +2459,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   function storyHtml(it, lead, i) {
     var when = fmtDay(it.date), sec = SECLABEL[it.section] || '';
+    if (/^gpo-/.test(it.feed)) when = 'Posted ' + when;
     if (/^error/.test((S.newsData.status || {})[it.feed])) when += ' · Saved copy';
     if (['insideprivacy', 'dataprotection', 'scotusblog'].indexOf(it.feed) >= 0) sec += ' · Commentary';
     return '<article class="st' + (lead ? ' lead' : '') + '" style="--i:' + (i || 0) + '">' +

@@ -61,9 +61,9 @@ FEEDS = [
      'url': 'https://www.dataprotectionreport.com/feed/', 'limit': 8},
 
     # GovInfo timestamps indicate posting dates, not enactment dates.
-    {'id': 'gpo-laws', 'section': 'congress', 'source': 'GovInfo · Public law · Date posted', 'kind': 'rss',
+    {'id': 'gpo-laws', 'section': 'congress', 'source': 'GovInfo · Public law', 'kind': 'rss',
      'url': 'https://www.govinfo.gov/rss/plaw.xml'},
-    {'id': 'gpo-bills', 'section': 'congress', 'source': 'GovInfo · Bill text · Date posted', 'kind': 'rss',
+    {'id': 'gpo-bills', 'section': 'congress', 'source': 'GovInfo · Bill or resolution', 'kind': 'rss',
      'url': 'https://www.govinfo.gov/rss/bills.xml', 'limit': 8,
      'require': r'\b(privacy|data protection|securities|exchange commission|investigat\w*|cyber\w*|consumer|artificial intelligence|biometric|financial)\b'},
 
