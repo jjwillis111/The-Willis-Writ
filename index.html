@@ -162,6 +162,8 @@ i { font-style: normal; display: block; }
   filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .6)); will-change: transform; }
 
 @media (max-width: 759px) {
+  #fly .sp { filter: none; box-shadow: 0 12px 24px rgba(0, 0, 0, .5); }
+  .pt #world.pushed { filter: brightness(.4); }
   #uibot { gap: 8px; }
   #plabel { min-width: 6em; font-size: 16px; }
   .cbtn { font-size: 11px; letter-spacing: .18em; }
@@ -420,20 +422,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .book.single.tuck .leaf:not(.cover):not(.top) .face.front, .book.single.tuck .base .face { clip-path: inset(9px 9px 9px 34px); }
 .leaf:not(.cover) .face.back { clip-path: inset(2px 0 2px 2px); }
 
-/* the back board only overhangs the cover once the book is open; a closed book is just its cover.
-   Boards and page-edge strips are out of the picture while the cover is in the first half of its swing (class "bare",
-   set and cleared by turnTo), so beside a swinging cover there is only the page block it uncovers. The board fades in
-   once the cover is past about 100 degrees and goes quickly on the way back. A sealed book is already at opacity 0, so
-   unsealing and baring in the same frame cannot flash. */
-.book .bd { opacity: 1; transition: top calc(600ms * var(--K, 1)) ease calc(560ms * var(--K, 1)), bottom calc(600ms * var(--K, 1)) ease calc(560ms * var(--K, 1)), right calc(600ms * var(--K, 1)) ease calc(560ms * var(--K, 1)), left calc(600ms * var(--K, 1)) ease calc(560ms * var(--K, 1)), opacity calc(240ms * var(--K, 1)) ease-out 0ms; }
-.book.snug .bd { top: 0; bottom: 0; transition-delay: 0ms; transition-duration: calc(380ms * var(--K, 1)), calc(380ms * var(--K, 1)), calc(380ms * var(--K, 1)), calc(380ms * var(--K, 1)), calc(240ms * var(--K, 1)); }
-.book.seal .bd, .book.bare .bd { opacity: 0; }
+/* Keep the back board painted under the pages throughout the swing. */
 .book.seal .bd { visibility: hidden; }
-.book.bare .bd { transition-duration: calc(600ms * var(--K, 1)), calc(600ms * var(--K, 1)), calc(600ms * var(--K, 1)), calc(600ms * var(--K, 1)), calc(70ms * var(--K, 1)); }
-.book.snug.bare .bd { transition-duration: calc(380ms * var(--K, 1)), calc(380ms * var(--K, 1)), calc(380ms * var(--K, 1)), calc(380ms * var(--K, 1)), calc(70ms * var(--K, 1)); }
+.book:not(.open) .bd.br { opacity: 0; }
+.book.dual .bd.br { transform-origin: left center; }
 .book.bare .stk { visibility: hidden; }
-.book.dual.snug .bd.br { right: 0; }
-.book.single.snug .bd.br { left: 0; right: 0; }
+
 
 /* organization mark on experience pages (images live in img/; the figure removes itself if a file is missing) */
 .pg .orgmark { display: flex; align-items: center; justify-content: center; height: 6.4em; margin: 0 0 .6em; padding: 0; }
@@ -1200,7 +1194,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         P = Math.min(P, Hh * 0.95);
       } else if (tight) {
         // the upright spread on a phone: two small pages side by side, in the same proportions as on a desktop
-        P = Math.floor((W - 14) / 2);
+        P = Math.floor((W - 26) / 2); // allow for both 11px leather edges
         Hh = Math.min(H * 0.76, P * 1.38);
       } else {
         P = Math.min(W * 0.455, 560);
@@ -1250,7 +1244,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     return 'scale(' + b + ',' + (b * sx / sy) + ')';
   }
   function tf(r, d, rot, mul) {
-    return 'translate(' + Math.round(r.cx - d.P / 2) + 'px,' + Math.round(r.cy - d.Hh / 2) + 'px) rotate(' + rot + 'deg) scale(' + ((r.w / d.P) * mul) + ',' + ((r.h / d.Hh) * mul) + ')';
+    return 'translate(' + (r.cx - d.P / 2) + 'px,' + (r.cy - d.Hh / 2) + 'px) rotate(' + rot + 'deg) scale(' + ((r.w / d.P) * mul) + ',' + ((r.h / d.Hh) * mul) + ')';
   }
   function anim(sp, frames, dur, easing) {
     var cin = sp.firstChild, cf = null;
@@ -1960,7 +1954,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     });
     book.classList.toggle('open', S.spread > 0);
     book.classList.toggle('seal', S.spread === 0);
-    book.classList.toggle('snug', S.spread === 0); book.classList.toggle('tuck', S.spread === 0);
+    book.classList.toggle('tuck', S.spread === 0);
     if (leaves[1]) { leaves[1].classList.add('top'); }
     tuckSet(leaves[1], S.spread === 0 ? 1 : 0, S.spread === 0 ? 1 : 0);
     S.queued = null;
@@ -1992,6 +1986,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   // The left board is the inside of the cover once it has swung past vertical,
   // so its width is the cover's horizontal reach to the left: max(0, -cos(angle)).
   function trackBoard(bl, opening, ms) {
+    // Scale from the closed footprint to the full leather border without
+    // laying out the board each frame. Single-page mode has two margins.
+    var book = bl.parentNode, br = book.querySelector('.br');
+    var w = book.offsetWidth / (book.classList.contains('dual') ? 2 : 1);
+    var inset = 'scale(' + w / br.offsetWidth + ',' + book.offsetHeight / br.offsetHeight + ')';
+    var frames = [{ transform: inset, opacity: 0 }, { transform: 'scale(1)', opacity: 1 }];
+    if (br.animate) br.animate(opening ? frames : frames.reverse(), { duration: ms, easing: LEAF_EASE });
     var kf = [], n = 32, i;
     for (i = 0; i <= n; i += 1) {
       var t = i / n, a = leafCurve(t);
@@ -2060,7 +2061,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var cur = S.spread;
     if (target === cur) { if (done) done(); return; }
     var dir = target > cur ? 1 : -1, n = Math.abs(target - cur);
-    if (cur === 0 && S.book) { S.book.classList.remove('seal'); S.book.classList.remove('snug'); S.book.classList.add('bare'); S.book.classList.add('tuck'); }
+    if (cur === 0 && S.book) { S.book.classList.remove('seal'); S.book.classList.add('bare'); S.book.classList.add('tuck'); }
     var dur = (opts && opts.dur) || (n > 1 ? 560 : 900);
     var stagger = n > 1 ? 130 : 0;
     var list = [], s;
@@ -2087,7 +2088,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         trackTuck(bk, target > 0, dur * K);
         bk.classList.toggle('open', target > 0);
       }, cd * K);
-      // boards and page edges stay out of sight until the cover has swung past vertical (opening), and go again before it
+      // page edges stay out of sight until the cover has swung past vertical (opening), and go again before it
       // comes back through vertical (closing)
       if (target > 0) {
         setTimeout(function () { if (S.book === bk && S.spread > 0) { bk.classList.remove('bare'); } }, (cd + dur * BARE_OPEN) * K);
@@ -2095,10 +2096,6 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       } else {
         setTimeout(function () { if (S.book === bk) { bk.classList.add('bare'); } }, (cd + dur * BARE_CLOSE) * K);
         setTimeout(function () { if (S.book === bk && S.spread === 0) { bk.classList.add('tuck'); } }, (cd + dur * CROSS) * K);
-      }
-      if (target === 0) {
-        setTimeout(function () { if (S.book === bk && S.spread === 0) { bk.classList.add('snug'); } }, (cd + dur * 0.12) * K);
-        setTimeout(function () { if (S.book === bk && S.spread === 0) { bk.classList.add('seal'); } }, (cd + dur * 0.82) * K);
       }
     }
     var total = (n - 1) * stagger + dur;
@@ -2145,6 +2142,28 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   /* ==================================================================
      Open and close
      ================================================================== */
+  // Sample a smooth arc so the cover and label never change direction abruptly.
+  function flightPath(lifted, land, dm, returning) {
+    var path = [];
+    for (var i = 0; i <= 16; i++) {
+      var t = i / 16, u = 1 - t, arc = 4 * t * u;
+      var r = {
+        cx: u * lifted.cx + t * land.cx,
+        cy: u * lifted.cy + t * land.cy - arc * 30,
+        w: u * lifted.w * 1.07 + t * land.w,
+        h: u * lifted.h * 1.07 + t * land.h
+      };
+      path.push({ transform: tf(r, dm, -1.5 * u + (returning ? -2 : 3) * arc, 1) });
+    }
+    return returning ? path.reverse() : path;
+  }
+
+  // A slow frame during pagination must not cut a flight short.
+  function afterFlight(animation, ms, next) {
+    if (animation && animation.finished) animation.finished.then(next, next);
+    else later(ms, next);
+  }
+
   function openVol(id, btn) {
     if (S.open || S.busy) return;
     var v = BY[id]; if (!v) return;
@@ -2163,14 +2182,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       S.sp = sp;
       v.slot.classList.add('on'); v.hs.style.visibility = 'hidden';
       var lifted = { cx: from.cx, cy: from.cy - 14, w: from.w, h: from.h };
-      anim(sp, [{ transform: tf(from, dm, 0, 1) }, { transform: tf(lifted, dm, -1.5, 1.07) }], 380, 'cubic-bezier(.2,.8,.2,1)');
-      later(380, function () {
+      var lift = anim(sp, [{ transform: tf(from, dm, 0, 1) }, { transform: tf(lifted, dm, -1.5, 1.07) }], 380, 'cubic-bezier(.2,.8,.2,1)');
+      afterFlight(lift, 380, function () {
         sp.classList.add('lit');
         world.classList.add('pushed');
-        var mid = { cx: (from.cx + L.cx) / 2, cy: Math.min(from.cy, L.cy) - 30, w: (from.w + L.w) / 2.2, h: (from.h + L.h) / 2.2 };
-        anim(sp, [{ transform: tf(lifted, dm, -1.5, 1.07) }, { transform: tf(mid, dm, 2.5, 1), offset: 0.5 }, { transform: tf(L, dm, 0, 1) }], 1050, 'cubic-bezier(.45,.05,.2,1)');
+        var flight = anim(sp, flightPath(lifted, L, dm, false), 1050, 'cubic-bezier(.45,.05,.2,1)');
+        afterFlight(flight, 1050, land);
       });
-      tLand = 1450;
     } else {
       if (isNews && S.globe) { S.globe.classList.add('flare'); }
       if (isLetter && S.bust) { S.bust.classList.add('flare'); }
@@ -2178,7 +2196,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       tLand = isNews ? 1150 : (isLetter ? 900 : 800);
     }
 
-    later(tLand, function () {
+    if (!sp) later(tLand, land);
+    function land() {
       if (isNews) { openPaper(v); return; }
       if (isLetter) { openLetter(v); return; }
       buildBook(v, 0, !!sp);
@@ -2202,7 +2221,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         });
         later(500, function () { ui.top.classList.add('show'); ui.bot.classList.add('show'); ui.close.focus({ preventScroll: true }); });
       });
-    });
+    }
   }
 
   /* ==================================================================
@@ -2592,31 +2611,27 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
           // Hand-off mirrors the opening: the flat cover fades in over the real book first,
           // then the book (with its leather border) fades away underneath, so nothing pops.
           sp.style.opacity = '0';
-          anim(sp, [{ opacity: 0 }, { opacity: 1 }], 200, 'ease');
-          later(200, function () {
+          var fade = anim(sp, [{ opacity: 0 }, { opacity: 1 }], 200, 'ease');
+          afterFlight(fade, 200, function () {
             S.wrap.style.transition = 'opacity 240ms ease'; S.wrap.style.opacity = '0';
             stage.classList.remove('dimmed');
             world.classList.remove('pushed');
             viewport.classList.remove('opening');
             var lifted = { cx: from.cx, cy: from.cy - 14, w: from.w, h: from.h };
-            var mid = { cx: (from.cx + L.cx) / 2, cy: Math.min(from.cy, L.cy) - 30, w: (from.w + L.w) / 2.2, h: (from.h + L.h) / 2.2 };
-            anim(sp, [{ transform: tf(L, dm, 0, 1) }, { transform: tf(mid, dm, -2.5, 1), offset: 0.5 }, { transform: tf(lifted, dm, -1.5, 1.07) }], 1000, 'cubic-bezier(.45,.05,.2,1)');
+            var flight = anim(sp, flightPath(lifted, L, dm, true), 1000, 'cubic-bezier(.45,.05,.2,1)');
+            afterFlight(flight, 1000, settleOnShelf);
           });
-          later(1200, function () {
+          function settleOnShelf() {
             sp.classList.remove('lit');
             var lifted = { cx: from.cx, cy: from.cy - 14, w: from.w, h: from.h };
             var settle = anim(sp, [{ transform: tf(lifted, dm, -1.5, 1.07) }, { transform: tf(from, dm, 0, 1) }], 260, 'cubic-bezier(.3,.7,.3,1)');
             // The shelf cover takes over only once the flying cover has fully settled into its slot, however busy the screen is.
-            var handed = false;
-            function handOff() {
-              if (handed) return; handed = true;
+            afterFlight(settle, 260, function () {
               v.hs.style.visibility = ''; v.slot.classList.remove('on');
               if (sp.parentNode) sp.parentNode.removeChild(sp);
               finishClose(v);
-            }
-            if (settle && settle.finished && settle.finished.then) { settle.finished.then(handOff, handOff); }
-            later(900, handOff);   // safety net
-          });
+            });
+          }
         } else {
           S.wrap.classList.remove('landed');
           stage.classList.remove('dimmed');
