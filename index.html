@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#070504">
 <title>The Willis Writ | Jackson Willis</title>
 <meta name="description" content="Portfolio of Jackson Willis, law student at Boston University School of Law: experience, writing, research, and contact.">
-<link rel="preload" as="font" type="font/ttf" href="JSLAncientItalic-J.ttf" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-italic.woff2" crossorigin>
 <link rel="preload" as="image" href="library-v2.jpg" media="(min-aspect-ratio: 23/20)">
@@ -164,17 +163,7 @@ i { font-style: normal; display: block; }
 
 @media (max-width: 759px) {
   #fly .sp { filter: none; box-shadow: 0 12px 24px rgba(0, 0, 0, .5); }
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  #viewport { height: 100%; height: 100svh; bottom: auto; }
-  #world, #hud { animation: none; }
-  #room { opacity: 0; transition: opacity 180ms ease; }
-  #room.ready { opacity: 1; }
-  #bgblur, .pt #bgblur { display: none; }
-  .pt #world { transition: transform 950ms ease, opacity 700ms ease; }
-  .pt #world.pushed { transform: scale(1.06); opacity: .42; filter: none; }
-  @media (prefers-reduced-motion: reduce) {
-    #room, .pt #world, #hud { transition: none; }
-  }
+  .pt #world.pushed { filter: brightness(.4); }
   #uibot { gap: 8px; }
   #plabel { min-width: 6em; font-size: 16px; }
   .cbtn { font-size: 11px; letter-spacing: .18em; }
@@ -425,18 +414,19 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 /* Only the first page leaf is in view while the cover swings, so only it carries the animated tuck (its own --tk and --tl,
    so the custom property change restyles just that leaf and not the whole book). Every other face has a fixed clip:
    fully tucked while class "tuck" is on the book (hidden under the first leaf), the plain inset afterwards. */
-:is(.leaf.top .face.front, .base.top .face) { clip-path: inset(calc(2px + 7px * var(--tk)) calc(2px + 7px * var(--tk)) calc(2px + 7px * var(--tk)) calc(34px * var(--tl))); }
-.book.single :is(.leaf.top .face.front, .base.top .face) { clip-path: inset(calc(2px + 7px * var(--tk)) calc(2px + 7px * var(--tk)) calc(2px + 7px * var(--tk)) calc(2px + 32px * var(--tl))); }
-.leaf:not(.cover):not(.top) .face.front, .base:not(.top) .face { clip-path: inset(2px 2px 2px 0); }
-.book.single .leaf:not(.cover):not(.top) .face.front, .book.single .base:not(.top) .face { clip-path: inset(2px); }
-.book.tuck .leaf:not(.cover):not(.top) .face.front, .book.tuck .base:not(.top) .face { clip-path: inset(9px 9px 9px 34px); }
-.book.single.tuck .leaf:not(.cover):not(.top) .face.front, .book.single.tuck .base:not(.top) .face { clip-path: inset(9px 9px 9px 34px); }
+.leaf.top .face.front { clip-path: inset(calc(2px + 7px * var(--tk)) calc(2px + 7px * var(--tk)) calc(2px + 7px * var(--tk)) calc(34px * var(--tl))); }
+.book.single .leaf.top .face.front { clip-path: inset(calc(2px + 7px * var(--tk)) calc(2px + 7px * var(--tk)) calc(2px + 7px * var(--tk)) calc(2px + 32px * var(--tl))); }
+.leaf:not(.cover):not(.top) .face.front, .base .face { clip-path: inset(2px 2px 2px 0); }
+.book.single .leaf:not(.cover):not(.top) .face.front, .book.single .base .face { clip-path: inset(2px); }
+.book.tuck .leaf:not(.cover):not(.top) .face.front, .book.tuck .base .face { clip-path: inset(9px 9px 9px 34px); }
+.book.single.tuck .leaf:not(.cover):not(.top) .face.front, .book.single.tuck .base .face { clip-path: inset(9px 9px 9px 34px); }
 .leaf:not(.cover) .face.back { clip-path: inset(2px 0 2px 2px); }
 
 /* Keep the back board painted under the pages throughout the swing. */
-.book:not(.open) .bd.br { transform: var(--closed-board); }
-.book.seal .bd.br { box-shadow: none; }
+.book.seal .bd { visibility: hidden; }
+.book:not(.open) .bd.br { opacity: 0; }
 .book.dual .bd.br { transform-origin: left center; }
+.book.bare .stk { visibility: hidden; }
 
 
 /* organization mark on experience pages (images live in img/; the figure removes itself if a file is missing) */
@@ -515,12 +505,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .book.single .bd.bl { display: none; }
 /* stacked page edges at the outer sides; their width follows the reader's position in the book */
 .stk {
-  position: absolute; top: -3px; bottom: -3px; width: 11px; transform: scaleX(0); transition: transform 900ms ease;
+  position: absolute; top: -3px; bottom: -3px; width: 0; transition: width 900ms ease;
   background-image: linear-gradient(90deg, rgba(0, 0, 0, .0), rgba(0, 0, 0, .18)), repeating-linear-gradient(90deg, #ece4cf 0 1px, #b9ad8c 1px 2px);
   box-shadow: 0 0 3px rgba(0, 0, 0, .5);
 }
-.stk.l { transform-origin: right; right: 100%; border-radius: 2px 0 0 2px; }
-.stk.r { transform-origin: left; left: 100%; border-radius: 0 2px 2px 0; }
+.stk.l { right: 100%; border-radius: 2px 0 0 2px; }
+.stk.r { left: 100%; border-radius: 0 2px 2px 0; }
 .book.single .stk.l { display: none; }
 
 /* leaves (the cover and every page that can turn) */
@@ -666,57 +656,6 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .nbtn[disabled] { opacity: .28; cursor: default; }
 #plabel { min-width: 9em; text-align: center; font: normal 400 18px 'JSL Ancient', 'EB Garamond', Georgia, serif; color: #d8c9a6; text-shadow: 0 1px 6px #000; }
 
-/* Keep direct access to the resume without horizontal scrolling. */
-@media (max-width: 480px) {
-  .pt .brandrow { flex-direction: column; gap: 2px; }
-  .pt #nav { overflow: visible; }
-  .pt #nav .nv-resume {
-    position: absolute; top: max(8px, env(safe-area-inset-top)); right: 12px;
-    min-height: 36px; padding: 0 12px; font-size: 15px;
-    background: #422c17; border-color: #bd9c5d;
-  }
-  .pt #nav button { min-height: 34px; padding: 0 1.2vw; font-size: clamp(12px, 3.5vw, 15px); }
-  .pt #hero p { font-size: max(14px, .5em); }
-  #vtitle { font-size: 11px; letter-spacing: .16em; }
-  .ui #btn-close { font-size: 11px; min-height: 40px; padding: 0 12px; }
-  .pt #viewmodes .vm { min-height: 38px; }
-  .book:is(.tight, .stack) .pg.title h2 { font-size: min(1.55em, 4vw); letter-spacing: .11em; text-indent: .11em; }
-  .book.stack .pg.title h2 { font-size: min(1.35em, 4vw); letter-spacing: .08em; }
-  .book.stack .pg.title .sub { font-size: 1.25em; }
-  .book.tight .pg.title .mono { flex-shrink: 0; width: 2.2em; height: 2.2em; }
-  .book.tight .pg.title .sub { font-size: 1.25em; }
-  .book.tight .pg.title .kicker { margin-top: .65em; }
-  .book.tight .pg.title .orn { margin: .7em auto; }
-}
-@media (max-width: 1050px) and (min-aspect-ratio: 23/20) {
-  #viewport:not(.pt) .brandrow :is(.bar, #tag) { display: none; }
-  #viewport:not(.pt) #top, #uitop {
-    padding-left: max(12px, env(safe-area-inset-left));
-    padding-right: max(12px, env(safe-area-inset-right));
-  }
-  #viewport:not(.pt) #nav { min-width: 0; overflow-x: auto; }
-  #viewport:not(.pt) .nv { font-size: 13px; padding: 0 .85vw; min-height: 38px; flex: none; }
-  #viewport:not(.pt) #brand { font-size: 21px; }
-  #viewmodes { flex-basis: auto; }
-  #uibot { gap: 7px; }
-  #plabel { min-width: 5em; font-size: 15px; }
-  .ui .vm { padding: .5em .7em; font-size: 11px; }
-  #btn-close { font-size: 11px; }
-}
-@media (max-height: 480px) {
-  #uitop { top: max(4px, env(safe-area-inset-top)); }
-  #uibot { bottom: max(4px, env(safe-area-inset-bottom)); }
-  .book.tight .face .pg.title { padding: 1em; }
-  .book.tight .pg.title .mono { display: none; }
-  .book.tight .pg.title .sub2 { font-size: .9em; letter-spacing: .08em; }
-  .book .pg.title h2 { font-size: 1.15em; letter-spacing: .1em; }
-  .book .pg.title .kicker, .book .pg.title .orn { margin: .4em auto; }
-  .book .pg.title .sub { font-size: 1.15em; }
-  #viewport:not(.pt) #hero p { font-size: 12px; white-space: normal; }
-  #viewport:not(.pt) #hero br { display: none; }
-  #viewport:not(.pt) #hero { width: 30vw; display: block; }
-  #viewport:not(.pt) #hero h2 { font-size: 3vw; }
-}
 </style>
 <noscript>
 <style>
@@ -1192,14 +1131,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   }
 
   function layout() {
-    W = viewport.clientWidth; H = viewport.clientHeight;
+    W = window.innerWidth; H = window.innerHeight;
     var natDual = W >= 760;
     wide = !natDual && rmode !== 'one';
     rotBook = wide && rmode === 'turn' && H > W;
-    tight = (wide && rmode === 'open' && H > W) || (dual && H <= 480);
+    tight = wide && rmode === 'open' && H > W;
     dual = natDual || wide;
     if (ui.modes) { ui.modes.hidden = natDual; }
-    portrait = (W / H < 1.15) || W < 520;
+    portrait = (W / H < 1.15) || W < 700;
     viewport.classList.toggle('pt', portrait);
     applyPlate(portrait ? 'p' : 'l');
     var s, ox, oy, org;
@@ -1244,43 +1183,37 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       v.hs.style.setProperty('--lb', Math.max(1, MINTXT / (3 * f)).toFixed(3));
     });
 
-    if (S.open && !S.busy && !S.turning) rebuildOpen();
+    if (S.open && !S.busy) rebuildOpen();
     else if (S.open) S.dirty = true;
   }
 
   // shelf: the size the closed book has on its way to and from the shelf, which is never the reader's wide layout
   function bookDims(shelf) {
-    // Use the actual safe-area and toolbar bounds in all three reading modes.
-    var topEdge = ui.top.offsetTop + ui.top.offsetHeight + 16;
-    var bottomEdge = ui.bot.offsetTop - 16;
-    var available = Math.max(140, bottomEdge - topEdge);
     var P, Hh;
     if (dual) {
       if (rotBook) {
         // the open book lies on its side: its length runs down the screen between the two button bars
-        P = Math.min(available / 2, 400);
-        Hh = Math.min(W - 28, P * 1.4);
+        P = Math.min((H - 170) / 2, 400);
+        Hh = Math.min(W - 12, P * 1.4);
         P = Math.min(P, Hh * 0.95);
-      } else if (tight && H > W) {
+      } else if (tight) {
         // the upright spread on a phone: two small pages side by side, in the same proportions as on a desktop
         P = Math.floor((W - 26) / 2); // allow for both 11px leather edges
-        Hh = Math.min(available, H * 0.76, P * 1.38);
+        Hh = Math.min(H * 0.76, P * 1.38);
       } else {
         P = Math.min(W * 0.455, 560);
-        Hh = Math.min(available, H * 0.76, P * 1.38);
-        P = Math.min(P, Hh * (tight ? 1.05 : 0.8));
+        Hh = Math.min(H * 0.76, P * 1.38);
+        P = Math.min(P, Hh * 0.8);
       }
     } else {
       P = Math.min(W - 30, 520);
-      Hh = Math.min(available, H * 0.76, P * 1.4);
+      Hh = Math.min(H * 0.76, P * 1.4);
     }
-    var height = rotBook ? 2 * P : Hh;
-    var cy = clamp(H / 2 - 4, topEdge + height / 2, bottomEdge - height / 2);
-    return { P: Math.round(P), Hh: Math.round(Hh), cy: Math.round(cy) };
+    return { P: Math.round(P), Hh: Math.round(Hh) };
   }
   function landRect() {
     var d = bookDims();
-    return { cx: W / 2, cy: d.cy, w: d.P, h: d.Hh };
+    return { cx: W / 2, cy: H * 0.5 - 4, w: d.P, h: d.Hh };
   }
   function shelfRect(v) {
     var r = v.rect;
@@ -1299,18 +1232,18 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     fly.appendChild(sp);
     sp.style.transform = tf(from, d, 0, 1);
     var cin = sp.firstChild;
-    if (cin) cin.style.transform = counter(sp.style.transform, d.P);
+    if (cin) cin.style.transform = counter(sp.style.transform);
     return sp;
   }
   // The flying cover is stretched from the shape of the open book to the shape of its shelf slot. Its label gets the inverse
   // vertical stretch (about its own center), so the text and icon keep their proportions all the way and match the shelf at the end.
   // It also carries the same boost as the shelf cover (--lb in layout): when the cover is small enough that its label would
   // fall under MINTXT, label and icon are scaled up together by exactly that much, and the boost fades to 1 as the cover grows.
-  function counter(t, flightWidth) {
+  function counter(t) {
     var m = /scale\(([-\d.e]+),\s*([-\d.e]+)\)/.exec(t);
     if (!m) return '';
     var sx = parseFloat(m[1]), sy = parseFloat(m[2]);
-    var F = bookFs(flightWidth);
+    var F = bookFs(bookDims().P);
     var b = Math.max(1, MINTXT / (3 * F * sx));
     return 'scale(' + b + ',' + (b * sx / sy) + ')';
   }
@@ -1320,7 +1253,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   function anim(sp, frames, dur, easing) {
     var cin = sp.firstChild, cf = null;
     if (cin && frames.every(function (f) { return f.transform; })) {
-      cf = frames.map(function (f) { var o = { transform: counter(f.transform, parseFloat(sp.style.width)) }; if (f.offset != null) o.offset = f.offset; return o; });
+      cf = frames.map(function (f) { var o = { transform: counter(f.transform) }; if (f.offset != null) o.offset = f.offset; return o; });
     }
     if (!sp.animate) { sp.style.transform = frames[frames.length - 1].transform; if (cf) cin.style.transform = cf[cf.length - 1].transform; return { onfinish: null, finished: null }; }
     var opt = { duration: Math.max(1, dur * K), easing: easing || 'ease', fill: 'forwards' };
@@ -1772,7 +1705,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     BLOBS.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
     BLOBS = []; ARTJOBS = []; ARTLIVE = {}; ARTURL = {};
   }
-  function bookFs(P) { return tight ? clamp(P / 16, MINTXT, 14) : clamp(P / 28, 13.5, 19); }
+  function bookFs(P) { return tight ? MINTXT : clamp(P / 28, 13.5, 19); }
   function prepBook(v) {
     var d = dual, dm = bookDims(), P = dm.P, Hh = dm.Hh, fs = bookFs(P);
     resetArt();
@@ -1934,16 +1867,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var color = THEMES[v.id] || '#5b2229';
 
     var wrap = el('div', 'bookwrap' + (rotBook ? ' rot' : ''));
-    wrap.style.top = dm.cy + 'px';
+    wrap.style.top = Math.round(H * 0.5 - 4) + 'px';
     var book = el('div', 'book ' + (d ? 'dual' : 'single') + (tight ? ' tight' : '') + (rotBook ? ' stack' : ''));
     book.style.width = (d ? 2 * P : P) + 'px';
     book.style.height = Hh + 'px';
     book.style.left = (d ? -P : -P / 2) + 'px';
     book.style.top = (-Hh / 2) + 'px';
     book.style.fontSize = fs + 'px';
-    // The board stays solid behind the closed cover, with a small inset
-    // for the rounded corners. Grow its rim from the hinge as the page lifts.
-    book.style.setProperty('--closed-board', 'scale(' + (P - 3) / (P + (d ? 11 : 22)) + ',' + (Hh - 6) / (Hh + 22) + ')');
 
     var bl = el('div', 'bd bl'), br = el('div', 'bd br');
     bl.style.backgroundColor = br.style.backgroundColor = color;
@@ -2029,9 +1959,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     book.classList.toggle('open', S.spread > 0);
     book.classList.toggle('seal', S.spread === 0);
     book.classList.toggle('tuck', S.spread === 0);
-    var firstPage = leaves[1] || base;
-    firstPage.classList.add('top');
-    tuckSet(firstPage, S.spread === 0 ? 1 : 0, S.spread === 0 ? 1 : 0);
+    if (leaves[1]) { leaves[1].classList.add('top'); }
+    tuckSet(leaves[1], S.spread === 0 ? 1 : 0, S.spread === 0 ? 1 : 0);
     S.queued = null;
     if (instant) wrap.classList.add('landed');
     void book.offsetWidth;
@@ -2064,11 +1993,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     // Scale from the closed footprint to the full leather border without
     // laying out the board each frame. Single-page mode has two margins.
     var book = bl.parentNode, br = book.querySelector('.br');
-    var inset = book.style.getPropertyValue('--closed-board');
-    if (br.animate) {
-      var start = { transform: inset }, end = { transform: 'scale(1)' };
-      br.animate(opening ? [start, end] : [end, start], { duration: ms, easing: LEAF_EASE });
-    }
+    var w = book.offsetWidth / (book.classList.contains('dual') ? 2 : 1);
+    var inset = 'scale(' + w / br.offsetWidth + ',' + book.offsetHeight / br.offsetHeight + ')';
+    var frames = [{ transform: inset, opacity: 0 }, { transform: 'scale(1)', opacity: 1 }];
+    if (br.animate) br.animate(opening ? frames : frames.reverse(), { duration: ms, easing: LEAF_EASE });
     var kf = [], n = 32, i;
     for (i = 0; i <= n; i += 1) {
       var t = i / n, a = leafCurve(t);
@@ -2084,12 +2012,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   // The page block is tucked inside the cover while the cover is nearly flat. --tk (edges) fades out over the first
   // few degrees of the turn, --tl (spine side) over the first quarter turn. Both follow the cover's own angle, so
   // opening and closing are mirror images and no frame can show paper outside the cover's silhouette.
-
+  var BARE_OPEN = 0.43, BARE_CLOSE = 0.30;   // fractions of the turn: cover is about 105 degrees open at 0.43 opening, about 125 at 0.30 closing
   var TK_DEG = 8, TL_DEG = 90;
   function tuckAt(deg) { return [Math.max(0, 1 - deg / TK_DEG), Math.max(0, 1 - deg / TL_DEG)]; }
   function tuckSet(el, tk, tl) { if (!el) { return; } el.style.setProperty('--tk', tk); el.style.setProperty('--tl', tl); }
   function trackTuck(book, opening, ms) {
-    var bk = book.querySelector('.top'), end = tuckAt(opening ? 180 : 0), kf = [], n = 24, i;
+    var bk = book.querySelector('.leaf.top'), end = tuckAt(opening ? 180 : 0), kf = [], n = 24, i;
     if (!bk) { return; }
     if (bk.getAnimations) { bk.getAnimations().forEach(function (x) { if (x.__tuck) { x.cancel(); } }); }
     tuckSet(bk, end[0], end[1]);
@@ -2117,7 +2045,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     if (S.base) { S.base.classList.toggle('far', hi < S.leaves.length - 1); }
   }
 
-  function flipEl(j, fwd, dur, delay, onLand) {
+  function flipEl(j, fwd, dur, delay) {
     var l = S.leaves[j], N = S.leaves.length;
     setTimeout(function () {
       if (!S.leaves[j] || S.leaves[j] !== l) return;
@@ -2130,13 +2058,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       if (!fwd) { setTimeout(function () { l.style.zIndex = 200 + N - j; }, d * CROSS); }
       l.style.setProperty('--edge-time', (d * CROSS) + 'ms');
       l.classList.toggle('flipped', fwd);
-      function landed() {
-        l.style.zIndex = fwd ? j : N - j;
-        if (onLand) onLand();
-      }
-      var turn = l.getAnimations && l.getAnimations().find(function (a) { return a.transitionProperty === 'transform'; });
-      if (turn && turn.finished) turn.finished.then(landed, landed);
-      else setTimeout(landed, d + 30);
+      setTimeout(function () { l.style.zIndex = fwd ? j : N - j; }, d + 30);
     }, delay * K);
   }
 
@@ -2144,20 +2066,20 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var cur = S.spread;
     if (target === cur) { if (done) done(); return; }
     var dir = target > cur ? 1 : -1, n = Math.abs(target - cur);
-    if (cur === 0 && S.book) { S.book.classList.remove('seal'); S.book.classList.add('tuck'); }
+    if (cur === 0 && S.book) { S.book.classList.remove('seal'); S.book.classList.add('bare'); S.book.classList.add('tuck'); }
     var dur = (opts && opts.dur) || (n > 1 ? 560 : 900);
     var stagger = n > 1 ? 130 : 0;
     var list = [], s;
     for (s = cur; s !== target; s += dir) list.push(dir > 0 ? s : s - 1);
     showLeaves(Math.min(cur, target) - 3, Math.max(cur, target) + 2);
-    list.forEach(function (j, i) { flipEl(j, dir > 0, dur, i * stagger, i === n - 1 ? completeTurn : null); });
+    list.forEach(function (j, i) { flipEl(j, dir > 0, dur, i * stagger); });
     S.spread = target;
     S.turning = true;
     var edge = (cur === 0 || target === 0), cdl = edge ? list.indexOf(0) * stagger : 0;
     [S.stkL, S.stkR].forEach(function (k, ki) {
       if (!k) { return; }
-      if (ki === 0 && target === 0) { k.style.transition = 'transform ' + Math.round((cdl + dur * 0.16) * K) + 'ms ease-in'; return; }
-      k.style.transition = edge ? ('transform ' + Math.round(dur * (target === 0 ? 0.36 : 0.4) * K) + 'ms ease ' + Math.round((cdl + dur * (target === 0 ? 0.04 : 0.6)) * K) + 'ms') : '';
+      if (ki === 0 && target === 0) { k.style.transition = 'width ' + Math.round((cdl + dur * 0.16) * K) + 'ms ease-in'; return; }
+      k.style.transition = edge ? ('width ' + Math.round(dur * (target === 0 ? 0.36 : 0.4) * K) + 'ms ease ' + Math.round((cdl + dur * (target === 0 ? 0.04 : 0.6)) * K) + 'ms') : '';
     });
     updateUI();
     if (cur === 0 || target === 0) {
@@ -2171,22 +2093,25 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         trackTuck(bk, target > 0, dur * K);
         bk.classList.toggle('open', target > 0);
       }, cd * K);
-
+      // page edges stay out of sight until the cover has swung past vertical (opening), and go again before it
+      // comes back through vertical (closing)
       if (target > 0) {
+        setTimeout(function () { if (S.book === bk && S.spread > 0) { bk.classList.remove('bare'); } }, (cd + dur * BARE_OPEN) * K);
         setTimeout(function () { if (S.book === bk && S.spread > 0) { bk.classList.remove('tuck'); } }, (cd + dur * CROSS) * K);
       } else {
+        setTimeout(function () { if (S.book === bk) { bk.classList.add('bare'); } }, (cd + dur * BARE_CLOSE) * K);
         setTimeout(function () { if (S.book === bk && S.spread === 0) { bk.classList.add('tuck'); } }, (cd + dur * CROSS) * K);
       }
     }
+    var total = (n - 1) * stagger + dur;
     var sealBook = S.book;
-    function completeTurn() {
+    later(total + 60, function () {
       S.turning = false;
       if (S.book === sealBook && sealBook) { showLeaves(S.spread - 3, S.spread + 2); }
       if (target === 0 && S.book === sealBook && sealBook) { sealBook.classList.add('seal'); }
       if (done) done();
-      if (S.dirty && S.open && !S.busy) { S.dirty = false; rebuildOpen(); }
       if (S.queued && S.open && !S.busy) { var q = S.queued; S.queued = null; step(q); }
-    }
+    });
   }
 
   function step(dir) {
@@ -2215,8 +2140,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       p = (s - 1) / Math.max(1, S.total - 1);
       if (S.dual) { wl = T * p + 2; wr = T * (1 - p) + 2; } else { wr = T * (1 - p) + 2; }
     }
-    S.stkL.style.transform = 'scaleX(' + wl / 11 + ')';
-    S.stkR.style.transform = 'scaleX(' + wr / 11 + ')';
+    S.stkL.style.width = Math.round(wl) + 'px';
+    S.stkR.style.width = Math.round(wr) + 'px';
   }
 
   /* ==================================================================
@@ -2246,7 +2171,6 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   function openVol(id, btn) {
     if (S.open || S.busy) return;
-    revealRoom();
     var v = BY[id]; if (!v) return;
     S.busy = true; S.open = true; S.id = id; S.btn = btn; S.next = null;
     $$('.hs.hov').forEach(function (h) { h.classList.remove('hov'); });
@@ -2286,16 +2210,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       stage.setAttribute('aria-hidden', 'false');
       if (sp) {
         if (S.wrap && S.wrap.animate) { S.wrap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 * K, easing: 'ease-out' }); }
-        var handoff = anim(sp, [{ opacity: 1, transform: tf(L, dm, 0, 1) }, { opacity: 1, transform: tf(L, dm, 0, 1), offset: 0.5 }, { opacity: 0, transform: tf(L, dm, 0, 1) }], 300, 'linear');
-        afterFlight(handoff, 300, function () {
-          sp.remove(); S.sp = null;
-          beginTurn();
-        });
+        anim(sp, [{ opacity: 1, transform: tf(L, dm, 0, 1) }, { opacity: 1, transform: tf(L, dm, 0, 1), offset: 0.5 }, { opacity: 0, transform: tf(L, dm, 0, 1) }], 300, 'linear');
+        later(380, function () { if (sp.parentNode) sp.parentNode.removeChild(sp); if (S.sp === sp) S.sp = null; });
       } else {
         later(40, function () { if (S.wrap) S.wrap.classList.add('landed'); });
       }
-      if (!sp) later(700, beginTurn);
-      function beginTurn() {
+      later(sp ? 300 : 700, function () {
         var bk0 = S.book;
         whenArtReady(function () {
           if (!S.open || S.book !== bk0) return;
@@ -2305,7 +2225,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
           });
         });
         later(500, function () { ui.top.classList.add('show'); ui.bot.classList.add('show'); ui.close.focus({ preventScroll: true }); });
-      }
+      });
     }
   }
 
@@ -2794,27 +2714,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     else if (e.key === 'ArrowLeft') { step(-1); }
   });
   var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () {
-    if (viewport.clientWidth !== W || viewport.clientHeight !== H) layout();
-  }, 120); });
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
 
   buildScene();
   layout();
   if (doc.fonts && doc.fonts.load) { ['400','italic 400','500','600','700','italic 700'].forEach(function (w) { doc.fonts.load(w + ' 20px "EB Garamond"'); }); }
-  // Reveal a single measured scene. Never rebuild an active reader for a font swap.
-  function revealRoom() {
-    if (room.classList.contains('ready')) return;
-    if (!S.open) layout();
-    room.classList.add('ready');
-  }
-  var plate = new Image();
-  plate.src = PLATES[S.plateKey].img;
-  var ready = [plate.decode ? plate.decode() : Promise.resolve()];
-  if (doc.fonts) {
-    ready.push(doc.fonts.load('400 24px "JSL Ancient"'), doc.fonts.load('400 16px "EB Garamond"'));
-  }
-  Promise.all(ready).then(revealRoom, revealRoom);
-  setTimeout(revealRoom, 850);
+  if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(layout); }
 })();
 </script>
 </body>
