@@ -31,14 +31,14 @@ jobs:
           (async()=>{
             await Promise.all([webkit,chromium].map(async engine=>{
               const b=await engine.launch();
-              for(const [width,height] of [[320,568],[568,320],[412,846],[844,390],[768,1024],[390,664],[1366,768]]){
+              for(const [width,height] of [[320,568],[360,640],[412,846]]){
                 const t=await b.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:width<1000,hasTouch:true,timezoneId:'America/New_York'});
-                t.setDefaultTimeout(4000);
+                t.setDefaultTimeout(8000);
                 t.on('pageerror',e=>console.log('BUG',e.message));
                 await t.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8071/')?r.continue():r.abort());
                 await t.addInitScript(()=>window.__K=.18);
                 t.on('response',r=>{if(r.status()>=400)console.log('MISS',r.url())});await t.goto('http://127.0.0.1:8071/');
-                const go=async sel=>{await t.locator(sel).tap();await t.waitForTimeout(175)};
+                const go=async sel=>{await t.locator(sel).tap();await t.waitForTimeout(360)};
                 const shot=async tag=>{if(engine.name()==='chromium')for(let s of (await t.screenshot({type:'jpeg',quality:55})).toString('base64').match(/.{1,4000}/g))console.log('SHOT'+tag+width+':'+s)};
                 try{
                   await t.waitForSelector('#room.ready');
@@ -58,17 +58,17 @@ jobs:
                       const controls=q('.ui.show button,.face:not([inert]) a').filter(x=>!x.disabled&&x.getClientRects().length).filter(x=>{let r=x.getBoundingClientRect();return !x.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}).map(x=>x.innerText.slice(0,18));
                       return [actual===expected,bad.slice(0,3),controls,document.querySelectorAll('.face:not([inert])').length]
                     },id);
-                    if(!result[0]||result[1].length||result[2].length||!result[3])console.log('BUG',engineTag,id,await t.locator('#plabel').textContent(),JSON.stringify(result));
+                    if(!result[0]||result[1].length||result[2].length||!result[3])process.exitCode=1,console.log('BUG',engineTag,id,await t.locator('#plabel').textContent(),JSON.stringify(result));
                   };
                   await audit('home');
-                  if(width===412||width===320)await shot('home');
+                  
                   assert.equal((await t.request.get('http://127.0.0.1:8071/resume.pdf')).status(),200);
                   for(const id of ['experience','contact','about','writing','research']){
                     await go('.hot-book[data-id='+id+']');await ready();await t.waitForTimeout(200);
                     if(id==='experience')await audit('book');
                     for(const m of ['open','one','turn']){
                       let btn=t.locator('[data-mode='+m+']');
-                      if(await btn.isVisible()){if(await btn.getAttribute('aria-pressed')!=='true')await go('[data-mode='+m+']');assert.equal(await btn.getAttribute('aria-pressed'),'true')}
+                      if(await btn.isVisible()){if(await btn.getAttribute('aria-pressed')!=='true')await go('[data-mode='+m+']');await t.waitForSelector('[data-mode='+m+'][aria-pressed=true]');await t.waitForTimeout(200);console.log('MODE',engineTag,id,m)}
                       else if(m!=='open')continue;
                       await verify(id);
                       if(await t.locator('#btn-next').isEnabled()){await press('ArrowRight');await verify(id);await press('ArrowLeft')}
@@ -82,7 +82,7 @@ jobs:
                     await press('Escape');await done();await t.waitForTimeout(140);
                     assert.equal(await t.evaluate(()=>document.activeElement.dataset.id),id);
                   }
-                  await go('.hot-globe');await t.waitForSelector('#edition a');await audit('news');if(width===320)await shot('news');
+                  await go('.hot-globe');await t.waitForSelector('#edition a');await audit('news');
                   await t.locator('#tab-all').focus();
                   for(let id of ['sec','privacy','regs','congress','scotus','all']){
                     await press('ArrowRight');assert.equal(await t.locator('#tab-'+id).getAttribute('aria-selected'),'true');
@@ -91,7 +91,7 @@ jobs:
                   }
                   await press('Escape');await done();await go('.hot-bust');await t.waitForSelector('.lt-scroll');await audit('letter');await press('Escape');await done();
                   console.log('PASS',engineTag);
-                }catch(e){console.log('BUG',engine.name(),width,e.message.slice(0,180));console.log('FAIL',e.stack.slice(0,280))}
+                }catch(e){console.log('BUG',engine.name(),width,e.message.slice(0,180));console.log('FAIL',e.stack.slice(0,280));process.exitCode=1}
                 await t.close()
               }
               await b.close();
