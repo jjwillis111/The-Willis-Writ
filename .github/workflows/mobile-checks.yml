@@ -47,8 +47,8 @@ jobs:
                   window.anim=Array.from(document.querySelectorAll('.lt-sig mask path'),p=>p.getAnimations()[0]);
                   window.anim.forEach(a=>a.pause());return window.anim.length
                 });
-                assert.equal(n,31);
-                for(const [idx,end] of [0,2,6,8,10,12,14,17,19,23,27,30].entries()){
+                assert.equal(n,32);
+                for(const [idx,end] of [18,21,22,23,24,25,26,27,28,29,30,31].entries()){
                   await t.evaluate(end=>{
                     const a=window.anim[end],opt=a.effect.getTiming();
                     window.anim.forEach(v=>v.currentTime=opt.delay+opt.duration-1);
