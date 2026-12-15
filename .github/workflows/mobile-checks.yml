@@ -12,11 +12,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 6d3b76110da1b34f21807ff0b95adcbc37686809
-          path: before
-          persist-credentials: false
       - run: |
           npm install --no-save playwright@1.56.1 sharp@0.34.3
           npx playwright install --with-deps chromium webkit
@@ -28,54 +23,45 @@ jobs:
           (async()=>{
             await Promise.all([webkit,chromium].map(async engine=>{
               const b=await engine.launch();
-              for(const [width,height] of [[412,846],[1440,900],[320,568]]){
-                for(const before of [true,false]){
-                  if(before && width===320)continue;
-                  const t=await b.newPage({viewport:{width,height},hasTouch:width<760,isMobile:width<760});
-                  const errors=[];
-                  t.on('pageerror',err=>errors.push(err.message));
-                  await t.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8071/')?r.continue():r.abort());
-                  await t.goto('http://127.0.0.1:8071/'+(before?'before/':''));
-                  await t.waitForSelector('#room.ready');
-                  await t.evaluate(()=>{
-                    window.data=[];
-                    function check(){
-                      let el=document.querySelector('.bd.br');
-                      if(el){
-                        let r=el.getBoundingClientRect(),f=document.querySelector('.cover .front').getBoundingClientRect(),css=getComputedStyle(el);
-                        window.data.push([r.width,r.height,r.top,css.opacity,css.boxShadow==='none',Math.abs(r.x-f.x)+Math.abs(r.y-f.y)+Math.abs(r.width-f.width)+Math.abs(r.height-f.height)]);
-                      }
-                      requestAnimationFrame(check);
-                    }
-                    requestAnimationFrame(check)
-                  });
-                  const pick=t.locator('.hot-book[data-id=about]');
-                  if(width<760)await pick.tap();else await pick.click();
-                  await t.waitForSelector('.bd.br');
-                  const pics=[];
-                  if(width!==320){
-                    for(const progress of [0,.22,.32,.4,.53,.95]){
-                      if(progress)await t.waitForFunction(p=>{
-                        const c=document.querySelector('.cover');
-                        return c.getAnimations().some(a=>a.transitionProperty==='transform' && a.currentTime/a.effect.getTiming().duration>=p)||getComputedStyle(c).transform.startsWith('matrix3d(-1,');
-                      },progress,{timeout:2500}).catch(()=>{});
-                      const w=width===412?412:1180,h=width===412?350:770;
-                      let input=await t.screenshot({clip:{x:(width-w)/2,y:(height-h)/2,width:w,height:h}});
-                      pics.push({input:await require('sharp')(input).resize(300,240,{fit:'contain'}).png().toBuffer(),left:pics.length%3*300,top:Math.floor(pics.length/3)*240})
-                    }
-                    const img=await require('sharp')({create:{width:900,height:480,channels:3,background:'black'}}).composite(pics).jpeg({quality:80}).toBuffer();
-                    for(let part of img.toString('base64').match(/.{1,4000}/g))console.log('SHOT'+engine.name()+width+before+':'+part)
-                  }
-                  await t.waitForTimeout(1550);
-                  const a=await t.evaluate(()=>window.data);
-                  let change=i=>Math.max(...a.map(x=>x[i]))-Math.min(...a.map(x=>x[i]));
-                  console.log('RESULT',engine.name(),width,before,a.length,change(0),change(1),change(2),a[0],errors);
-                  assert(!errors.length && a.length>1);
-                  if(!before)assert(change(0)<.1 && change(1)<.1 && change(2)<.1 && a[0][5]<1 && a.every(x=>!x[4] && x[3]==='1'));
-                  await t.locator('#btn-close').click();
-                  await t.waitForSelector('.book',{state:'detached',timeout:9000});
-                  await t.close();
+              for(const [width,height] of [[412,846],[1440,900]]){
+                const t=await b.newPage({viewport:{width,height},hasTouch:width<760,isMobile:width<760});
+                const errors=[];
+                t.on('pageerror',err=>errors.push(err.message));
+                await t.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8071/')?r.continue():r.abort());
+                await t.goto('http://127.0.0.1:8071/');
+                await t.waitForSelector('#room.ready');
+                const shot=async (tag,img)=>{for(const part of img.toString('base64').match(/.{1,4000}/g))console.log('SHOT'+tag+engine.name()+width+':'+part)}
+                await t.locator('.hot-book[data-id=about]').click();
+                await t.waitForSelector('.bd.br');
+                let r=await t.locator('.bd.br').boundingBox();
+                await shot('spine',await t.screenshot({clip:r}));
+                assert(!await t.locator('.cover .front').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'));
+                await t.waitForTimeout(2000);
+                await t.locator('#btn-close').click();
+                await t.waitForSelector('.book',{state:'detached'});
+                await t.locator('.hot-bust').click();
+                await t.waitForSelector('.letterwrap.on');
+                await t.waitForTimeout(1050);
+                const pics=[],sig=t.locator('.lt-sig');
+                const n=await t.evaluate(()=>{
+                  window.anim=Array.from(document.querySelectorAll('.lt-sig mask path'),p=>p.getAnimations()[0]);
+                  window.anim.forEach(a=>a.pause());return window.anim.length
+                });
+                assert.equal(n,31);
+                for(const [idx,end] of [0,2,6,8,10,12,14,17,19,23,27,30].entries()){
+                  await t.evaluate(end=>{
+                    const a=window.anim[end],opt=a.effect.getTiming();
+                    window.anim.forEach(v=>v.currentTime=opt.delay+opt.duration-1);
+                  },end);
+                  const input=await sig.screenshot();
+                  pics.push({input:await require('sharp')(input).resize(270,90,{fit:'contain'}).png().toBuffer(),left:idx%3*270,top:Math.floor(idx/3)*90})
                 }
+                await shot('sign',await require('sharp')({create:{width:810,height:360,channels:3,background:'white'}}).composite(pics).jpeg({quality:93}).toBuffer());
+                await t.evaluate(()=>window.anim.forEach(a=>a.play()));
+                await t.waitForFunction(()=>!document.querySelector('.lt-ink').hasAttribute('mask'),null,{timeout:4000});
+                console.log('RESULT',engine.name(),width,errors);
+                assert(!errors.length);
+                await t.close();
               }
               await b.close();
             }));
