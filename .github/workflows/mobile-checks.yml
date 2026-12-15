@@ -58,7 +58,7 @@ jobs:
                 console.log(engine.name(),width,id,rect,errors);
                 assert(rect && rect.x+rect.width<=width && errors.length===0);
                 assert.equal(await t.locator('.sp').count(),0);
-                await shot('open'+width);
+                await shot('spread'+width);
                 if(await t.locator('#btn-next').isEnabled()){
                   await t.locator('#btn-next').tap();await t.waitForTimeout(1150);
                   await t.locator('#btn-prev').tap();await t.waitForTimeout(1150);
@@ -68,6 +68,9 @@ jobs:
                   for(const m of ['one','turn','open']){
                     await t.locator('[data-mode='+m+']').tap();
                     await t.waitForTimeout(1150);await shot(m+width);
+                    const bounds=await t.locator('.bd.br').boundingBox();
+                    const bar=await t.locator('#uibot').boundingBox();
+                    assert(bounds.y+bounds.height<=bar.y+1 && bounds.x>=-1 && bounds.x+bounds.width<=width+1);
                   }
                 }
                 await t.locator('#btn-close').tap();
@@ -81,6 +84,8 @@ jobs:
                       await t.waitForSelector('.book.open');
                       await t.waitForTimeout(1500);
                       await shot('read'+w);
+                      const box=await t.locator('.bd.br').boundingBox();
+                      assert(box.y+box.height<=(await t.locator('#uibot').boundingBox()).y);
                       await t.locator('#btn-close').tap();
                       await t.waitForSelector('.book',{state:'detached'});
                     }

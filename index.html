@@ -680,7 +680,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   #vtitle { font-size: 11px; letter-spacing: .16em; }
   .ui #btn-close { font-size: 11px; min-height: 40px; padding: 0 12px; }
   .pt #viewmodes .vm { min-height: 38px; }
-  .book.tight .pg.title h2 { font-size: min(1.55em, 3.9vw); letter-spacing: .11em; text-indent: .11em; }
+  .book:is(.tight, .stack) .pg.title h2 { font-size: min(1.55em, 4vw); letter-spacing: .11em; text-indent: .11em; }
+  .book.stack .pg.title h2 { font-size: min(1.35em, 4vw); letter-spacing: .08em; }
+  .book.stack .pg.title .sub { font-size: 1.25em; }
   .book.tight .pg.title .mono { flex-shrink: 0; width: 2.2em; height: 2.2em; }
   .book.tight .pg.title .sub { font-size: 1.25em; }
   .book.tight .pg.title .kicker { margin-top: .65em; }
@@ -704,9 +706,16 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 @media (max-height: 480px) {
   #uitop { top: max(4px, env(safe-area-inset-top)); }
   #uibot { bottom: max(4px, env(safe-area-inset-bottom)); }
+  .book.tight .face .pg.title { padding: 1em; }
+  .book.tight .pg.title .mono { display: none; }
+  .book.tight .pg.title .sub2 { font-size: .9em; letter-spacing: .08em; }
   .book .pg.title h2 { font-size: 1.15em; letter-spacing: .1em; }
   .book .pg.title .kicker, .book .pg.title .orn { margin: .4em auto; }
   .book .pg.title .sub { font-size: 1.15em; }
+  #viewport:not(.pt) #hero p { font-size: 12px; white-space: normal; }
+  #viewport:not(.pt) #hero br { display: none; }
+  #viewport:not(.pt) #hero { width: 30vw; display: block; }
+  #viewport:not(.pt) #hero h2 { font-size: 3vw; }
 }
 </style>
 <noscript>
@@ -1187,7 +1196,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var natDual = W >= 760;
     wide = !natDual && rmode !== 'one';
     rotBook = wide && rmode === 'turn' && H > W;
-    tight = wide && rmode === 'open' && H > W;
+    tight = (wide && rmode === 'open' && H > W) || (dual && H <= 480);
     dual = natDual || wide;
     if (ui.modes) { ui.modes.hidden = natDual; }
     portrait = (W / H < 1.15) || W < 520;
@@ -1252,14 +1261,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         P = Math.min(available / 2, 400);
         Hh = Math.min(W - 28, P * 1.4);
         P = Math.min(P, Hh * 0.95);
-      } else if (tight) {
+      } else if (tight && H > W) {
         // the upright spread on a phone: two small pages side by side, in the same proportions as on a desktop
         P = Math.floor((W - 26) / 2); // allow for both 11px leather edges
         Hh = Math.min(available, H * 0.76, P * 1.38);
       } else {
         P = Math.min(W * 0.455, 560);
         Hh = Math.min(available, H * 0.76, P * 1.38);
-        P = Math.min(P, Hh * 0.8);
+        P = Math.min(P, Hh * (tight ? 1.05 : 0.8));
       }
     } else {
       P = Math.min(W - 30, 520);
@@ -1763,7 +1772,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     BLOBS.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
     BLOBS = []; ARTJOBS = []; ARTLIVE = {}; ARTURL = {};
   }
-  function bookFs(P) { return tight ? MINTXT : clamp(P / 28, 13.5, 19); }
+  function bookFs(P) { return tight ? clamp(P / 16, MINTXT, 14) : clamp(P / 28, 13.5, 19); }
   function prepBook(v) {
     var d = dual, dm = bookDims(), P = dm.P, Hh = dm.Hh, fs = bookFs(P);
     resetArt();
