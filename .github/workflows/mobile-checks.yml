@@ -13,14 +13,15 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          python scripts/fetch_news.py /tmp/probe.json
+          python scripts/fetch_news.py news.json
           python - <<'PY'
-          import json
-          for i in json.load(open('/tmp/probe.json'))['items']:
+          import json,base64,textwrap
+          for s in textwrap.wrap(base64.b64encode(open('news.json','rb').read()).decode(),3500): print('WIRE'+s)
+          for i in json.load(open('news.json'))['items']:
             print('FEED',i['feed'],i['date'],i['title'][:50])
           PY
       - run: |
-          npm install --no-save playwright@1.56.1 sharp@0.34.3
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
           npx playwright install --with-deps chromium webkit
       - run: |
           python3 -m http.server 8071 --bind 127.0.0.1 >/dev/null 2>&1 &
@@ -32,7 +33,7 @@ jobs:
               const b=await engine.launch();
               for(const [width,height] of [[412,846],[320,568],[844,390],[568,320],[768,1024]]){
                 const t=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true,timezoneId:'America/New_York'});
-                t.setDefaultTimeout(4500);
+                t.setDefaultTimeout(9000);
                 t.on('pageerror',e=>console.log('BUG',e.message));
                 await t.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8071/')?r.continue():r.abort());
                 await t.addInitScript(()=>window.__K=.18);
@@ -41,19 +42,23 @@ jobs:
                 const shot=async tag=>{if(engine.name()==='chromium')for(let s of (await t.screenshot({type:'jpeg',quality:55})).toString('base64').match(/.{1,4000}/g))console.log('SHOT'+tag+width+':'+s)};
                 try{
                   await t.waitForSelector('#room.ready');
-                  await go('[data-vol=experience]');
-                  for(const mode of width<760?['open','one','turn','open']:['open']){
+                  const audit=async tag=>{if(width!==412||engine.name()!=='chromium')return;
+                    if(!await t.evaluate(()=>!!window.axe))await t.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+                    console.log('AXE',tag,JSON.stringify(await t.evaluate(async()=>(await axe.run()).violations.map(v=>[v.id,v.nodes[0].target[0],v.nodes.length]))))};
+                  await audit('home');
+                  await go('[data-vol=experience]');await t.waitForSelector('#uibot.show');await t.waitForTimeout(500);await audit('book');
+                  for(const mode of width<height&&width<760?['open','one','turn','open']:height<=500?['open','one','open']:['open']){
                     if(mode!=='open'||await t.locator('[data-mode=open]').getAttribute('aria-pressed')!=='true')await go('[data-mode='+mode+']');
                     console.log('CHECK',engine.name(),width,mode,await t.evaluate(()=>JSON.stringify([document.querySelector('.bookwrap').className,document.querySelector('#plabel').textContent,Array.from(document.querySelectorAll('.book .pg')).filter(x=>x.scrollWidth>x.clientWidth+3||x.scrollHeight>x.clientHeight+3).length])));
                     if(mode==='turn')await shot('side');
-                    await go('#btn-next');
+                    if(await t.locator('#btn-next').isEnabled())await go('#btn-next');
                   }
                   await go('#btn-close');await t.waitForSelector('.book',{state:'detached'});
                   await go('[data-vol=news]');
-                  await shot('news');
+                  await t.waitForSelector('#edition a');await audit('news');await shot('news');console.log('SIZE',width,await t.locator('#edition').evaluate(x=>[x.clientHeight,x.scrollWidth-x.clientWidth]));
                   for(const tab of await t.locator('.paper:not(.p-clone) .p-tab').all())await tab.tap();
                   await go('#btn-close');await t.waitForSelector('.paper',{state:'detached'});
-                  await go('.hot-bust');await shot('letter');await go('#btn-close');
+                  await go('.hot-bust');await audit('letter');await shot('letter');await go('#btn-close');
                 }catch(e){console.log('BUG',engine.name(),width,e.message.slice(0,180));await shot('error')}
                 await t.close()
               }
