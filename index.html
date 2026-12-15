@@ -169,7 +169,7 @@ i { font-style: normal; display: block; }
   #world, #hud { animation: none; }
   #room { opacity: 0; transition: opacity 180ms ease; }
   #room.ready { opacity: 1; }
-  #bgblur { display: none !important; }
+  #bgblur, .pt #bgblur { display: none; }
   .pt #world { transition: transform 950ms ease, opacity 700ms ease; }
   .pt #world.pushed { transform: scale(1.06); opacity: .42; filter: none; }
   @media (prefers-reduced-motion: reduce) {
@@ -666,6 +666,48 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .nbtn[disabled] { opacity: .28; cursor: default; }
 #plabel { min-width: 9em; text-align: center; font: normal 400 18px 'JSL Ancient', 'EB Garamond', Georgia, serif; color: #d8c9a6; text-shadow: 0 1px 6px #000; }
 
+/* Keep direct access to the resume without horizontal scrolling. */
+@media (max-width: 480px) {
+  .pt .brandrow { flex-direction: column; gap: 2px; }
+  .pt #nav { overflow: visible; }
+  .pt #nav .nv-resume {
+    position: absolute; top: max(8px, env(safe-area-inset-top)); right: 12px;
+    min-height: 36px; padding: 0 12px; font-size: 15px;
+    background: #422c17; border-color: #bd9c5d;
+  }
+  .pt #nav button { min-height: 34px; padding: 0 1.2vw; font-size: clamp(12px, 3.5vw, 15px); }
+  .pt #hero p { font-size: max(14px, .5em); }
+  #vtitle { font-size: 11px; letter-spacing: .16em; }
+  .ui #btn-close { font-size: 11px; min-height: 40px; padding: 0 12px; }
+  .pt #viewmodes .vm { min-height: 38px; }
+  .book.tight .pg.title h2 { font-size: min(1.55em, 3.9vw); letter-spacing: .11em; text-indent: .11em; }
+  .book.tight .pg.title .mono { flex-shrink: 0; width: 2.2em; height: 2.2em; }
+  .book.tight .pg.title .sub { font-size: 1.25em; }
+  .book.tight .pg.title .kicker { margin-top: .65em; }
+  .book.tight .pg.title .orn { margin: .7em auto; }
+}
+@media (max-width: 1050px) and (min-aspect-ratio: 23/20) {
+  #viewport:not(.pt) .brandrow :is(.bar, #tag) { display: none; }
+  #viewport:not(.pt) #top, #uitop {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  #viewport:not(.pt) #nav { min-width: 0; overflow-x: auto; }
+  #viewport:not(.pt) .nv { font-size: 13px; padding: 0 .85vw; min-height: 38px; flex: none; }
+  #viewport:not(.pt) #brand { font-size: 21px; }
+  #viewmodes { flex-basis: auto; }
+  #uibot { gap: 7px; }
+  #plabel { min-width: 5em; font-size: 15px; }
+  .ui .vm { padding: .5em .7em; font-size: 11px; }
+  #btn-close { font-size: 11px; }
+}
+@media (max-height: 480px) {
+  #uitop { top: max(4px, env(safe-area-inset-top)); }
+  #uibot { bottom: max(4px, env(safe-area-inset-bottom)); }
+  .book .pg.title h2 { font-size: 1.15em; letter-spacing: .1em; }
+  .book .pg.title .kicker, .book .pg.title .orn { margin: .4em auto; }
+  .book .pg.title .sub { font-size: 1.15em; }
+}
 </style>
 <noscript>
 <style>
@@ -1148,7 +1190,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     tight = wide && rmode === 'open' && H > W;
     dual = natDual || wide;
     if (ui.modes) { ui.modes.hidden = natDual; }
-    portrait = (W / H < 1.15) || W < 700;
+    portrait = (W / H < 1.15) || W < 520;
     viewport.classList.toggle('pt', portrait);
     applyPlate(portrait ? 'p' : 'l');
     var s, ox, oy, org;
@@ -1199,31 +1241,37 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   // shelf: the size the closed book has on its way to and from the shelf, which is never the reader's wide layout
   function bookDims(shelf) {
+    // Use the actual safe-area and toolbar bounds in all three reading modes.
+    var topEdge = ui.top.offsetTop + ui.top.offsetHeight + 16;
+    var bottomEdge = ui.bot.offsetTop - 16;
+    var available = Math.max(140, bottomEdge - topEdge);
     var P, Hh;
     if (dual) {
       if (rotBook) {
         // the open book lies on its side: its length runs down the screen between the two button bars
-        P = Math.min((H - 170) / 2, 400);
-        Hh = Math.min(W - 12, P * 1.4);
+        P = Math.min(available / 2, 400);
+        Hh = Math.min(W - 28, P * 1.4);
         P = Math.min(P, Hh * 0.95);
       } else if (tight) {
         // the upright spread on a phone: two small pages side by side, in the same proportions as on a desktop
         P = Math.floor((W - 26) / 2); // allow for both 11px leather edges
-        Hh = Math.min(H * 0.76, P * 1.38);
+        Hh = Math.min(available, H * 0.76, P * 1.38);
       } else {
         P = Math.min(W * 0.455, 560);
-        Hh = Math.min(H * 0.76, P * 1.38);
+        Hh = Math.min(available, H * 0.76, P * 1.38);
         P = Math.min(P, Hh * 0.8);
       }
     } else {
       P = Math.min(W - 30, 520);
-      Hh = Math.min(H * 0.76, P * 1.4);
+      Hh = Math.min(available, H * 0.76, P * 1.4);
     }
-    return { P: Math.round(P), Hh: Math.round(Hh) };
+    var height = rotBook ? 2 * P : Hh;
+    var cy = clamp(H / 2 - 4, topEdge + height / 2, bottomEdge - height / 2);
+    return { P: Math.round(P), Hh: Math.round(Hh), cy: Math.round(cy) };
   }
   function landRect() {
     var d = bookDims();
-    return { cx: W / 2, cy: H * 0.5 - 4, w: d.P, h: d.Hh };
+    return { cx: W / 2, cy: d.cy, w: d.P, h: d.Hh };
   }
   function shelfRect(v) {
     var r = v.rect;
@@ -1242,18 +1290,18 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     fly.appendChild(sp);
     sp.style.transform = tf(from, d, 0, 1);
     var cin = sp.firstChild;
-    if (cin) cin.style.transform = counter(sp.style.transform);
+    if (cin) cin.style.transform = counter(sp.style.transform, d.P);
     return sp;
   }
   // The flying cover is stretched from the shape of the open book to the shape of its shelf slot. Its label gets the inverse
   // vertical stretch (about its own center), so the text and icon keep their proportions all the way and match the shelf at the end.
   // It also carries the same boost as the shelf cover (--lb in layout): when the cover is small enough that its label would
   // fall under MINTXT, label and icon are scaled up together by exactly that much, and the boost fades to 1 as the cover grows.
-  function counter(t) {
+  function counter(t, flightWidth) {
     var m = /scale\(([-\d.e]+),\s*([-\d.e]+)\)/.exec(t);
     if (!m) return '';
     var sx = parseFloat(m[1]), sy = parseFloat(m[2]);
-    var F = bookFs(bookDims().P);
+    var F = bookFs(flightWidth);
     var b = Math.max(1, MINTXT / (3 * F * sx));
     return 'scale(' + b + ',' + (b * sx / sy) + ')';
   }
@@ -1263,7 +1311,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   function anim(sp, frames, dur, easing) {
     var cin = sp.firstChild, cf = null;
     if (cin && frames.every(function (f) { return f.transform; })) {
-      cf = frames.map(function (f) { var o = { transform: counter(f.transform) }; if (f.offset != null) o.offset = f.offset; return o; });
+      cf = frames.map(function (f) { var o = { transform: counter(f.transform, parseFloat(sp.style.width)) }; if (f.offset != null) o.offset = f.offset; return o; });
     }
     if (!sp.animate) { sp.style.transform = frames[frames.length - 1].transform; if (cf) cin.style.transform = cf[cf.length - 1].transform; return { onfinish: null, finished: null }; }
     var opt = { duration: Math.max(1, dur * K), easing: easing || 'ease', fill: 'forwards' };
@@ -1877,7 +1925,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var color = THEMES[v.id] || '#5b2229';
 
     var wrap = el('div', 'bookwrap' + (rotBook ? ' rot' : ''));
-    wrap.style.top = Math.round(H * 0.5 - 4) + 'px';
+    wrap.style.top = dm.cy + 'px';
     var book = el('div', 'book ' + (d ? 'dual' : 'single') + (tight ? ' tight' : '') + (rotBook ? ' stack' : ''));
     book.style.width = (d ? 2 * P : P) + 'px';
     book.style.height = Hh + 'px';
@@ -2115,12 +2163,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         bk.classList.toggle('open', target > 0);
       }, cd * K);
 
-
       if (target > 0) {
-
         setTimeout(function () { if (S.book === bk && S.spread > 0) { bk.classList.remove('tuck'); } }, (cd + dur * CROSS) * K);
       } else {
-
         setTimeout(function () { if (S.book === bk && S.spread === 0) { bk.classList.add('tuck'); } }, (cd + dur * CROSS) * K);
       }
     }

@@ -36,6 +36,8 @@ jobs:
                 assert.deepEqual(startBox,await t.locator('#world').boundingBox());
                 const shot=async tag=>{const f=(await t.screenshot({type:'jpeg',quality:55})).toString('base64');for(const chunk of f.match(/.{1,4000}/g)) console.log('FRAME'+tag+engine.name()+':'+chunk)};
                 await shot('home'+width);
+                const resume=await t.locator('.nv-resume').boundingBox();
+                assert(resume.x+resume.width<=width && resume.x>=0);
                 await t.locator('.hot-book[data-id='+id+']').tap();
                 if(width===390){
                   const start=Date.now(),shots=[];
@@ -62,12 +64,26 @@ jobs:
                   await t.locator('#btn-prev').tap();await t.waitForTimeout(1150);
                   assert(await t.locator('#btn-prev').isDisabled());
                 }
+                if(width===320 || width===390){
+                  for(const m of ['one','turn','open']){
+                    await t.locator('[data-mode='+m+']').tap();
+                    await t.waitForTimeout(1150);await shot(m+width);
+                  }
+                }
                 await t.locator('#btn-close').tap();
                 await t.waitForSelector('.book',{state:'detached'});
                 if(width===390){
-                  for(const [w,h] of [[844,390],[740,360],[768,1024],[360,800]]){
+                  for(const [w,h] of [[844,390],[740,360],[568,320],[768,1024],[360,800]]){
                     await t.setViewportSize({width:w,height:h});await t.waitForTimeout(500);
                     await shot('size'+w);
+                    if(w===568 || w===844 || w===768){
+                      await t.locator('[data-vol=about]').tap();
+                      await t.waitForSelector('.book.open');
+                      await t.waitForTimeout(1500);
+                      await shot('read'+w);
+                      await t.locator('#btn-close').tap();
+                      await t.waitForSelector('.book',{state:'detached'});
+                    }
                   }
                 }
                 await t.close();
