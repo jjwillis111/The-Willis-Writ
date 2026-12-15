@@ -43,6 +43,7 @@ jobs:
                 }
                 await t.waitForSelector('.book.open');
                 await t.waitForTimeout(1400);
+                assert.deepEqual(await t.locator('.leaf.cover > .face, .leaf.top > .face').evaluateAll(els=>els.map(el=>getComputedStyle(el).opacity)),['0','1','1','0']);
                 const rect=await t.locator('.bd.br').boundingBox();
                 console.log(engine.name(),width,id,rect,errors);
                 assert(rect && rect.x+rect.width<=width && errors.length===0);
