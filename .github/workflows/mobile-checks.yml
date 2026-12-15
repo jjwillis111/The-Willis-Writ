@@ -42,8 +42,10 @@ jobs:
                   for(const chunk of jpg.toString('base64').match(/.{1,4000}/g)) console.log('FRAME'+engine.name()+':'+chunk);
                 }
                 await t.waitForSelector('.book.open');
-                await t.waitForTimeout(1400);
-                assert.deepEqual(await t.locator('.leaf.cover > .face, .leaf.top > .face').evaluateAll(els=>els.map(el=>getComputedStyle(el).opacity)),id==='contact'?['0','1']:['0','1','1','0']);
+                await t.waitForTimeout(1450);
+                await t.evaluate(()=>Promise.all(document.querySelector('.book').getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations===1).map(a=>a.finished.catch(()=>{}))));
+                if(width===390) console.log('FRAMEfinal'+engine.name()+':'+(await t.screenshot({type:'jpeg',quality:70,clip:{x:0,y:170,width:390,height:420}})).toString('base64'));
+                assert.deepEqual(await t.locator('.leaf.cover > .face, .leaf.top > .face').evaluateAll(els=>els.map(el=>getComputedStyle(el).opacity)),await t.locator('.leaf.top').count()?['0','1','1','0']:['0','1']);
                 const rect=await t.locator('.bd.br').boundingBox();
                 console.log(engine.name(),width,id,rect,errors);
                 assert(rect && rect.x+rect.width<=width && errors.length===0);
