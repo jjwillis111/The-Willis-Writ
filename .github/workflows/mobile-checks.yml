@@ -6,14 +6,14 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: |
-          npm install --no-save playwright@1.56.1
+          npm install --no-save playwright@1.56.1 sharp@0.34.3
           npx playwright install --with-deps chromium webkit
       - run: |
           python3 -m http.server 8071 --bind 127.0.0.1 >/dev/null 2>&1 &
@@ -31,6 +31,16 @@ jobs:
                 await t.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8071/')?r.continue():r.abort());
                 await t.goto('http://127.0.0.1:8071/');
                 await t.locator('.hot-book[data-id='+id+']').tap();
+                if(width===390){
+                  const start=Date.now(),shots=[];
+                  for(const time of [100,520,880,1430,1820,2090,2210,2390,2910]){
+                    await t.waitForTimeout(Math.max(0,time+start-Date.now()));
+                    const input=await t.screenshot({clip:{x:0,y:170,width:390,height:420}});
+                    shots.push({input,left:shots.length%3*390,top:Math.floor(shots.length/3)*420});
+                  }
+                  const jpg=await require('sharp')({create:{width:1170,height:1260,channels:3,background:'white'}}).composite(shots).jpeg({quality:78}).toBuffer();
+                  for(const chunk of jpg.toString('base64').match(/.{1,4000}/g)) console.log('FRAME'+engine.name()+':'+chunk);
+                }
                 await t.waitForSelector('.book.open');
                 await t.waitForTimeout(1400);
                 const rect=await t.locator('.bd.br').boundingBox();
