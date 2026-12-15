@@ -747,6 +747,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   .p-tabs { grid-template-columns: repeat(6,minmax(0,1fr)); }
   .p-tab { font-size: 13px; overflow-wrap: anywhere; }
   .book.single .pg { padding: 1em 1.5em 2em; }
+  .book.single .pg.title .mono { display: none; }
+  .book.single .pg .orgmark { height: 3.5em; }
+  .book.single .pg.title { padding: .6em; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
@@ -764,7 +767,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
 <body>
 <div id="viewport">
-  <div id="room">
+  <div id="room" role="main">
     <div id="bgblur"></div>
     <div id="world"></div>
     <div id="hud">
@@ -999,7 +1002,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         <li><strong>SEC.</strong> Press releases and speeches from the Commission.</li>
         <li><strong>Privacy.</strong> FTC notices, California's privacy agency, and law-firm alerts.</li>
         <li><strong>Regulations.</strong> Proposed and final rules from the Federal Register, beginning with the SEC and the FTC.</li>
-        <li><strong>Congress.</strong> Selected bills and public laws from Congress.gov and GovInfo.</li>
+        <li><strong>Congress.</strong> Selected bill texts and public laws from GovInfo, with a link to Congress.gov.</li>
         <li><strong>Supreme Court.</strong> Coverage of the Court from SCOTUSblog.</li>
       </ol>
     </article>
@@ -1831,7 +1834,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     BLOBS.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
     BLOBS = []; ARTJOBS = []; ARTLIVE = {}; ARTURL = {};
   }
-  function bookFs(P) { return tight ? clamp(P / (rotBook ? 20 : 16), MINTXT, 14) : clamp(P / 28, 13.5, 19); }
+  function bookFs(P) { if (!dual && H <= 500) return 13.5; return tight ? clamp(P / (rotBook ? 20 : 16), MINTXT, 14) : clamp(P / 28, 13.5, 19); }
   function prepBook(v) {
     var d = dual, dm = bookDims(), P = dm.P, Hh = dm.Hh, fs = bookFs(P);
     resetArt();
@@ -2187,7 +2190,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     if (target === cur) { if (done) done(); return; }
     var dir = target > cur ? 1 : -1, n = Math.abs(target - cur);
     var dur = (opts && opts.dur) || (n > 1 ? 560 : 900);
-    var stagger = n > 1 ? 130 : 0;
+    var stagger = n > 1 ? Math.min(130, 700 / (n - 1)) : 0;
     var list = [], s;
     for (s = cur; s !== target; s += dir) list.push(dir > 0 ? s : s - 1);
     showLeaves(Math.min(cur, target) - 3, Math.max(cur, target) + 2);

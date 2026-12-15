@@ -60,12 +60,10 @@ FEEDS = [
     {'id': 'dataprotection', 'section': 'privacy', 'source': 'Data Protection Report', 'kind': 'rss',
      'url': 'https://www.dataprotectionreport.com/feed/', 'limit': 8},
 
-    # Congress: Congress.gov feeds
-    {'id': 'cg-president', 'section': 'congress', 'source': 'Congress.gov, sent to the President', 'kind': 'rss', 'bill': True,
-     'url': 'https://www.congress.gov/rss/presented-to-president.xml'},
-    {'id': 'gpo-laws', 'section': 'congress', 'source': 'GovInfo, public laws', 'kind': 'rss',
+    # GovInfo timestamps indicate posting dates, not enactment dates.
+    {'id': 'gpo-laws', 'section': 'congress', 'source': 'GovInfo · Public law · Date posted', 'kind': 'rss',
      'url': 'https://www.govinfo.gov/rss/plaw.xml'},
-    {'id': 'gpo-bills', 'section': 'congress', 'source': 'GovInfo, bill texts', 'kind': 'rss',
+    {'id': 'gpo-bills', 'section': 'congress', 'source': 'GovInfo · Bill text · Date posted', 'kind': 'rss',
      'url': 'https://www.govinfo.gov/rss/bills.xml', 'limit': 8,
      'require': r'\b(privacy|data protection|securities|exchange commission|investigat\w*|cyber\w*|consumer|artificial intelligence|biometric|financial)\b'},
 
@@ -135,15 +133,6 @@ def parse_rss(data, feed):
         link = link or clean(fields.get('guid'))
         date = to_iso(fields.get('pubDate') or fields.get('published') or fields.get('date') or fields.get('updated'))
         source = feed['source']
-        if feed.get('bill'):
-            m = re.match(r'^([A-Za-z.\s]{1,16}\d+):\s*(.+)$', title)
-            if m:
-                source = '%s (%s)' % (m.group(1).strip(), feed['source'])
-                title = m.group(2).strip()
-            elif re.match(r'^[A-Za-z.]+\d+$', title):
-                full = trim(clean(fields.get('description')), 150)
-                source = '%s (%s)' % (title, feed['source'])
-                title = full or title
         if feed.get('require') and not re.search(feed['require'], title, re.I):
             continue
         if title and link.startswith('http'):
