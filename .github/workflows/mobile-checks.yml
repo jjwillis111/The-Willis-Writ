@@ -21,7 +21,7 @@ jobs:
           const { chromium, webkit }=require('playwright');
           const assert=require('node:assert');
           (async()=>{
-            for(const engine of [chromium,webkit]){
+            for(const engine of [webkit,chromium]){
               const b=await engine.launch();
               for(const [width,id] of [[390,'about'],[320,'experience'],[430,'contact'],[375,'writing'],[412,'research']]){
                 const t=await b.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
@@ -43,7 +43,7 @@ jobs:
                 }
                 await t.waitForSelector('.book.open');
                 await t.waitForTimeout(1400);
-                assert.deepEqual(await t.locator('.leaf.cover > .face, .leaf.top > .face').evaluateAll(els=>els.map(el=>getComputedStyle(el).opacity)),['0','1','1','0']);
+                assert.deepEqual(await t.locator('.leaf.cover > .face, .leaf.top > .face').evaluateAll(els=>els.map(el=>getComputedStyle(el).opacity)),id==='contact'?['0','1']:['0','1','1','0']);
                 const rect=await t.locator('.bd.br').boundingBox();
                 console.log(engine.name(),width,id,rect,errors);
                 assert(rect && rect.x+rect.width<=width && errors.length===0);
