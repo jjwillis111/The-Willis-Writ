@@ -1,61 +1,37 @@
 {
- "updated": "2026-12-15T07:45:37Z",
+ "updated": "2026-12-15T14:18:29Z",
  "items": [
   {
-   "section": "privacy",
-   "title": "Indonesia targets illegal online lenders with faster enforcement, privacy safeguards",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPVVJYWkJ4UzNxWUcyWnNlN3haT2xBaFg0X0pKQV9POGRFZ09mb1F5LVRYa0V6ZkotRHdjZS1oRkpjRWlXeVpkZm1IOG8wM0otR3VJZEZka3VINlR6ZEJqVG9UVlpFMEs4QThxbjdKOWVsZWhYTEttZlJqRjFtYUFrd2YzajFpOU05d1JST1RsTFg3Ti11VjJJTXFuYVVlUGN6TkkzYzFVVy1Hbzc1eXBnb3l6Q1dRbExiSk9FbGR3ZVc5N3o4TC1UQjBLMXkyZ295anRWSGJqZEpQTVNRWEkwa0Z30gFaQVVfeXFMUDFVY2FyTDRrQWIyWjdETC1WSjliMFVWLXROYkQzT0h4aTJHblhDQ1FpRFJTaHU5MFlSb01pcTB2UGVWdXRvWF9GME9sQ1F3UGMxQ2hRdnpkWHdn?oc=5",
-   "source": "MLex",
-   "date": "2026-12-15T03:06:37Z",
-   "feed": "privacy-news"
+   "section": "scotus",
+   "title": "Supreme Court won’t enter Ten Commandments battle",
+   "url": "https://www.scotusblog.com/2026/12/supreme-court-wont-enter-ten-commandments-battle/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-15T14:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 5584 (RH) - Literacy in Future Technologies Artificial Intelligence Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr5584rh",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-15T08:53:00Z",
+   "feed": "gpo-bills"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2385 (RH) - Creating Resources for Every American To Experiment with Artificial Intelligence Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2385rh",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-15T08:53:00Z",
+   "feed": "gpo-bills"
   },
   {
    "section": "privacy",
-   "title": "Report card: When Delaware’s privacy law reaches HR vendor evaluations",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQRkozNlB5QS16Zm82M0NPWHo0Vmo5eDZPUWJNaG5rNHk0WVJYS0xOTE1ZN1dWcUFpQUVuVjRCRVdhaEVvYVRNa2kyN3kxcTdud0tCMmhabUw0U09rYy10NWQ4eC10VEYybmNRQjh1UGtYZFlkb3k3VjFjenFUbTU5U0FwTlc4RWJrZnNPLTdaRkxkSE5oWFpnVnFlOGp5Z1cwT0dSZW53?oc=5",
-   "source": "Ashurst Perkins Coie",
-   "date": "2026-12-15T00:34:55Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "CCPA Fines and Penalties in 2027: How Much a Violation Costs Now",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQeGNlRFlHUTBuOWFhc0M2VjkyX0hybmpkTTFOa2I0MV9DX0JKYkVMQVNETUNCTlhJVzJfNVd4bklRZFF0djAxMnNJWnQzRlllT3NYY3FKcmVKYllYRWotSWY1TXdtREtucVJqUHBFYURnQlp2cUp6UWVsRldxaWY1NFgyMDE1UQ?oc=5",
-   "source": "JD Supra",
-   "date": "2026-12-14T22:22:05Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Oregon Consumer Privacy Law: Businesses Face $7,500 Fines",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcXdEYUlIekRWNEZSaGJWU0s2YjNlQnlvUWJObVlwUXJGV1JSN1NJRWhSRDFEb05ZaWd3YzVnbVctZm9UaWgxemRRZzQ5cWhoVElDZEloTlVqQXNFMEh4RnFrelRZanlUOTRlWFdMTzFrRjBtaURqRFFlUU1BanVnWWpyLVJvX0df?oc=5",
-   "source": "Salem Business Journal",
-   "date": "2026-12-14T20:55:40Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "EU privacy law meets physical AI, neurodata and agent breaches",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNd1EtaHR5R3B3QlBSa2stc1JwRzZpdXR0T092QU1oaDVvYUZNcVdsMzNBa3pYRDNmS04xQzFTalNOWWxJcW9iUmhKbHB1X2d2MHZwLU1nUVZONUJaVTVTUlctU0phRUtzamdEMV9UR0N6cF92VXIxSXFOSm1kemdSNHFZUzlNN1YxY1lTNTBwZEFUZw?oc=5",
-   "source": "AI Weekly",
-   "date": "2026-12-14T18:12:01Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "Retail Loyalty Programs Will Survive Calif. Privacy Law",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZUQ4bGMzamFIYjlwUHBBLTNFbHFoTTczcHFWWTdTSXQzckN0ZFphM0hxSUhRRGZoalZrUFhMc29PYTVOS0NYN0NVMjM3aDBNRndMUkdPWUxpbHUtaGxSdmRrcW1YeEhNLTRiRS05MUROTTJ6ZklneW03T0dPWS1UMzZSVF9LMG9FR0hYaUg3MlJRMWNhdFhoZnNxUHN1b3ktYnlHa0VqTmJYUU9WUGdyYjh3OTA?oc=5",
-   "source": "Legal 500",
-   "date": "2026-12-14T17:43:57Z",
-   "feed": "privacy-news"
-  },
-  {
-   "section": "privacy",
-   "title": "HIPAA’s New Privacy Rule: Less Paperwork Does Not Mean Less Work for Healthcare Organizations and Health Plans",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPalVmZGt4SWZmcHRsZE1RUW9XQTQwVWVvNGlOa3BycTd0N1FlN3E5bXZIekZpc09EaEVKRjA5R3M4c3F1ZGEyUVZGcWJUR0dxbTJjVHpLWG5PVG85WDRIVW1Lam9ORkJ4aTFmNzhza216QnA2YmZDdi1WMkI0WS1Nems1eVo5X2dLQ3dSWktTNzdJN1FnNHlwX0lfODI2Nk81a1lBUkh6SktGa01uR0dRbXRxcXFyYTluQ19KVHdPTklDQ1JNdDk4NWI5UmRCQ0Z0OHBpbzk5WEJ1UHRRUHBydENjdlVEdmY4S1RJY0lEeF8zQQ?oc=5",
-   "source": "Fisher Phillips LLP",
-   "date": "2026-12-14T17:15:08Z",
-   "feed": "privacy-news"
+   "title": "CalPrivacy Continues Trend of Strong Enforcement Against Data Brokers",
+   "url": "https://privacy.ca.gov/2026/12/calprivacy-continues-trend-of-strong-enforcement-against-data-brokers/",
+   "source": "CalPrivacy",
+   "date": "2026-12-15T08:06:00Z",
+   "feed": "calprivacy"
   },
   {
    "section": "sec",
@@ -64,14 +40,6 @@
    "source": "SEC Press Releases",
    "date": "2026-12-14T16:45:00Z",
    "feed": "sec-press"
-  },
-  {
-   "section": "privacy",
-   "title": "Bigfork Valley Hospital Settles Class Action Data Breach Lawsuit",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZElWdENOMEp6Rnc0czRRMEh4RFFmYmhneDViSDBGTzRkbS0yOFZsWk1HdlFZVEFsTFBCbVRnNndsVl9mY1VvOEFhdC1PU09weWdoVk1PSGxKRDlycjdpVXZmdDFXTEVDZEl4VlAwUnA3ZHY3Q21sVVZXTUNxdTZKOA?oc=5",
-   "source": "The HIPAA Journal",
-   "date": "2026-12-14T16:39:25Z",
-   "feed": "privacy-news"
   },
   {
    "section": "scotus",
@@ -98,28 +66,12 @@
    "feed": "sec-speech"
   },
   {
-   "section": "privacy",
-   "title": "California’s privacy law improved website fine print, but cookie tracking continues",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE12d1VxLWhVNkphYjBFVHU0S1lnZWNJOWVJQlBmdThOaTdEZm9XQ1M1anNzZHU0UXpib2RTN2NFNXpVaGVBYWxKeF8zQ3ZSNE5vX1NrWWxkT25mQnJ1dVkxaA?oc=5",
-   "source": "UC Santa Cruz - News",
-   "date": "2026-12-14T15:16:29Z",
-   "feed": "privacy-news"
-  },
-  {
    "section": "scotus",
    "title": "The reporter, the Black Panthers, and press freedom: A Q&A with Lee Levine on his book about Earl Caldwell",
    "url": "https://www.scotusblog.com/2026/12/the-reporter-the-black-panthers-and-press-freedom-a-qa-with-lee-levine-on-his-book-about-earl-ca/",
    "source": "SCOTUSblog",
    "date": "2026-12-14T15:00:00Z",
    "feed": "scotusblog"
-  },
-  {
-   "section": "privacy",
-   "title": "Is EU Privacy Law Ready for Physical AI?",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1yM01TRmlCOEJSQnQ5SjhjdlpfWFozN1lPY01kdHF5LXRhQVFFUmF2YzZHZ0hpeWZvZFdvUjh3UE9iaFdrRFB2OHVkd3cteTFkR3FzSFA0b3BHVUVidEwtTFZwZEdNZ0h6aDYyMGMyTlhDQXlxOVR1dg?oc=5",
-   "source": "Tech Policy Press",
-   "date": "2026-12-14T14:50:56Z",
-   "feed": "privacy-news"
   },
   {
    "section": "scotus",
@@ -138,12 +90,36 @@
    "feed": "scotusblog"
   },
   {
+   "section": "congress",
+   "title": "Public Law 119 - 154 - An act to provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ154",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-14T13:28:00Z",
+   "feed": "gpo-laws"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 152 - Gateway Partnership Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ152",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-14T13:20:00Z",
+   "feed": "gpo-laws"
+  },
+  {
    "section": "regs",
    "title": "Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, Security-Based Swap Dealers, Major Security-Based Swap Participants, Municipal Advisors, and Nationally Recognized Statistical Rating Organizations; Investment Adviser Recordkeeping Rule",
    "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25395/off-channel-communications-safe-harbor-for-investment-advisers-broker-dealers-security-based-swap",
-   "source": "Federal Register",
-   "date": "2026-12-14T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-12-14",
    "feed": "fr-sec"
+  },
+  {
+   "section": "congress",
+   "title": "S. 5886 (IS) - Clear Liability for Artificial Intelligence Misconduct Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s5886is",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-12T05:41:00Z",
+   "feed": "gpo-bills"
   },
   {
    "section": "scotus",
@@ -234,12 +210,12 @@
    "feed": "scotusblog"
   },
   {
-   "section": "privacy",
-   "title": "Improving Wage Protections for the Temporary and Permanent Employment of Certain Foreign Nationals in the United States",
-   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals",
-   "source": "Federal Register",
-   "date": "2026-12-11T00:00:00Z",
-   "feed": "fr-privacy"
+   "section": "congress",
+   "title": "H. Res. 1694 (IH) - Expressing the sense of the House of Representatives that the taxpayers of the United States must not be responsible for the bailout of artificial intelligence companies, their executives, or their investors, and that Congress must address the warning signs of systemic financial risk.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hres1694ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-11T10:05:02Z",
+   "feed": "gpo-bills"
   },
   {
    "section": "scotus",
@@ -298,12 +274,12 @@
    "feed": "sec-press"
   },
   {
-   "section": "scotus",
-   "title": "Forecasting the Supreme Court’s AR-15 decision: Five votes, but for what?",
-   "url": "https://www.scotusblog.com/2026/12/forecasting-the-supreme-courts-ar-15-decision-five-votes-but-for-what/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-10T14:30:00Z",
-   "feed": "scotusblog"
+   "section": "congress",
+   "title": "Public Law 119 - 153 - Safe Cloud Storage Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ153",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-10T14:35:00Z",
+   "feed": "gpo-laws"
   },
   {
    "section": "sec",
@@ -312,22 +288,6 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-10T14:09:36Z",
    "feed": "sec-speech"
-  },
-  {
-   "section": "congress",
-   "title": "Muhammad Ali American Boxing Revival Act of 2026",
-   "url": "https://www.govtrack.us/congress/bills/119/hr4624?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 4624 (GovTrack, signed into law)",
-   "date": "2026-12-10T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "privacy",
-   "title": "Transparency in Property Broker Transactions",
-   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
-   "source": "Federal Register",
-   "date": "2026-12-10T00:00:00Z",
-   "feed": "fr-privacy"
   },
   {
    "section": "sec",
@@ -347,66 +307,34 @@
   },
   {
    "section": "congress",
-   "title": "End Tax Penalties on American Hostages Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr9496?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 9496 (GovTrack, signed into law)",
-   "date": "2026-12-09T05:00:00Z",
-   "feed": "govtrack-enacted"
+   "title": "Public Law 119 - 151 - Pit River Land Transfer Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ151",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-09T19:32:00Z",
+   "feed": "gpo-laws"
   },
   {
    "section": "congress",
-   "title": "Skills-Based Federal Contracting Act of 2025",
-   "url": "https://www.govtrack.us/congress/bills/119/hr5235?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 5235 (GovTrack, signed into law)",
-   "date": "2026-12-09T05:00:00Z",
-   "feed": "govtrack-enacted"
+   "title": "Public Law 119 - 150 - Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ150",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-09T19:32:00Z",
+   "feed": "gpo-laws"
   },
   {
    "section": "congress",
-   "title": "Financial Exploitation Prevention Act of 2025",
-   "url": "https://www.govtrack.us/congress/bills/119/hr2478?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 2478 (GovTrack, signed into law)",
-   "date": "2026-12-09T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Expanding Access to Capital for Rural Job Creators Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr1190?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 1190 (GovTrack, signed into law)",
-   "date": "2026-12-09T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Recovery of Stolen Checks Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr1155?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 1155 (GovTrack, signed into law)",
-   "date": "2026-12-09T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Setting Consumer Standards for Lithium-Ion Batteries Act",
-   "url": "https://www.govtrack.us/congress/bills/119/s389?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "S. 389 (GovTrack, signed into law)",
-   "date": "2026-12-09T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Setting Consumer Standards for Lithium-Ion Batteries Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr973?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 973 (GovTrack, signed into law)",
-   "date": "2026-12-09T05:00:00Z",
-   "feed": "govtrack-enacted"
+   "title": "Public Law 117 - 15 - Timely ReAuthorization of Necessary Stem-cell Programs Lends Access to Needed Therapies Act of 2021\" or the \"TRANSPLANT Act of 2021",
+   "url": "https://www.govinfo.gov/app/details/PLAW-117publ15",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-09T17:38:00Z",
+   "feed": "gpo-laws"
   },
   {
    "section": "regs",
    "title": "Petition for Rulemaking of Matheus Garcia Pereira",
    "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24976/petition-for-rulemaking-of-matheus-garcia-pereira",
-   "source": "Federal Register",
-   "date": "2026-12-09T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-12-09",
    "feed": "fr-ftc"
   },
   {
@@ -424,6 +352,30 @@
    "source": "CalPrivacy",
    "date": "2026-12-08T17:27:44Z",
    "feed": "calprivacy"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 147 - Strengthening America's Turning Point Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ147",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-08T17:01:00Z",
+   "feed": "gpo-laws"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 149 - Veterans' Compensation Cost-of-Living Adjustment Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ149",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-08T17:01:00Z",
+   "feed": "gpo-laws"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 148 - An act to expand the sharing of information with respect to suspected violations of intellectual property rights in trade.",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ148",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-08T17:01:00Z",
+   "feed": "gpo-laws"
   },
   {
    "section": "sec",
@@ -474,22 +426,6 @@
    "feed": "dataprotection"
   },
   {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Extension",
-   "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24859/agency-information-collection-activities-proposed-collection-comment-request-extension",
-   "source": "Federal Register (FTC)",
-   "date": "2026-12-08T00:00:00Z",
-   "feed": "fr-ftc-notices"
-  },
-  {
-   "section": "privacy",
-   "title": "American Security Drone Act of 2023; Unmanned Aircraft System (UAS) List of Associated Elements",
-   "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24845/american-security-drone-act-of-2023-unmanned-aircraft-system-uas-list-of-associated-elements",
-   "source": "Federal Register",
-   "date": "2026-12-08T00:00:00Z",
-   "feed": "fr-privacy"
-  },
-  {
    "section": "sec",
    "title": "SEC Charges Recently Extradited Russian National in $40 Million Fake CD Investment Scheme",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
@@ -538,19 +474,11 @@
    "feed": "sec-press"
   },
   {
-   "section": "congress",
-   "title": "Epstein Files Transparency Act II",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/185",
-   "source": "H.R.185 (Congress.gov, sent to the President)",
-   "date": "2026-12-04T05:00:00Z",
-   "feed": "cg-president"
-  },
-  {
    "section": "regs",
    "title": "Supplement to Commission Guidance Regarding Proxy Voting Responsibilities of Investment Advisers",
    "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24680/supplement-to-commission-guidance-regarding-proxy-voting-responsibilities-of-investment-advisers",
-   "source": "Federal Register",
-   "date": "2026-12-04T00:00:00Z",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-04",
    "feed": "fr-sec"
   },
   {
@@ -562,6 +490,14 @@
    "feed": "dataprotection"
   },
   {
+   "section": "congress",
+   "title": "Public Law 119 - 10 - Joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Overdraft Lending: Very Large Financial Institutions\".",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ10",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-03T15:59:00Z",
+   "feed": "gpo-laws"
+  },
+  {
    "section": "privacy",
    "title": "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority",
    "url": "https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/",
@@ -571,51 +507,19 @@
   },
   {
    "section": "congress",
-   "title": "Unlocking Native Lands and Opportunities for Commerce and Key Economic Developments Act of 2025",
-   "url": "https://www.govtrack.us/congress/bills/119/s3383?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "S. 3383 (GovTrack, signed into law)",
-   "date": "2026-12-03T05:00:00Z",
-   "feed": "govtrack-enacted"
+   "title": "Public Law 119 - 144 - Claiming Age Clarity Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ144",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-01T18:53:00Z",
+   "feed": "gpo-laws"
   },
   {
    "section": "congress",
-   "title": "Bipartisan American Affordability and Jobs Act of 2026",
-   "url": "https://www.govtrack.us/congress/bills/119/hr2347?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 2347 (GovTrack, signed into law)",
-   "date": "2026-12-03T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
-   "url": "https://www.govtrack.us/congress/bills/119/hr8454?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 8454 (GovTrack, signed into law)",
-   "date": "2026-12-02T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "congress",
-   "title": "Safe Cloud Storage Act",
-   "url": "https://www.govtrack.us/congress/bills/119/hr7834?utm_campaign=govtrack_feed&utm_source=govtrack/feed&utm_medium=rss",
-   "source": "H.R. 7834 (GovTrack, signed into law)",
-   "date": "2026-12-02T05:00:00Z",
-   "feed": "govtrack-enacted"
-  },
-  {
-   "section": "privacy",
-   "title": "Data Reporting Requirements for Certain Event Contracts",
-   "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24209/data-reporting-requirements-for-certain-event-contracts",
-   "source": "Federal Register",
-   "date": "2026-11-30T00:00:00Z",
-   "feed": "fr-privacy"
-  },
-  {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Extension",
-   "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24159/agency-information-collection-activities-proposed-collection-comment-request-extension",
-   "source": "Federal Register (FTC)",
-   "date": "2026-11-27T00:00:00Z",
-   "feed": "fr-ftc-notices"
+   "title": "Public Law 119 - 145 - Criminal History Access Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ145",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-01T14:54:00Z",
+   "feed": "gpo-laws"
   },
   {
    "section": "privacy",
@@ -637,8 +541,8 @@
    "section": "regs",
    "title": "Restructuring the Governance and Funding Model of the Consolidated Audit Trail",
    "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23951/restructuring-the-governance-and-funding-model-of-the-consolidated-audit-trail",
-   "source": "Federal Register",
-   "date": "2026-11-24T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-11-24",
    "feed": "fr-sec"
   },
   {
@@ -653,8 +557,8 @@
    "section": "regs",
    "title": "Petition for Rulemaking of Alden Graham",
    "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23705/petition-for-rulemaking-of-alden-graham",
-   "source": "Federal Register",
-   "date": "2026-11-20T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-11-20",
    "feed": "fr-ftc"
   },
   {
@@ -669,24 +573,16 @@
    "section": "regs",
    "title": "Executive Compensation Disclosure Reform",
    "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23555/executive-compensation-disclosure-reform",
-   "source": "Federal Register",
-   "date": "2026-11-19T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-11-19",
    "feed": "fr-sec"
-  },
-  {
-   "section": "privacy",
-   "title": "Medicare, Medicaid, and Marketplace Programs; Comprehensive Regulations To Uncover Suspicious Healthcare (CRUSH)",
-   "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23461/medicare-medicaid-and-marketplace-programs-comprehensive-regulations-to-uncover-suspicious",
-   "source": "Federal Register",
-   "date": "2026-11-19T00:00:00Z",
-   "feed": "fr-privacy"
   },
   {
    "section": "privacy",
    "title": "HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens",
    "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce",
-   "source": "Federal Register",
-   "date": "2026-11-19T00:00:00Z",
+   "source": "Federal Register · Rule",
+   "date": "2026-11-19",
    "feed": "fr-privacy"
   },
   {
@@ -715,14 +611,6 @@
   },
   {
    "section": "privacy",
-   "title": "Federal Express to Change Practices and Pay Close to $3 Million Fine Over CCPA Privacy Violations",
-   "url": "https://privacy.ca.gov/2026/11/federal-express-to-change-practices-and-pay-close-to-3-million-fine-over-ccpa-privacy-violations/",
-   "source": "CalPrivacy",
-   "date": "2026-11-10T08:03:46Z",
-   "feed": "calprivacy"
-  },
-  {
-   "section": "privacy",
    "title": "Pennsylvania Enacts Artificial Intelligence Deceptive Advertising Act",
    "url": "https://www.insideprivacy.com/artificial-intelligence/pennsylvania-enacts-artificial-intelligence-deceptive-advertising-act/",
    "source": "Inside Privacy (Covington)",
@@ -733,16 +621,16 @@
    "section": "regs",
    "title": "Amendments to the “Small Business” and “Small Organization” Definitions for Investment Companies and Investment Advisers for Purposes of the Regulatory Flexibility Act",
    "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22741/amendments-to-the-small-business-and-small-organization-definitions-for-investment-companies-and",
-   "source": "Federal Register",
-   "date": "2026-11-06T00:00:00Z",
+   "source": "Federal Register · Rule",
+   "date": "2026-11-06",
    "feed": "fr-sec"
   },
   {
    "section": "regs",
    "title": "Petition for Rulemaking of New Hope Now",
    "url": "https://www.federalregister.gov/documents/2026/11/05/2026-22581/petition-for-rulemaking-of-new-hope-now",
-   "source": "Federal Register",
-   "date": "2026-11-05T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-11-05",
    "feed": "fr-ftc"
   },
   {
@@ -757,24 +645,16 @@
    "section": "regs",
    "title": "List of Rules To Be Reviewed Pursuant to the Regulatory Flexibility Act",
    "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21657/list-of-rules-to-be-reviewed-pursuant-to-the-regulatory-flexibility-act",
-   "source": "Federal Register",
-   "date": "2026-10-23T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-10-23",
    "feed": "fr-sec"
-  },
-  {
-   "section": "privacy",
-   "title": "Publicis and LiveRamp; Analysis of Proposed Agreement Containing Consent Order To Aid Public Comment",
-   "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21659/publicis-and-liveramp-analysis-of-proposed-agreement-containing-consent-order-to-aid-public-comment",
-   "source": "Federal Register (FTC)",
-   "date": "2026-10-23T00:00:00Z",
-   "feed": "fr-ftc-notices"
   },
   {
    "section": "regs",
    "title": "Petition for Rulemaking of Jason Plotzker",
    "url": "https://www.federalregister.gov/documents/2026/10/21/2026-21510/petition-for-rulemaking-of-jason-plotzker",
-   "source": "Federal Register",
-   "date": "2026-10-21T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-10-21",
    "feed": "fr-ftc"
   },
   {
@@ -789,33 +669,17 @@
    "section": "regs",
    "title": "Interval Fund Modernization; Expansion of Multiple Share Class to Registered Closed-End Management Investment Companies and Business Development Companies",
    "url": "https://www.federalregister.gov/documents/2026/10/20/C1-2026-20360/interval-fund-modernization-expansion-of-multiple-share-class-to-registered-closed-end-management",
-   "source": "Federal Register",
-   "date": "2026-10-20T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-10-20",
    "feed": "fr-sec"
   },
   {
    "section": "regs",
    "title": "Investment Company Cross Trading",
    "url": "https://www.federalregister.gov/documents/2026/10/15/2026-21037/investment-company-cross-trading",
-   "source": "Federal Register",
-   "date": "2026-10-15T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-10-15",
    "feed": "fr-sec"
-  },
-  {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Extension",
-   "url": "https://www.federalregister.gov/documents/2026/10/14/2026-20971/agency-information-collection-activities-proposed-collection-comment-request-extension",
-   "source": "Federal Register (FTC)",
-   "date": "2026-10-14T00:00:00Z",
-   "feed": "fr-ftc-notices"
-  },
-  {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Extension",
-   "url": "https://www.federalregister.gov/documents/2026/10/14/2026-20970/agency-information-collection-activities-proposed-collection-comment-request-extension",
-   "source": "Federal Register (FTC)",
-   "date": "2026-10-14T00:00:00Z",
-   "feed": "fr-ftc-notices"
   },
   {
    "section": "privacy",
@@ -845,81 +709,65 @@
    "section": "regs",
    "title": "Investment Adviser Performance-Based Compensation Modernization",
    "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20474/investment-adviser-performance-based-compensation-modernization",
-   "source": "Federal Register",
-   "date": "2026-10-06T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-10-06",
    "feed": "fr-sec"
   },
   {
    "section": "regs",
    "title": "Adviser and Regulated Fund Custody Rules; Crypto Custody Rules",
    "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20466/adviser-and-regulated-fund-custody-rules-crypto-custody-rules",
-   "source": "Federal Register",
-   "date": "2026-10-06T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-10-06",
    "feed": "fr-sec"
   },
   {
    "section": "regs",
    "title": "Adoption of Updated EDGAR Filer Manual",
    "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20461/adoption-of-updated-edgar-filer-manual",
-   "source": "Federal Register",
-   "date": "2026-10-06T00:00:00Z",
+   "source": "Federal Register · Rule",
+   "date": "2026-10-06",
    "feed": "fr-sec"
   },
   {
    "section": "regs",
    "title": "Interval Fund Modernization; Expansion of Multiple Share Class to Registered Closed-End Management Investment Companies and Business Development Companies",
    "url": "https://www.federalregister.gov/documents/2026/10/05/2026-20360/interval-fund-modernization-expansion-of-multiple-share-class-to-registered-closed-end-management",
-   "source": "Federal Register",
-   "date": "2026-10-05T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-10-05",
    "feed": "fr-sec"
   },
   {
    "section": "regs",
    "title": "Rule on Impersonation of Government and Businesses",
    "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20143/rule-on-impersonation-of-government-and-businesses",
-   "source": "Federal Register",
-   "date": "2026-10-01T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-10-01",
    "feed": "fr-ftc"
   },
   {
    "section": "regs",
    "title": "Petition for Rulemaking of Malik Tony Singleton",
    "url": "https://www.federalregister.gov/documents/2026/09/30/2026-20078/petition-for-rulemaking-of-malik-tony-singleton",
-   "source": "Federal Register",
-   "date": "2026-09-30T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-09-30",
    "feed": "fr-ftc"
   },
   {
    "section": "regs",
    "title": "Rules of Practice",
    "url": "https://www.federalregister.gov/documents/2026/09/24/2026-19598/rules-of-practice",
-   "source": "Federal Register",
-   "date": "2026-09-24T00:00:00Z",
+   "source": "Federal Register · Rule",
+   "date": "2026-09-24",
    "feed": "fr-ftc"
   },
   {
    "section": "regs",
    "title": "Rules of Practice",
    "url": "https://www.federalregister.gov/documents/2026/09/24/2026-19597/rules-of-practice",
-   "source": "Federal Register",
-   "date": "2026-09-24T00:00:00Z",
+   "source": "Federal Register · Rule",
+   "date": "2026-09-24",
    "feed": "fr-ftc"
-  },
-  {
-   "section": "privacy",
-   "title": "FleetCor Technologies; Analysis of Proposed Consent Order To Aid Public Comment",
-   "url": "https://www.federalregister.gov/documents/2026/09/22/2026-19289/fleetcor-technologies-analysis-of-proposed-consent-order-to-aid-public-comment",
-   "source": "Federal Register (FTC)",
-   "date": "2026-09-22T00:00:00Z",
-   "feed": "fr-ftc-notices"
-  },
-  {
-   "section": "privacy",
-   "title": "Beretta and Ruger; Analysis of Proposed Agreement Containing Consent Order To Aid Public Comment",
-   "url": "https://www.federalregister.gov/documents/2026/09/18/2026-19189/beretta-and-ruger-analysis-of-proposed-agreement-containing-consent-order-to-aid-public-comment",
-   "source": "Federal Register (FTC)",
-   "date": "2026-09-18T00:00:00Z",
-   "feed": "fr-ftc-notices"
   },
   {
    "section": "privacy",
@@ -933,60 +781,55 @@
    "section": "regs",
    "title": "Petition for Rulemaking of Robert Michael Vanleeuwen",
    "url": "https://www.federalregister.gov/documents/2026/09/15/2026-18854/petition-for-rulemaking-of-robert-michael-vanleeuwen",
-   "source": "Federal Register",
-   "date": "2026-09-15T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-09-15",
    "feed": "fr-ftc"
-  },
-  {
-   "section": "privacy",
-   "title": "Horseracing Integrity And Safety Authority Proposed 2027 Budget",
-   "url": "https://www.federalregister.gov/documents/2026/09/10/2026-18505/horseracing-integrity-and-safety-authority-proposed-2027-budget",
-   "source": "Federal Register (FTC)",
-   "date": "2026-09-10T00:00:00Z",
-   "feed": "fr-ftc-notices"
   },
   {
    "section": "regs",
    "title": "Telemarketing Sales Rule Fees",
    "url": "https://www.federalregister.gov/documents/2026/08/26/2026-17428/telemarketing-sales-rule-fees",
-   "source": "Federal Register",
-   "date": "2026-08-26T00:00:00Z",
+   "source": "Federal Register · Rule",
+   "date": "2026-08-26",
    "feed": "fr-ftc"
+  },
+  {
+   "section": "privacy",
+   "title": "Privacy Act of 1974; System of Records",
+   "url": "https://www.federalregister.gov/documents/2026/08/06/2026-15955/privacy-act-of-1974-system-of-records",
+   "source": "Federal Register (FTC) · Notice",
+   "date": "2026-08-06",
+   "feed": "fr-ftc-notices"
   },
   {
    "section": "regs",
    "title": "Petition for Rulemaking of Matheus Garcia Pereira",
    "url": "https://www.federalregister.gov/documents/2026/08/04/2026-15824/petition-for-rulemaking-of-matheus-garcia-pereira",
-   "source": "Federal Register",
-   "date": "2026-08-04T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-08-04",
    "feed": "fr-ftc"
   },
   {
    "section": "regs",
    "title": "Petition for Rulemaking of the National Consumers League, Campaign for Fairer Gambling, the National Council for Problem Gambling, the Public Health Advocacy Institute, and Truth in Advertising, Inc.",
    "url": "https://www.federalregister.gov/documents/2026/07/28/2026-15182/petition-for-rulemaking-of-the-national-consumers-league-campaign-for-fairer-gambling-the-national",
-   "source": "Federal Register",
-   "date": "2026-07-28T00:00:00Z",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-07-28",
    "feed": "fr-ftc"
   }
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 0)",
-  "sec-admin": "error: HTTP 403 (kept 0)",
-  "sec-halts": "error: HTTP 403 (kept 0)",
   "sec-speech": "ok (25)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
-  "fr-ftc-notices": "ok (12)",
-  "fr-privacy": "ok (12)",
+  "fr-ftc-notices": "ok (1)",
+  "fr-privacy": "ok (1)",
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "privacy-news": "ok (61)",
-  "cg-president": "ok (1)",
-  "govtrack-enacted": "ok (20)",
-  "govtrack-bills": "error: HTTP 404 (kept 0)",
+  "gpo-laws": "ok (100)",
+  "gpo-bills": "ok (4)",
   "scotusblog": "ok (25)"
  }
 }
