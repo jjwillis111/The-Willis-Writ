@@ -522,6 +522,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .book.single .leaf.flipped { opacity: 0; }
 .face { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .face.back { transform: rotateY(180deg); }
+/* Some WebKit renderers paint both sides of a 3D leaf. Switch the painted
+   face at the same edge-on instant in either direction. */
+.leaf > .face { transition: opacity var(--edge-time, 0ms) step-end; }
+.leaf:not(.flipped) > .back, .leaf.flipped > .front { opacity: 0; }
 .base { z-index: 0; }
 
 /* paper */
@@ -2052,6 +2056,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       // swung past vertical, so the next leaf (and finally the cover) always lands on top.
       l.style.zIndex = fwd ? 200 + j : 200 + j;
       if (!fwd) { setTimeout(function () { l.style.zIndex = 200 + N - j; }, d * CROSS); }
+      l.style.setProperty('--edge-time', (d * CROSS) + 'ms');
       l.classList.toggle('flipped', fwd);
       setTimeout(function () { l.style.zIndex = fwd ? j : N - j; }, d + 30);
     }, delay * K);
