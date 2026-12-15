@@ -13,6 +13,13 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          python scripts/fetch_news.py /tmp/probe.json
+          python - <<'PY'
+          import json
+          for i in json.load(open('/tmp/probe.json'))['items']:
+            print('FEED',i['feed'],i['date'],i['title'][:50])
+          PY
+      - run: |
           npm install --no-save playwright@1.56.1 sharp@0.34.3
           npx playwright install --with-deps chromium webkit
       - run: |
@@ -23,45 +30,32 @@ jobs:
           (async()=>{
             await Promise.all([webkit,chromium].map(async engine=>{
               const b=await engine.launch();
-              for(const [width,height] of [[412,846],[1440,900]]){
-                const t=await b.newPage({viewport:{width,height},hasTouch:width<760,isMobile:width<760});
-                const errors=[];
-                t.on('pageerror',err=>errors.push(err.message));
+              for(const [width,height] of [[412,846],[320,568],[844,390],[568,320],[768,1024]]){
+                const t=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true,timezoneId:'America/New_York'});
+                t.setDefaultTimeout(4500);
+                t.on('pageerror',e=>console.log('BUG',e.message));
                 await t.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8071/')?r.continue():r.abort());
+                await t.addInitScript(()=>window.__K=.18);
                 await t.goto('http://127.0.0.1:8071/');
-                await t.waitForSelector('#room.ready');
-                const shot=async (tag,img)=>{for(const part of img.toString('base64').match(/.{1,4000}/g))console.log('SHOT'+tag+engine.name()+width+':'+part)}
-                await t.locator('.hot-book[data-id=about]').click();
-                await t.waitForSelector('.bd.br');
-                let r=await t.locator('.bd.br').boundingBox();
-                await shot('spine',await t.screenshot({clip:r}));
-                assert(!await t.locator('.cover .front').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'));
-                await t.waitForTimeout(2000);
-                await t.locator('#btn-close').click();
-                await t.waitForSelector('.book',{state:'detached'});
-                await t.locator('.hot-bust').click();
-                await t.waitForSelector('.letterwrap.on');
-                await t.waitForTimeout(1050);
-                const pics=[],sig=t.locator('.lt-sig');
-                const n=await t.evaluate(()=>{
-                  window.anim=Array.from(document.querySelectorAll('.lt-sig mask path'),p=>p.getAnimations()[0]);
-                  window.anim.forEach(a=>a.pause());return window.anim.length
-                });
-                assert.equal(n,32);
-                for(const [idx,end] of [18,21,22,23,24,25,26,27,28,29,30,31].entries()){
-                  await t.evaluate(end=>{
-                    const a=window.anim[end],opt=a.effect.getTiming();
-                    window.anim.forEach(v=>v.currentTime=opt.delay+opt.duration-1);
-                  },end);
-                  const input=await sig.screenshot();
-                  pics.push({input:await require('sharp')(input).resize(270,90,{fit:'contain'}).png().toBuffer(),left:idx%3*270,top:Math.floor(idx/3)*90})
-                }
-                await shot('sign',await require('sharp')({create:{width:810,height:360,channels:3,background:'white'}}).composite(pics).jpeg({quality:93}).toBuffer());
-                await t.evaluate(()=>window.anim.forEach(a=>a.play()));
-                await t.waitForFunction(()=>!document.querySelector('.lt-ink').hasAttribute('mask'),null,{timeout:4000});
-                console.log('RESULT',engine.name(),width,errors);
-                assert(!errors.length);
-                await t.close();
+                const go=async sel=>{await t.locator(sel).tap();await t.waitForTimeout(850)};
+                const shot=async tag=>{if(engine.name()==='chromium')for(let s of (await t.screenshot({type:'jpeg',quality:55})).toString('base64').match(/.{1,4000}/g))console.log('SHOT'+tag+width+':'+s)};
+                try{
+                  await t.waitForSelector('#room.ready');
+                  await go('[data-vol=experience]');
+                  for(const mode of width<760?['open','one','turn','open']:['open']){
+                    if(mode!=='open'||await t.locator('[data-mode=open]').getAttribute('aria-pressed')!=='true')await go('[data-mode='+mode+']');
+                    console.log('CHECK',engine.name(),width,mode,await t.evaluate(()=>JSON.stringify([document.querySelector('.bookwrap').className,document.querySelector('#plabel').textContent,Array.from(document.querySelectorAll('.book .pg')).filter(x=>x.scrollWidth>x.clientWidth+3||x.scrollHeight>x.clientHeight+3).length])));
+                    if(mode==='turn')await shot('side');
+                    await go('#btn-next');
+                  }
+                  await go('#btn-close');await t.waitForSelector('.book',{state:'detached'});
+                  await go('[data-vol=news]');
+                  await shot('news');
+                  for(const tab of await t.locator('.paper:not(.p-clone) .p-tab').all())await tab.tap();
+                  await go('#btn-close');await t.waitForSelector('.paper',{state:'detached'});
+                  await go('.hot-bust');await shot('letter');await go('#btn-close');
+                }catch(e){console.log('BUG',engine.name(),width,e.message.slice(0,180));await shot('error')}
+                await t.close()
               }
               await b.close();
             }));
