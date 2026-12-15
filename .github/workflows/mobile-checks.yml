@@ -23,8 +23,8 @@ jobs:
           (async()=>{
             await Promise.all([webkit,chromium].map(async engine=>{
               const b=await engine.launch();
-              await Promise.all(['slow','resize','fast'].map(async mode=>{
-                const t=await b.newPage({viewport:{width:390,height:mode==='resize'?665:844},isMobile:true,hasTouch:true});
+              await Promise.all(['slow','resize','fast','pixel','shrink'].map(async mode=>{
+                const t=await b.newPage({viewport:{width:['pixel','shrink'].includes(mode)?412:390,height:mode==='resize'?665:mode==='pixel'?774:mode==='shrink'?915:844,deviceScaleFactor:mode==='pixel'?2.625:1},isMobile:true,hasTouch:true});
                 await t.route('**/*',async r=>{
                   if(!r.request().url().startsWith('http://127.0.0.1:8071/')) return r.abort();
                   if(mode==='slow' && /woff2|ttf/.test(r.request().url()))await new Promise(f=>setTimeout(f,2300));
@@ -46,10 +46,26 @@ jobs:
                   requestAnimationFrame(check)
                 });
                 await t.goto('http://127.0.0.1:8071/',{waitUntil:'domcontentloaded'});
+                await t.waitForSelector('#room.ready');
                 await t.waitForTimeout(1400);
                 if(mode==='resize')await t.setViewportSize({width:390,height:755});
-                await t.waitForTimeout(2600);
+                if(mode==='pixel')await t.setViewportSize({width:412,height:864});
+                if(mode==='shrink')await t.setViewportSize({width:412,height:801});
+                await t.waitForTimeout(3000);
+                const count=await t.evaluate(()=>window.samples.length);
                 console.log('TRACE',engine.name(),mode,JSON.stringify(await t.evaluate(()=>window.samples.slice(0,5))));
+                if(mode==='pixel'||mode==='resize'){
+                  const shot=async tag=>{const f=(await t.screenshot({type:'jpeg',quality:60,scale:'css'})).toString('base64');for(const chunk of f.match(/.{1,4000}/g)) console.log('FRAME'+tag+engine.name()+':'+chunk)};
+                  await shot(mode);
+                  await t.locator('.hot-book[data-id=about]').tap();
+                  await t.waitForSelector('.book.open');
+                  await t.waitForTimeout(1500);await shot('read'+mode);
+                  await t.locator('#btn-close').tap();
+                  await t.waitForSelector('.book',{state:'detached'});
+                  await t.setViewportSize({width:844,height:390});await t.waitForTimeout(500);
+                  assert((await t.locator('#world').boundingBox()).width>=843);
+                }
+                assert.equal(count,1);
                 await t.close();
               }));
               await b.close();
