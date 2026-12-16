@@ -61,7 +61,7 @@ FEEDS = [
                 'conditions[type][]': ['RULE', 'PRORULE']}},
 
     # Privacy: FTC consent orders appear in the Federal Register as notices, so the API
-    # supplement indexed announcements with official notices and comment opportunities.
+    # supplement indexed announcements with notices and comment opportunities.
     {'id': 'ftc-index', 'section': 'privacy', 'kind': 'index', 'source': 'FTC',
      'url': 'https://www.ftc.gov/news-events/news/press-releases',
      'query': 'privacy OR "data security" OR COPPA OR "data brokers"', 'require': PRIVACY},
@@ -186,15 +186,17 @@ def fetch_fr(feed):
     for key, value in feed['params'].items():
         for v in (value if isinstance(value, list) else [value]):
             params.append((key, v))
-    params += [('per_page', '50' if feed['section'] == 'privacy' else str(PER_FEED)), ('order', 'newest'),
+    params += [('per_page', '50' if feed['section'] == 'privacy' or feed['id'] == 'fr-cyber' else str(PER_FEED)), ('order', 'newest'),
                ('fields[]', 'title'), ('fields[]', 'html_url'), ('fields[]', 'publication_date'), ('fields[]', 'type'), ('fields[]', 'abstract')]
     data = json.loads(get(FR + '?' + urllib.parse.urlencode(params)))
     items = []
     for d in data['results']:
         title, url = clean(d.get('title')), d.get('html_url') or ''
-        if feed['section'] == 'privacy' and not re.search(
-                PRIVACY,
-                title + ' ' + clean(d.get('abstract')), re.I):
+        summary = title + ' ' + clean(d.get('abstract'))
+        related = bool(re.search(PRIVACY, summary, re.I))
+        if feed['id'] == 'fr-cyber' and not re.search(r'cyber|information security|incident reporting', summary, re.I):
+            continue
+        if feed['section'] == 'privacy' and not related:
             continue
         if feed['id'] == 'fr-health' and not re.search(r'privacy|security rule|breach', title, re.I):
             continue
@@ -203,7 +205,7 @@ def fetch_fr(feed):
         if title and url.startswith('http'):
             items.append({'section': feed['section'], 'title': title, 'url': url,
                           'source': feed['source'] + ' · ' + d['type'], 'date': d['publication_date'],
-                          'feed': feed['id']})
+                          'feed': feed['id'], 'privacy': related})
     return items
 
 
@@ -347,7 +349,8 @@ def main():
             got = [i for i in got if i['date'] and i['date'][:10] <= today
                    and urllib.parse.urlsplit(i['url']).scheme in ('http', 'https')
                    and urllib.parse.urlsplit(i['url']).hostname]
-            if not got and not (feed.get('require') or feed['id'] == 'fr-consent' or feed['section'] == 'privacy' and feed['kind'] == 'fr'):
+            if not got and not (feed.get('require') or feed['id'] in ('fr-cyber', 'fr-consent') or
+                                (feed['section'] == 'privacy' and feed['kind'] == 'fr')):
                 raise ValueError('No usable dated stories')
             # Short feeds roll over between runs. Preserve recent matches, but
             # never report them as new results or overwrite an updated story.
@@ -403,9 +406,13 @@ def main():
         except (OSError, ValueError, ET.ParseError) as exc:
             print('::warning::SEC index unavailable', key, str(exc)[:100])
     limits = {f['id']: f.get('limit', PER_FEED) for f in FEEDS}
+    # The same Federal Register notice can appear in several queries.
+    # Preserve its privacy tag even when the regulations copy wins.
+    privacy_urls = {it['url'] for it in items if it.get('privacy') or it['section'] == 'privacy'}
     seen, unique, cases = set(), [], set()
+    oldest = cutoff()
     for it in sorted(items, key=lambda x: x['date'], reverse=True):
-        if it['date'][:10] < cutoff() or not limits[it['feed']] or it['url'] in seen:
+        if it['date'][:10] < oldest or not limits[it['feed']] or it['url'] in seen:
             continue
         if it['feed'] in missing or it.get('indexed'):
             case = (it['feed'], identity(it), it['date'][:10])
@@ -414,7 +421,7 @@ def main():
             cases.add(case)
         limits[it['feed']] -= 1
         seen.add(it['url'])
-        if re.search(PRIVACY, it['title'], re.I):
+        if it['url'] in privacy_urls or re.search(PRIVACY, it['title'], re.I):
             it['privacy'] = True
         unique.append(it)
 
