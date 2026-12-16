@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:59:38Z",
+ "updated": "2026-12-16T23:01:57Z",
  "items": [
   {
    "section": "sec",
@@ -64,6 +64,14 @@
    "source": "SCOTUSblog",
    "date": "2026-12-16T14:00:00Z",
    "feed": "scotusblog"
+  },
+  {
+   "section": "sec",
+   "title": "Ex-Apollo Finance Director Settles SEC Insider Trading Charges",
+   "url": "https://securitiesdocket.com/ex-apollo-finance-director-settles-sec-insider-trading-charges/",
+   "source": "Securities Docket",
+   "date": "2026-12-16T12:00:00Z",
+   "feed": "sec-analysis"
   },
   {
    "section": "congress",
@@ -421,6 +429,14 @@
    "feed": "gpo-laws"
   },
   {
+   "section": "sec",
+   "title": "SEC Proposes Changes to Short Position, Securities Loan Reporting",
+   "url": "https://securitiesdocket.com/sec-proposes-changes-to-short-position-securities-loan-reporting/",
+   "source": "Securities Docket",
+   "date": "2026-12-14T12:00:00Z",
+   "feed": "sec-analysis"
+  },
+  {
    "section": "regs",
    "title": "Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, Security-Based Swap Dealers, Major Security-Based Swap Participants, Municipal Advisors, and Nationally Recognized Statistical Rating Organizations; Investment Adviser Recordkeeping Rule",
    "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25395/off-channel-communications-safe-harbor-for-investment-advisers-broker-dealers-security-based-swap",
@@ -483,6 +499,14 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T15:20:46Z",
    "feed": "sec-press"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Proposes Safe Harbor for Off-Channel Communications Under Recordkeeping Rule",
+   "url": "https://securitiesdocket.com/sec-proposes-safe-harbor-for-off-channel-communications-under-recordkeeping-rule/",
+   "source": "Securities Docket",
+   "date": "2026-12-11T12:00:00Z",
+   "feed": "sec-analysis"
   },
   {
    "section": "regs",
@@ -550,6 +574,14 @@
    "feed": "sec-speech"
   },
   {
+   "section": "sec",
+   "title": "SEC Trading and Markets Director Outlines Tokenization Agenda",
+   "url": "https://securitiesdocket.com/sec-trading-and-markets-director-outlines-tokenization-agenda/",
+   "source": "Securities Docket",
+   "date": "2026-12-10T12:00:00Z",
+   "feed": "sec-analysis"
+  },
+  {
    "section": "regs",
    "title": "Transparency in Property Broker Transactions",
    "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
@@ -596,6 +628,14 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-09T17:38:00Z",
    "feed": "gpo-laws"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges 26 Individuals and 8 Entities in Cross-Border Actions",
+   "url": "https://securitiesdocket.com/sec-charges-26-individuals-and-8-entities-in-cross-border-actions/",
+   "source": "Securities Docket",
+   "date": "2026-12-09T12:00:00Z",
+   "feed": "sec-analysis"
   },
   {
    "section": "regs",
@@ -679,6 +719,14 @@
    "feed": "sec-press"
   },
   {
+   "section": "sec",
+   "title": "SEC Charges Whiskey Company Uncle Nearest Founders Over Inflated Revenue",
+   "url": "https://securitiesdocket.com/sec-charges-whiskey-company-uncle-nearest-founders-over-inflated-revenue/",
+   "source": "Securities Docket",
+   "date": "2026-12-08T12:00:00Z",
+   "feed": "sec-analysis"
+  },
+  {
    "section": "privacy",
    "title": "Policies are not enough: Recent NYDFS $4.75 M and $2M fines",
    "url": "https://www.dataprotectionreport.com/2026/12/policies-are-not-enough-recent-nydfs-4-75-m-and-2m-fines/",
@@ -752,6 +800,55 @@
   },
   {
    "section": "privacy",
+   "title": "Threat Actors Using Agentic Offensive Frameworks for Cyber-Attacks",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/threat-actors-using-agentic-offensive-frameworks-for-cyber-attacks/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-03T14:01:40Z",
+   "feed": "privacy-insider"
+  },
+  {
+   "section": "privacy",
+   "title": "Bass Pro Shops and Cabela’s Session Replay Lawsuit Moves to Discovery",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/bass-pro-shops-and-cabelas-session-replay-lawsuit-moves-to-discovery/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-03T13:56:33Z",
+   "feed": "privacy-insider"
+  },
+  {
+   "section": "privacy",
+   "title": "NetChoice Asks Eleventh Circuit to Keep Georgia’s Social Media Age-Verification Law on Hold",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/netchoice-asks-eleventh-circuit-to-keep-georgias-social-media-age-verification-law-on-hold/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-03T13:53:02Z",
+   "feed": "privacy-insider"
+  },
+  {
+   "section": "privacy",
+   "title": "PowerSchool Breach Puts Subcontractor Security in Focus",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/powerschool-breach-puts-subcontractor-security-in-focus/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-03T13:47:59Z",
+   "feed": "privacy-insider"
+  },
+  {
+   "section": "privacy",
+   "title": "Canada Confirms Attacks Using Agentic AI Agents",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/canada-confirms-attacks-using-agentic-ai-agents/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-03T13:44:30Z",
+   "feed": "privacy-insider"
+  },
+  {
+   "section": "privacy",
+   "title": "Privacy Tip #519 - When AI Agents Talk Behind Your Back",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/privacy-tip-519-when-ai-agents-talk-behind-your-back/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-03T13:39:15Z",
+   "feed": "privacy-insider",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
    "title": "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority",
    "url": "https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/",
    "source": "Inside Privacy (Covington)",
@@ -773,6 +870,22 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-01T14:54:00Z",
    "feed": "gpo-laws"
+  },
+  {
+   "section": "privacy",
+   "title": "Ransomware Group n0n Claims it Hit Financial Industry with AI Agents",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/11/ransomware-group-n0n-claims-it-hit-financial-industry-with-ai-agents/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-11-25T17:33:17Z",
+   "feed": "privacy-insider"
+  },
+  {
+   "section": "privacy",
+   "title": "The Doctor Is In … and So Is the AI",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/11/the-doctor-is-in-and-so-is-the-ai/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-11-25T17:33:12Z",
+   "feed": "privacy-insider"
   },
   {
    "section": "regs",
@@ -1058,6 +1171,8 @@
   "sec-admin": "error: HTTP 403 (kept 0)",
   "sec-susp": "error: HTTP 403 (kept 0)",
   "sec-speech": "ok (25)",
+  "sec-analysis": "ok (7)",
+  "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
   "fr-consent": "ok (9)",
