@@ -18,7 +18,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'news.json'
@@ -56,8 +56,11 @@ FEEDS = [
 
     # Privacy: FTC consent orders appear in the Federal Register as notices, so the API
     # supplements direct FTC coverage with notices and comment opportunities.
-    {'id': 'ftc-privacy', 'section': 'privacy', 'source': 'FTC Consumer Protection', 'kind': 'rss',
-     'url': 'https://www.ftc.gov/feeds/press-release-consumer-protection.xml', 'require': PRIVACY},
+    {'id': 'fr-consent', 'section': 'regs', 'source': 'Federal Register (FTC)', 'kind': 'fr',
+     'params': {'conditions[agencies][]': 'federal-trade-commission',
+                'conditions[term]': '"consent"', 'conditions[type][]': ['NOTICE']}},
+    {'id': 'fr-cyber', 'section': 'regs', 'source': 'Federal Register', 'kind': 'fr',
+     'params': {'conditions[term]': '"cybersecurity"', 'conditions[type][]': ['RULE','PRORULE']}},
     {'id': 'fr-health', 'section': 'privacy', 'source': 'Federal Register (HHS)', 'kind': 'fr',
      'params': {'conditions[agencies][]': 'health-and-human-services-department',
                 'conditions[term]': '"HIPAA" "privacy"', 'conditions[type][]': ['RULE','PRORULE']}},
@@ -182,6 +185,10 @@ def fetch_fr(feed):
                 PRIVACY,
                 title + ' ' + clean(d.get('abstract')), re.I):
             continue
+        if feed['id'] == 'fr-health' and not re.search(r'privacy|security rule|breach', title, re.I):
+            continue
+        if feed['id'] == 'fr-consent' and not re.search(r'consent|analysis to aid', title, re.I):
+            continue
         if title and url.startswith('http'):
             items.append({'section': feed['section'], 'title': title, 'url': url,
                           'source': feed['source'] + ' · ' + d['type'], 'date': d['publication_date'],
@@ -236,6 +243,15 @@ class ReleaseTable(HTMLParser):
 
 
 def fetch_sec(feed):
+    # The SEC also publishes legacy RSS URLs, as it does for press releases.
+    legacy = {'sec-lit': 'litreleases', 'sec-admin': 'admin', 'sec-susp': 'suspensions'}
+    sleep(1)
+    try:
+        rows = parse_rss(get('https://www.sec.gov/litigation/' + legacy[feed['id']] + '.rss'), feed)
+        if any(row['date'][:10] >= cutoff() for row in rows):
+            return rows
+    except (OSError, ValueError, ET.ParseError):
+        pass
     sleep(1)
     try:
         table = ReleaseTable(feed)
@@ -256,6 +272,10 @@ def load_old():
         return []
 
 
+def cutoff():
+    return (datetime.now(timezone.utc).date() - timedelta(days=120)).isoformat()
+
+
 def main():
     old = load_old()
     items, status = [], {}
@@ -273,7 +293,7 @@ def main():
             got = [i for i in got if i['date'] and i['date'][:10] <= today
                    and urllib.parse.urlsplit(i['url']).scheme in ('http', 'https')
                    and urllib.parse.urlsplit(i['url']).hostname]
-            if not got and not (feed.get('require') or feed['section'] == 'privacy' and feed['kind'] == 'fr'):
+            if not got and not (feed.get('require') or feed['id'] == 'fr-consent' or feed['section'] == 'privacy' and feed['kind'] == 'fr'):
                 raise ValueError('No usable dated stories')
             # Short feeds roll over between runs. Preserve recent matches, but
             # never report them as new results or overwrite an updated story.
@@ -294,7 +314,7 @@ def main():
     limits = {f['id']: f.get('limit', PER_FEED) for f in FEEDS}
     seen, unique = set(), []
     for it in sorted(items, key=lambda x: x['date'], reverse=True):
-        if not limits[it['feed']] or it['url'] in seen:
+        if it['date'][:10] < cutoff() or not limits[it['feed']] or it['url'] in seen:
             continue
         limits[it['feed']] -= 1
         seen.add(it['url'])
