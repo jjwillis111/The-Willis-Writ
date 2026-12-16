@@ -211,6 +211,30 @@
   },
   {
    "section": "sec",
+   "title": "Preston Earl Byrd and Horizon Companies, LLC (LR-26720)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26720",
+   "date": "2026-12-16",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Jon Darrell Seawright (34-107189)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107189.pdf",
+   "date": "2026-12-16",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
+   "title": "RTW Investments, LP (34-107188)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107188.pdf",
+   "date": "2026-12-16",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
    "title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
    "source": "SEC Press Releases",
@@ -358,6 +382,30 @@
   },
   {
    "section": "sec",
+   "title": "Yuanzhi \"Josh\" Qiao (34-107176)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107176.pdf",
+   "date": "2026-12-15",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
+   "title": "Boyang Zhang (34-107175)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107175.pdf",
+   "date": "2026-12-15",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
+   "title": "Feng \"Jason\" Liu, CPA (34-107174)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107174.pdf",
+   "date": "2026-12-15",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
    "title": "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee",
    "source": "SEC Press Releases",
@@ -438,6 +486,62 @@
   },
   {
    "section": "sec",
+   "title": "Goldco Direct LLC; Trevor Gerszt; Johnathan Douglas (“JD”) Koehler; Kenneth (“Sean”) Dozier; James Assalley (LR-26718)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26718",
+   "date": "2026-12-14",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Vuk Vukovic (LR-26717)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26717",
+   "date": "2026-12-14",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Theodore P. Woo (LR-26716)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26716",
+   "date": "2026-12-14",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Exelon Corporation and Commonwealth Edison Company (34-107152)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107152.pdf",
+   "date": "2026-12-14",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
+   "title": "Corps Capital Advisors, LLC (IA-7045)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/ia-7045.pdf",
+   "date": "2026-12-14",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
+   "title": "Aon Investments USA Inc., fka Aon Hewitt Investment Consulting, Inc. (34-107139)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107139.pdf",
+   "date": "2026-12-14",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
+   "title": "Megan Holdings Limited (34-107167)",
+   "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+   "date": "2026-12-14",
+   "feed": "sec-susp",
+   "source": "SEC Trading Suspension"
+  },
+  {
+   "section": "sec",
    "title": "Statement on Proposed Amendments to Short Position and Securities Lending Reporting Requirements",
    "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-statement-proposed-amendments-120926-statement-proposed-amendments-short-position-securities-lending-reporting-requirements",
    "source": "SEC Speeches and Statements",
@@ -491,6 +595,14 @@
    "source": "Federal Register · Rule",
    "date": "2026-12-11",
    "feed": "fr-cyber"
+  },
+  {
+   "section": "sec",
+   "title": "Nikola Corporation (34-107138)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107138.pdf",
+   "date": "2026-12-11",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
   },
   {
    "section": "privacy",
@@ -559,6 +671,14 @@
   },
   {
    "section": "sec",
+   "title": "Sisu Capital, LLC, et al. (LR-26715)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26715",
+   "date": "2026-12-10",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
    "title": "Clear Eyes, Full Hearts, Ambitious Agenda",
    "url": "https://www.sec.gov/newsroom/speeches-statements/selway-remarks-blockchain-association-120926",
    "source": "SEC Speeches and Statements",
@@ -612,6 +732,30 @@
    "source": "Federal Register · Rule",
    "date": "2026-12-09",
    "feed": "fr-cyber"
+  },
+  {
+   "section": "sec",
+   "title": "Andrew Nemeth, An Tu Le, and Chan Nhan Le (LR-26714)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26714",
+   "date": "2026-12-09",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Hector Ignacio Lopez Agudelo (LR-26713)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26713",
+   "date": "2026-12-09",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Jason Muirbrook (34-107108)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107108.pdf",
+   "date": "2026-12-09",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
   },
   {
    "section": "privacy",
@@ -693,6 +837,62 @@
    "source": "Federal Register · Rule",
    "date": "2026-12-08",
    "feed": "fr-cyber"
+  },
+  {
+   "section": "sec",
+   "title": "Fawn Weaver; Keith Weaver; Michael Senzaki; Uncle Nearest, Inc. (LR-26712)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26712",
+   "date": "2026-12-08",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Sangrix Inc. f/k/a Bit Origin Ltd and Lucas Wang (LR-26711)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26711",
+   "date": "2026-12-08",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Man Cheung Miu; Mi Zhang; Shi Chen; Yijun Ding; Fulong He; Qinying Hu; Tsz Ying Kung; Chun Lau; Qing Liu; Dongmei Liu; Yuhan Liu; Hau Sze Mo; Huangyihui Shi; Alfred Lut Yiu Wong; Hu Xiaoyuan; Tsang Yung; Yusi Zheng (LR-26710)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26710",
+   "date": "2026-12-08",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Ostin Technology Group Co., Ltd.; Lai Kui Sen (LR-26709)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26709",
+   "date": "2026-12-08",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Viacheslav Slabenko (LR-26708)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26708",
+   "date": "2026-12-08",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "WealthInfra Inc. (LR-26707)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26707",
+   "date": "2026-12-08",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Network 1 Financial Securities, Inc.; Adam T. Pasholk; Damon D. Testaverde (LR-26706)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26706",
+   "date": "2026-12-08",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
   },
   {
    "section": "sec",
@@ -1054,9 +1254,9 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 0)",
-  "sec-admin": "error: HTTP 403 (kept 0)",
-  "sec-susp": "error: HTTP 403 (kept 0)",
+  "sec-lit": "error: HTTP 403 (kept 14)",
+  "sec-admin": "error: HTTP 403 (kept 10)",
+  "sec-susp": "error: HTTP 403 (kept 1)",
   "sec-speech": "ok (25)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
