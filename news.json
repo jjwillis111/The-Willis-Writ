@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T23:04:34Z",
+ "updated": "2026-12-16T23:05:21Z",
  "items": [
   {
    "section": "sec",
@@ -210,7 +210,8 @@
    "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25606/reporting-of-securities-loans",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-16",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -218,7 +219,8 @@
    "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25556/petition-for-rulemaking-of-joseph-william-ramirez",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-16",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -226,7 +228,8 @@
    "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25555/petition-for-rulemaking-of-the-association-of-home-appliance-manufacturers",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-16",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -234,7 +237,8 @@
    "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25554/petition-for-rulemaking-of-stephen-nb-jones-jr",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-16",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "sec",
@@ -250,7 +254,8 @@
    "url": "https://www.insideprivacy.com/artificial-intelligence/cisa-and-fbi-issue-alerts-on-malicious-use-of-agentic-ai-frameworks/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-15T16:35:41Z",
-   "feed": "insideprivacy"
+   "feed": "insideprivacy",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -258,7 +263,8 @@
    "url": "https://www.insideprivacy.com/state-privacy/colorado-adopts-admt-rules-key-requirements-for-deployers-and-developers-of-admt/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-15T16:28:14Z",
-   "feed": "insideprivacy"
+   "feed": "insideprivacy",
+   "privacy": true
   },
   {
    "section": "scotus",
@@ -361,38 +367,6 @@
    "indexed": true
   },
   {
-   "section": "regs",
-   "title": "Implementation of the Executive Order Entitled “Zero-Based Regulatory Budgeting to Unleash American Energy”",
-   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25535/implementation-of-the-executive-order-entitled-zero-based-regulatory-budgeting-to-unleash-american",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-15",
-   "feed": "fr-cyber"
-  },
-  {
-   "section": "regs",
-   "title": "Authority To Require Supervision and Regulation of Certain Nonbank Financial Companies",
-   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25524/authority-to-require-supervision-and-regulation-of-certain-nonbank-financial-companies",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-15",
-   "feed": "fr-cyber"
-  },
-  {
-   "section": "regs",
-   "title": "Fees for Commercial Driver's License Information System",
-   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25468/fees-for-commercial-drivers-license-information-system",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-15",
-   "feed": "fr-cyber"
-  },
-  {
-   "section": "regs",
-   "title": "Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies",
-   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-15",
-   "feed": "fr-cyber"
-  },
-  {
    "section": "sec",
    "title": "Vuk Vukovic",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9SWlZPM3Fxc1QtOFI5eVk1cUsza09lQXUtaUdGZEIwMDRzRmdvWV96MmZDTG4zdFpyWENQeXhVaTlZd21KNnduOGY4V0JKNDE0T2RtQ3QwUmRpcHdLbEl3MUU4MU5RLTZZT0Z1dDNLU3BIdVJlaGIzaThiMA?oc=5",
@@ -488,15 +462,8 @@
    "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25395/off-channel-communications-safe-harbor-for-investment-advisers-broker-dealers-security-based-swap",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-14",
-   "feed": "fr-sec"
-  },
-  {
-   "section": "regs",
-   "title": "Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository Institutions and GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Issuers and Insured Depository Institutions",
-   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-14",
-   "feed": "fr-cyber"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "sec",
@@ -555,20 +522,13 @@
    "feed": "sec-analysis"
   },
   {
-   "section": "regs",
-   "title": "Reducing Federal Burden for Head Start Programs",
-   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25172/reducing-federal-burden-for-head-start-programs",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-11",
-   "feed": "fr-cyber"
-  },
-  {
    "section": "privacy",
    "title": "Unanimous Supreme Court Adopts Broad Reading of VPPA “Consumer” in Salazar v. Paramount Global",
    "url": "https://www.insideprivacy.com/data-privacy/unanimous-supreme-court-adopts-broad-reading-of-vppa-consumer-in-salazar-v-paramount-global/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-10T22:12:08Z",
-   "feed": "insideprivacy"
+   "feed": "insideprivacy",
+   "privacy": true
   },
   {
    "section": "sec",
@@ -637,14 +597,6 @@
    "indexed": true
   },
   {
-   "section": "regs",
-   "title": "Transparency in Property Broker Transactions",
-   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-12-10",
-   "feed": "fr-cyber"
-  },
-  {
    "section": "sec",
    "title": "Hector Ignacio Lopez Agudelo",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4xMzJGX2JXdjJtbFpBaHFfQmFxMlNLRVN5aC1IUTRQbHV5ZG5BbzctQVlVYWhVSUd2N0hDdVY4eFNvUVJlUE9pSGdONUZKcEZGYklFMUdVMWJTTEZQX0l5RFJuZDV1T0xLMVVfN2w3MzN4b3h6UVk0TjlLRQ?oc=5",
@@ -707,15 +659,8 @@
    "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24976/petition-for-rulemaking-of-matheus-garcia-pereira",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-09",
-   "feed": "fr-ftc"
-  },
-  {
-   "section": "regs",
-   "title": "Prediction Markets; Public Interest Determinations",
-   "url": "https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-09",
-   "feed": "fr-cyber"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "privacy",
@@ -723,7 +668,8 @@
    "url": "https://www.insideprivacy.com/artificial-intelligence/new-york-department-of-financial-services-issues-request-for-information-on-consumer-facing-agentic-ai/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-08T18:26:16Z",
-   "feed": "insideprivacy"
+   "feed": "insideprivacy",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -832,15 +778,8 @@
    "url": "https://www.dataprotectionreport.com/2026/12/policies-are-not-enough-recent-nydfs-4-75-m-and-2m-fines/",
    "source": "Data Protection Report",
    "date": "2026-12-08T06:00:00Z",
-   "feed": "dataprotection"
-  },
-  {
-   "section": "regs",
-   "title": "American Security Drone Act of 2023; Unmanned Aircraft System (UAS) List of Associated Elements",
-   "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24845/american-security-drone-act-of-2023-unmanned-aircraft-system-uas-list-of-associated-elements",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-08",
-   "feed": "fr-cyber"
+   "feed": "dataprotection",
+   "privacy": true
   },
   {
    "section": "sec",
@@ -873,7 +812,8 @@
    "url": "https://www.dataprotectionreport.com/2026/12/ai-and-health-care-clinics-ambient-audio-recordings-not-discoverable/",
    "source": "Data Protection Report",
    "date": "2026-12-07T06:00:00Z",
-   "feed": "dataprotection"
+   "feed": "dataprotection",
+   "privacy": true
   },
   {
    "section": "sec",
@@ -890,7 +830,8 @@
    "url": "https://privacy.ca.gov/2026/12/calprivacy-releases-notice-of-proposed-regulatory-action-for-opt-out-preference-signals-oops/",
    "source": "CalPrivacy",
    "date": "2026-12-04T18:21:05Z",
-   "feed": "calprivacy"
+   "feed": "calprivacy",
+   "privacy": true
   },
   {
    "section": "sec",
@@ -907,7 +848,8 @@
    "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24680/supplement-to-commission-guidance-regarding-proxy-voting-responsibilities-of-investment-advisers",
    "source": "Federal Register · Rule",
    "date": "2026-12-04",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "privacy",
@@ -915,7 +857,8 @@
    "url": "https://www.dataprotectionreport.com/2026/12/the-year-ai-changed-discovery-ediscovery-lessons-from-2026/",
    "source": "Data Protection Report",
    "date": "2026-12-03T17:55:45Z",
-   "feed": "dataprotection"
+   "feed": "dataprotection",
+   "privacy": true
   },
   {
    "section": "congress",
@@ -931,7 +874,8 @@
    "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/threat-actors-using-agentic-offensive-frameworks-for-cyber-attacks/",
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-03T14:01:40Z",
-   "feed": "privacy-insider"
+   "feed": "privacy-insider",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -939,7 +883,8 @@
    "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/bass-pro-shops-and-cabelas-session-replay-lawsuit-moves-to-discovery/",
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-03T13:56:33Z",
-   "feed": "privacy-insider"
+   "feed": "privacy-insider",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -947,7 +892,8 @@
    "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/netchoice-asks-eleventh-circuit-to-keep-georgias-social-media-age-verification-law-on-hold/",
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-03T13:53:02Z",
-   "feed": "privacy-insider"
+   "feed": "privacy-insider",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -955,7 +901,8 @@
    "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/powerschool-breach-puts-subcontractor-security-in-focus/",
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-03T13:47:59Z",
-   "feed": "privacy-insider"
+   "feed": "privacy-insider",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -963,7 +910,8 @@
    "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/canada-confirms-attacks-using-agentic-ai-agents/",
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-03T13:44:30Z",
-   "feed": "privacy-insider"
+   "feed": "privacy-insider",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -980,7 +928,8 @@
    "url": "https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-03T12:57:29Z",
-   "feed": "insideprivacy"
+   "feed": "insideprivacy",
+   "privacy": true
   },
   {
    "section": "sec",
@@ -1022,7 +971,8 @@
    "url": "https://www.dataprivacyandsecurityinsider.com/2026/11/ransomware-group-n0n-claims-it-hit-financial-industry-with-ai-agents/",
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-11-25T17:33:17Z",
-   "feed": "privacy-insider"
+   "feed": "privacy-insider",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -1030,7 +980,8 @@
    "url": "https://www.dataprivacyandsecurityinsider.com/2026/11/the-doctor-is-in-and-so-is-the-ai/",
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-11-25T17:33:12Z",
-   "feed": "privacy-insider"
+   "feed": "privacy-insider",
+   "privacy": true
   },
   {
    "section": "sec",
@@ -1042,20 +993,13 @@
    "indexed": true
   },
   {
-   "section": "regs",
-   "title": "Supervisory Committee Audits And Verifications",
-   "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23997/supervisory-committee-audits-and-verifications",
-   "source": "Federal Register · Rule",
-   "date": "2026-11-25",
-   "feed": "fr-cyber"
-  },
-  {
    "section": "privacy",
    "title": "CalPrivacy Executive Director to Depart in December 2026",
    "url": "https://privacy.ca.gov/2026/11/calprivacy-executive-director-to-depart-in-december-2026/",
    "source": "CalPrivacy",
    "date": "2026-11-24T15:00:56Z",
-   "feed": "calprivacy"
+   "feed": "calprivacy",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -1063,7 +1007,8 @@
    "url": "https://www.insideprivacy.com/state-privacy/california-regulators-focus-on-ccpa-opt-out-compliance/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-11-24T14:18:43Z",
-   "feed": "insideprivacy"
+   "feed": "insideprivacy",
+   "privacy": true
   },
   {
    "section": "regs",
@@ -1071,7 +1016,8 @@
    "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23951/restructuring-the-governance-and-funding-model-of-the-consolidated-audit-trail",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-11-24",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "sec",
@@ -1110,6 +1056,15 @@
    "indexed": true
   },
   {
+   "section": "regs",
+   "title": "Cybersecurity Labeling for Internet of Things",
+   "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23812/cybersecurity-labeling-for-internet-of-things",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-11-23",
+   "feed": "fr-cyber",
+   "privacy": true
+  },
+  {
    "section": "privacy",
    "title": "HHS Finalizes Changes to the HIPAA Privacy Rule",
    "url": "https://www.insideprivacy.com/health-privacy/hhs-finalizes-changes-to-the-hipaa-privacy-rule/",
@@ -1124,7 +1079,8 @@
    "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23705/petition-for-rulemaking-of-alden-graham",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-11-20",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "sec",
@@ -1159,7 +1115,8 @@
    "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23555/executive-compensation-disclosure-reform",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-11-19",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "privacy",
@@ -1176,7 +1133,8 @@
    "url": "https://www.insideprivacy.com/consumer-protection/the-eu-digital-fairness-act-proposal-european-commission-proposes-major-update-of-eu-consumer-law/",
    "source": "Inside Privacy (Covington)",
    "date": "2026-11-18T10:04:30Z",
-   "feed": "insideprivacy"
+   "feed": "insideprivacy",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -1203,7 +1161,8 @@
    "url": "https://privacy.ca.gov/2026/11/calprivacy-releases-notice-of-proposed-regulatory-action-for-delete-request-and-opt-out-platform-audits/",
    "source": "CalPrivacy",
    "date": "2026-11-13T18:21:40Z",
-   "feed": "calprivacy"
+   "feed": "calprivacy",
+   "privacy": true
   },
   {
    "section": "regs",
@@ -1211,7 +1170,8 @@
    "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22741/amendments-to-the-small-business-and-small-organization-definitions-for-investment-companies-and",
    "source": "Federal Register · Rule",
    "date": "2026-11-06",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1219,7 +1179,8 @@
    "url": "https://www.federalregister.gov/documents/2026/11/05/2026-22581/petition-for-rulemaking-of-new-hope-now",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-11-05",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1227,7 +1188,8 @@
    "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21657/list-of-rules-to-be-reviewed-pursuant-to-the-regulatory-flexibility-act",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-10-23",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1235,7 +1197,8 @@
    "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21659/publicis-and-liveramp-analysis-of-proposed-agreement-containing-consent-order-to-aid-public-comment",
    "source": "Federal Register (FTC) · Notice",
    "date": "2026-10-23",
-   "feed": "fr-consent"
+   "feed": "fr-consent",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1243,7 +1206,8 @@
    "url": "https://www.federalregister.gov/documents/2026/10/21/2026-21510/petition-for-rulemaking-of-jason-plotzker",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-10-21",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "privacy",
@@ -1251,7 +1215,8 @@
    "url": "https://www.dataprotectionreport.com/2026/10/open-weight-ai-can-bring-hidden-supply-chain-risks/",
    "source": "Data Protection Report",
    "date": "2026-10-20T05:00:00Z",
-   "feed": "dataprotection"
+   "feed": "dataprotection",
+   "privacy": true
   },
   {
    "section": "regs",
@@ -1259,7 +1224,8 @@
    "url": "https://www.federalregister.gov/documents/2026/10/20/C1-2026-20360/interval-fund-modernization-expansion-of-multiple-share-class-to-registered-closed-end-management",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-10-20",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1267,7 +1233,8 @@
    "url": "https://www.federalregister.gov/documents/2026/10/15/2026-21037/investment-company-cross-trading",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-10-15",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "privacy",
@@ -1275,7 +1242,8 @@
    "url": "https://www.dataprotectionreport.com/2026/10/new-california-law-on-lawyer-use-of-generative-ai-and-connecticut-prompt-injection-ruling/",
    "source": "Data Protection Report",
    "date": "2026-10-10T13:00:00Z",
-   "feed": "dataprotection"
+   "feed": "dataprotection",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -1283,7 +1251,8 @@
    "url": "https://www.dataprotectionreport.com/2026/10/cipa-legislation-enacted/",
    "source": "Data Protection Report",
    "date": "2026-10-09T14:19:54Z",
-   "feed": "dataprotection"
+   "feed": "dataprotection",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -1301,7 +1270,8 @@
    "url": "https://www.dataprotectionreport.com/2026/10/happy-cyber-awareness-month-2/",
    "source": "Data Protection Report",
    "date": "2026-10-06T05:00:00Z",
-   "feed": "dataprotection"
+   "feed": "dataprotection",
+   "privacy": true
   },
   {
    "section": "regs",
@@ -1309,7 +1279,8 @@
    "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20474/investment-adviser-performance-based-compensation-modernization",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-10-06",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1317,7 +1288,8 @@
    "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20466/adviser-and-regulated-fund-custody-rules-crypto-custody-rules",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-10-06",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1325,7 +1297,8 @@
    "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20461/adoption-of-updated-edgar-filer-manual",
    "source": "Federal Register · Rule",
    "date": "2026-10-06",
-   "feed": "fr-sec"
+   "feed": "fr-sec",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1333,7 +1306,8 @@
    "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20143/rule-on-impersonation-of-government-and-businesses",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-10-01",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1341,7 +1315,8 @@
    "url": "https://www.federalregister.gov/documents/2026/09/30/2026-20078/petition-for-rulemaking-of-malik-tony-singleton",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-09-30",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "sec",
@@ -1358,7 +1333,8 @@
    "url": "https://www.federalregister.gov/documents/2026/09/24/2026-19598/rules-of-practice",
    "source": "Federal Register · Rule",
    "date": "2026-09-24",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1366,7 +1342,8 @@
    "url": "https://www.federalregister.gov/documents/2026/09/24/2026-19597/rules-of-practice",
    "source": "Federal Register · Rule",
    "date": "2026-09-24",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "regs",
@@ -1374,7 +1351,8 @@
    "url": "https://www.federalregister.gov/documents/2026/09/22/2026-19289/fleetcor-technologies-analysis-of-proposed-consent-order-to-aid-public-comment",
    "source": "Federal Register (FTC) · Notice",
    "date": "2026-09-22",
-   "feed": "fr-consent"
+   "feed": "fr-consent",
+   "privacy": false
   },
   {
    "section": "sec",
@@ -1400,7 +1378,8 @@
    "url": "https://www.federalregister.gov/documents/2026/09/18/2026-19189/beretta-and-ruger-analysis-of-proposed-agreement-containing-consent-order-to-aid-public-comment",
    "source": "Federal Register (FTC) · Notice",
    "date": "2026-09-18",
-   "feed": "fr-consent"
+   "feed": "fr-consent",
+   "privacy": false
   },
   {
    "section": "privacy",
@@ -1427,7 +1406,8 @@
    "url": "https://www.federalregister.gov/documents/2026/09/15/2026-18854/petition-for-rulemaking-of-robert-michael-vanleeuwen",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-09-15",
-   "feed": "fr-ftc"
+   "feed": "fr-ftc",
+   "privacy": false
   },
   {
    "section": "sec",
@@ -1471,7 +1451,7 @@
   "ftc-index": "ok (1)",
   "hhs-index": "ok (4)",
   "fr-consent": "ok (9)",
-  "fr-cyber": "ok (12)",
+  "fr-cyber": "ok (1)",
   "fr-health": "ok (3)",
   "fr-coppa": "ok (38)",
   "fr-data": "ok (13)",
