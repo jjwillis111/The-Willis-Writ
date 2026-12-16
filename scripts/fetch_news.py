@@ -46,6 +46,12 @@ FEEDS = [
     {'id': 'sec-speech', 'section': 'sec', 'source': 'SEC Speeches and Statements', 'kind': 'rss',
      'url': 'https://www.sec.gov/news/speeches-statements.rss'},
 
+    {'id': 'sec-analysis', 'section': 'sec', 'source': 'Securities Docket', 'kind': 'rss',
+     'url': 'https://www.securitiesdocket.com/feed/', 'limit': 6,
+     'require': r'\b(?:SEC|securities and exchange commission)\b'},
+    {'id': 'privacy-insider', 'section': 'privacy', 'source': 'Data Privacy + Cybersecurity Insider', 'kind': 'rss',
+     'url': 'https://www.dataprivacyandsecurityinsider.com/feed/', 'limit': 8},
+
     # Regulations: Federal Register API (documented as needing no key)
     {'id': 'fr-sec', 'section': 'regs', 'source': 'Federal Register', 'kind': 'fr',
      'params': {'conditions[agencies][]': 'securities-and-exchange-commission',
@@ -341,6 +347,17 @@ def main():
                     status[key] += ' (newsroom %d)' % count
         except (ValueError, OSError) as exc:
             print('::warning::SEC newsroom unavailable', str(exc)[:120])
+    if 'sec-lit' in missing and not any(i.get('newsroom') and i['feed'] == 'sec-lit' for i in items):
+        # Search only the SEC's own litigation-release path. Never infer an LR
+        # number or present outside reporting as a Commission release.
+        try:
+            params = urllib.parse.urlencode({'q': 'site:sec.gov/enforcement-litigation/litigation-releases/',
+                                             'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
+            result = get('https://news.google.com/rss/search?' + params)
+            indexed = parse_rss(result, {'section': 'sec', 'source': 'SEC via Google News', 'id': 'sec-lit'})
+            print('Indexed releases:', len(indexed), [i['title'][:80] for i in indexed[:2]])
+        except (OSError, ValueError, ET.ParseError) as exc:
+            print('::warning::Litigation index unavailable', str(exc)[:100])
     limits = {f['id']: f.get('limit', PER_FEED) for f in FEEDS}
     seen, unique = set(), []
     for it in sorted(items, key=lambda x: x['date'], reverse=True):
