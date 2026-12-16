@@ -374,8 +374,12 @@ i { font-style: normal; display: block; }
 .hot-bust.flare::before { animation: globeflare 520ms ease-out; }
 
 .letterwrap { position: absolute; left: 50%; top: calc(50% + 14px); width: min(780px, calc(100vw - 28px)); pointer-events: auto;
-  transform: translate(-50%, -44%) rotate(-3.5deg) scale(.93); opacity: 0; transition: transform 1000ms cubic-bezier(.2, .8, .2, 1), opacity 480ms ease; }
-.letterwrap.on { transform: translate(-50%, -50%) rotate(-.7deg) scale(1); opacity: 1; }
+  transform: translate(-50%, calc(-50% + 42px)) rotate(-3.5deg) scale(.94); opacity: 0;
+  transition: transform 740ms ease-in, opacity 580ms ease; }
+.letterwrap.on { transform: translate(-50%, -50%) rotate(-.7deg) scale(1); opacity: 1;
+  transition: transform 1520ms cubic-bezier(.32,.12,.18,1), opacity 920ms ease-in-out; }
+.lt-source { display: inline-block; padding: 8px 2px; color: #5a361d; font: 16px/1.3 'EB Garamond', Georgia, serif; text-underline-offset: 3px; }
+.lt-source:focus-visible { outline: 2px solid currentColor; }
 .letter-shadow { position: absolute; left: 2%; right: 2%; top: 4%; bottom: -1%; box-shadow: 0 34px 80px 8px rgba(0, 0, 0, .7); pointer-events: none; }
 .letter { position: relative; box-sizing: border-box; color: #2a1b10;
   padding: clamp(26px, 5.2vw, 64px) clamp(24px, 5.6vw, 72px) clamp(22px, 4vw, 48px);
@@ -493,7 +497,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .bookwrap.landed { transform: none; opacity: 1; }
 /* the fully open book on an upright phone lies on its side so both pages get the long edge of the screen */
 .bookwrap.landed.rot { transform: rotate(90deg); }
-.bookwrap.rot .book { touch-action: pan-y pinch-zoom; }
+.bookwrap.rot .book { touch-action: pinch-zoom; }
 
 .book { position: absolute; pointer-events: auto; isolation: isolate; }
 .book.dual { transform: translateX(calc(-25% - 5.5px)); transition: transform 1000ms cubic-bezier(.5, .05, .2, 1); }
@@ -731,6 +735,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 }
 .pg a:focus-visible, .paper :focus-visible, .lt-scroll:focus-visible { outline: 2px solid #681d17; outline-offset: -2px; }
 .sources, .p-body > [role=status] { margin: 0 0 12px; font-size: 16px; text-align: center; line-height: 1.5; }
+.p-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 14px; margin: -6px 0 10px; }
+.p-filters button { min-height: 38px; font-size: 16px; }
 .sources a { color: #661c18; display: inline-block; }
 @media (pointer: coarse) {
   .ui .cbtn { min-height: 42px; min-width: 44px; justify-content: center; }
@@ -824,7 +830,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
           <li><strong>The shelf.</strong> Click a book to take it down.</li>
           <li><strong>Turning pages.</strong> Use the corners, arrows, arrow keys, or swipe. Escape puts the book back.</li>
           <li><strong>The globe</strong> opens <em>The Willis Writ</em>, a daily paper on the SEC, privacy, Congress and the Court, with links to sources.</li>
-          <li><strong>The Jefferson bust</strong> hands you a passage from his letters.</li>
+          <li><strong>The Jefferson bust</strong> opens a sourced excerpt from his writings. Spelling and punctuation are lightly modernized.</li>
         </ol>
       </article>
     <article class="pg">
@@ -992,10 +998,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     <article class="pg">
       <h3>The five sections</h3>
       <ol>
-        <li><strong>SEC.</strong> Press releases and speeches from the Commission.</li>
-        <li><strong>Privacy.</strong> FTC notices, California's privacy agency, and law-firm alerts.</li>
+        <li><strong>SEC.</strong> Commission releases, speeches, enforcement actions and commentary.</li>
+        <li><strong>Privacy.</strong> Federal and state updates, privacy legislation trackers and legal analysis.</li>
         <li><strong>Regulations.</strong> Proposed and final rules from the Federal Register, beginning with the SEC and the FTC.</li>
-        <li><strong>Congress.</strong> Selected bill texts and public laws from GovInfo, with a link to Congress.gov.</li>
+        <li><strong>Congress.</strong> Selected bills, enrolled measures and public laws from GovInfo.</li>
         <li><strong>Supreme Court.</strong> Coverage of the Court from SCOTUSblog.</li>
       </ol>
     </article>
@@ -1004,8 +1010,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       <ol>
         <li>Four times a day an automated job collects the latest items from every source.</li>
         <li>Each source is fetched on its own. If one fails, its last good stories stay in the paper, with a notice about the gap in coverage.</li>
-        <li>The paper carries headlines and links only. Nothing is rewritten or summarized, and every story opens at its source.</li>
-        <li>The site stays a single static page. The paper checks for the latest edition, and the scheduled job is what updates it.</li>
+        <li>Some agency headlines come through Google News. Indexed dates may differ from official release dates.</li>
+        <li>Use the linked agency records and legislative trackers for complete histories and current status.</li>
       </ol>
     </article>
   </section>
@@ -2082,19 +2088,22 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     }, true);
     book.addEventListener('pointerdown', function (e) {
       swiped = false;
-      if (e.pointerType === 'mouse') { return; }
+      if (e.pointerType === 'mouse') return;
+      if (e.isPrimary === false || sid !== null) { sid = null; return; }
       sx = e.clientX; sy = e.clientY; st = e.timeStamp; sid = e.pointerId;
     });
     book.addEventListener('pointerup', function (e) {
       if (e.pointerId !== sid) { return; }
       sid = null;
       var dx = e.clientX - sx, dy = e.clientY - sy;
-      if (rotBook) { var t0 = dx; dx = dy; dy = -t0; }   // the book is turned a quarter, so its sideways is the screen's up and down
+      // With the spread turned clockwise, screen-up is book-left.
+      // Accept conventional left/right swipes as well. Ignore diagonals.
+      if (rotBook && Math.abs(dy) > Math.abs(dx)) { var t0 = dx; dx = dy; dy = t0; }
       var ax = Math.abs(dx), ay = Math.abs(dy);
       var flick = ax > 26 && ax / Math.max(1, e.timeStamp - st) > 0.35;
       if ((ax > 44 || flick) && ax > ay * 1.2) { swiped = true; step(dx < 0 ? 1 : -1); }
     });
-    book.addEventListener('pointercancel', function () { sid = null; });
+    book.addEventListener('pointercancel', function () { sid = null; swiped = false; });
     book.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('a, button, input, textarea, select, label')) { return; }
       var r = book.getBoundingClientRect();
@@ -2439,7 +2448,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   /* ==================================================================
      Legal Wire: the newspaper that unfolds when the globe is clicked
-     Stories come from news.json, refreshed daily by a GitHub Action.
+     Stories come from news.json, refreshed four times daily by GitHub Actions.
      ================================================================== */
   var SECTIONS = [
     { id: 'sec', label: 'SEC' },
@@ -2499,23 +2508,52 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   }
 
   function editionNote(data, tab) {
-    var failed = Object.keys(data.status || {}).filter(function (k) { return /^error/.test(data.status[k]); });
-    var sources = { 'sec-press': 'SEC releases', 'sec-speech': 'SEC speeches', 'fr-sec': 'SEC rules',
+    var failed = Object.keys(data.status || {}).filter(function (k) {
+      if (!/^error/.test(data.status[k])) return false;
+      if (tab === 'all') return true;
+      if (tab === 'sec') return /^sec-/.test(k);
+      if (tab === 'congress') return /^gpo-/.test(k);
+      if (tab === 'scotus') return k === 'scotusblog';
+      if (tab === 'regs') return /^fr-/.test(k);
+      return !/^(sec-|scotusblog)/.test(k);
+    });
+    var sources = { 'sec-lit': 'litigation releases', 'sec-admin': 'administrative proceedings',
+      'sec-susp': 'trading suspensions', 'sec-analysis': 'Securities Docket', 'privacy-insider': 'Privacy Insider',
+      'ftc-index': 'FTC privacy announcements', 'hhs-index': 'HHS HIPAA announcements',
+      'fr-health': 'HIPAA rules', 'fr-coppa': 'COPPA actions', 'fr-data': 'data brokers',
+      'fr-consent': 'FTC consent notices', 'fr-cyber': 'cybersecurity rules', 'gpo-enrolled': 'enrolled bills',
+      'sec-press': 'SEC releases', 'sec-speech': 'SEC speeches', 'fr-sec': 'SEC rules',
       'fr-ftc': 'FTC rules', 'fr-ftc-notices': 'FTC notices', 'fr-privacy': 'privacy rules',
       'gpo-laws': 'public laws', 'gpo-bills': 'bill texts', scotusblog: 'SCOTUSblog',
       insideprivacy: 'Inside Privacy', dataprotection: 'Data Protection Report', calprivacy: 'CalPrivacy' };
+    if (['sec-lit','sec-admin','sec-susp'].every(function (k) { return failed.indexOf(k) >= 0; })) {
+      failed = failed.filter(function (k) { return !/^sec-(lit|admin|susp)$/.test(k); });
+      failed.push('direct SEC enforcement feeds');
+    }
     var stale = Date.now() - Date.parse(data.updated) > 24 * 3600000;
     var msg = (stale ? 'Edition over 24 hours old. ' : '') +
       (failed.length ? 'Incomplete coverage. Unavailable feeds: ' + failed.map(function (id) { return sources[id] || id; }).join(', ') + '.' : '');
+    if (tab === 'sec' && data.items.some(function (it) { return it.section === 'sec' && it.indexed; })) {
+      msg += ' Indexed dates may differ from release dates.';
+    }
+    if (failed.length === 1 && failed[0] === 'direct SEC enforcement feeds') {
+      msg = (stale ? 'Edition over 24 hours old. ' : '') +
+        (tab === 'sec' ? 'SEC feeds unavailable. Indexed coverage is partial. Check release dates at the source.' :
+          'SEC enforcement coverage is partial.');
+    }
     var links = {
       sec: [['Litigation releases', 'https://www.sec.gov/enforcement-litigation/litigation-releases'],
             ['Administrative proceedings', 'https://www.sec.gov/enforcement-litigation/administrative-proceedings'],
             ['Trading suspensions', 'https://www.sec.gov/enforcement-litigation/trading-suspensions']],
       scotus: [SOURCE_LINKS[4], ['Court orders', 'https://www.supremecourt.gov/orders/ordersofthecourt.aspx']],
-      congress: [SOURCE_LINKS[3]], privacy: [SOURCE_LINKS[1]], regs: [SOURCE_LINKS[2]]
+      congress: [SOURCE_LINKS[3], ['Enacted laws', 'https://www.govinfo.gov/app/collection/PLAW']],
+      privacy: [['State privacy bills (NCSL)', 'https://www.ncsl.org/technology-and-communication/consumer-privacy-legislation-database'],
+                ['State privacy tracker (IAPP)', 'https://www.iapp.org/resources/article/us-state-privacy-legislation-tracker'],
+                SOURCE_LINKS[1], ['DOJ Data Security Program', 'https://www.justice.gov/nsd/data-security']],
+      regs: [SOURCE_LINKS[2]]
     }[tab];
     return (msg ? '<p role="status">' + esc(msg) + '</p>' : '') +
-      (links ? '<div class="sources">Official sources &middot; ' + links.map(function (l) {
+      (links ? '<div class="sources">Track at the source &middot; ' + links.map(function (l) {
         return '<a target="_blank" rel="noopener noreferrer" href="' + escA(l[1]) + '">' + esc(l[0]) + '</a>';
       }).join(' &middot; ') + '</div>' : '');
   }
@@ -2523,9 +2561,11 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   function storyHtml(it, lead, i) {
     var when = fmtDay(it.date), sec = SECLABEL[it.section] || '';
     if (/^gpo-/.test(it.feed)) when = 'Posted ' + when;
-    if (/^error/.test((S.newsData.status || {})[it.feed])) when += ' · Saved copy';
+    if (it.indexed) when = 'Indexed ' + when + (it.cached ? ' · Saved copy' : '');
+    else if (it.newsroom) when += ' · SEC newsroom';
+    else if (/^error/.test((S.newsData.status || {})[it.feed])) when += ' · Saved copy';
     var credit = it.source || '';
-    if (['insideprivacy', 'dataprotection', 'scotusblog'].indexOf(it.feed) >= 0) credit += ' · Commentary';
+    if (['insideprivacy', 'dataprotection', 'scotusblog', 'privacy-insider', 'sec-analysis'].indexOf(it.feed) >= 0) credit += ' · Commentary';
     return '<article class="st' + (lead ? ' lead' : '') + '" style="--i:' + (i || 0) + '">' +
       '<p class="sk">' + esc(sec) + (when ? ' &middot; ' + esc(when) : '') + '</p>' +
       '<h3><a href="' + escA(safeUrl(it.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a></h3>' +
@@ -2541,24 +2581,62 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       '<ul>' + links + '</ul></div>';
   }
 
-  function renderPaperBody(tab) {
+  // Classify agency announcements separately from formal litigation releases.
+  function enforcement(it) {
+    return /^sec-(lit|admin|susp)$/.test(it.feed) ||
+      (it.feed === 'sec-press' && /\b(charges?|charged|settles?|fraud|sues|judgment|enforcement|penalt(?:y|ies)|injunction|sanctions?|litigation|defendants?)\b/i.test(it.title));
+  }
+  function renderPaperBody(tab, filter) {
     var body = $('#p-body', S.paper); if (!body) { return; }
     var data = S.newsData, items = (data && data.items) || [], list;
     if (tab === 'all') {
       list = [];
       SECTIONS.forEach(function (x) {
-        list = list.concat(byDate(items.filter(function (it) { return it.section === x.id; })).slice(0, 5));
+        var section = byDate(items.filter(function (it) { return it.section === x.id; }));
+        var picks = section.slice(0, 5);
+        if (x.id === 'sec') {
+          var release = section.find(function (it) { return it.feed === 'sec-lit'; });
+          if (release && picks.indexOf(release) < 0 && Date.now() - Date.parse(release.date) < 7 * 86400000) picks[4] = release;
+        }
+        list = list.concat(picks);
       });
       list = byDate(list);
     } else {
-      list = byDate(items.filter(function (it) { return it.section === tab; }));
+      list = byDate(items.filter(function (it) {
+        return it.section === tab || (tab === 'privacy' && it.privacy);
+      }));
     }
-    if (!list.length) { body.innerHTML = (data ? editionNote(data, tab) : '') + emptyHtml(!data); if (S.scroller) { S.scroller.scrollTop = 0; } return; }
+    var groups = {
+      sec: [['All', null], ['Enforcement', enforcement], ['Litigation releases', function (it) { return it.feed === 'sec-lit'; }]],
+      privacy: [['All', null], ['Government', function (it) { return /^(fr-|gpo-|sec-|calprivacy|ftc-index|hhs-index)/.test(it.feed) && it.feed !== 'sec-analysis'; }],
+                ['Analysis', function (it) { return /^(insideprivacy|dataprotection|privacy-insider|sec-analysis)$/.test(it.feed); }]],
+      congress: [['All', null], ['Bills', function (it) { return it.feed === 'gpo-bills'; }],
+                 ['Enrolled', function (it) { return it.feed === 'gpo-enrolled'; }],
+                 ['Laws', function (it) { return it.feed === 'gpo-laws'; }]]
+    }[tab];
+    var index = filter || 0;
+    if (groups && groups[index][1]) list = list.filter(groups[index][1]);
     var rest = list.slice(1);
-    body.innerHTML = editionNote(data, tab) + '<div class="p-lead">' + storyHtml(list[0], true, 0) + '</div>' +
-      (rest.length ? '<div class="p-cols">' + rest.map(function (it, n) { return storyHtml(it, false, n + 1); }).join('') + '</div>' : '');
-    var sources = $('.sources', body);
-    if (sources) body.appendChild(sources);
+    body.innerHTML = (data ? editionNote(data, tab) : '') +
+      (list.length ? '<div class="p-lead">' + storyHtml(list[0], true, 0) + '</div>' +
+      (rest.length ? '<div class="p-cols">' + rest.map(function (it, n) { return storyHtml(it, false, n + 1); }).join('') + '</div>' : '') :
+      !data ? emptyHtml(true) : '<p class="p-load">No matching items in this edition. Check the source for the full record.</p>');
+    if (groups && data) {
+      var row = el('div', 'p-filters');
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', 'Filter ' + SECLABEL[tab]);
+      groups.forEach(function (group, j) {
+        var control = el('button', 'p-tab' + (index === j ? ' on' : ''), group[0]);
+        control.type = 'button';
+        control.setAttribute('aria-pressed', String(index === j));
+        control.addEventListener('click', function () {
+          renderPaperBody(tab, j);
+          $$('.p-filters button', body)[j].focus({ preventScroll: true });
+        });
+        row.appendChild(control);
+      });
+      body.prepend(row);
+    }
     if (S.scroller) { S.scroller.scrollTop = 0; }
   }
 
@@ -2600,7 +2678,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       '<nav class="p-tabs" role="tablist" aria-label="Sections"></nav></div>' +
       '<div class="p-scroll" tabindex="0">' +
         '<div class="p-body" id="p-body"><p class="p-load">Setting the type</p></div>' +
-        '<footer class="p-foot">Headlines and links from public sources. Each story opens at its source.</footer>' +
+        '<footer class="p-foot">Selected headlines from public sources. Indexed links open through Google News.</footer>' +
       '</div>';
     pw.appendChild(el('div', 'paper-shadow-mid'));
     pw.appendChild(el('div', 'paper-shadow'));
@@ -2704,47 +2782,90 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   /* ==================================================================
      Jefferson: click the bust for a notable passage, set as a letter
      ================================================================== */
+  // Selected excerpts, with spelling, capitalization and punctuation
+  // lightly modernized. The paper and animated signature are illustrative.
   var JQ = [
     { place: 'Paris', date: 'January 16, 1787', to: 'To Edward Carrington',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/1289',
       text: ['The basis of our governments being the opinion of the people, the very first object should be to keep that right; and were it left to me to decide whether we should have a government without newspapers, or newspapers without a government, I should not hesitate a moment to prefer the latter.'] },
     { place: 'Paris', date: 'January 30, 1787', to: 'To James Madison',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/86',
       text: ['I hold it that a little rebellion now and then is a good thing, and as necessary in the political world as storms in the physical.'] },
     { place: 'Paris', date: 'August 10, 1787', to: 'To Peter Carr',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/1297',
       text: ['Fix reason firmly in her seat, and call to her tribunal every fact, every opinion.'] },
     { place: 'Paris', date: 'December 20, 1787', to: 'To James Madison',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/1299',
       text: ['A bill of rights is what the people are entitled to against every government on earth, general or particular, and what no just government should refuse, or rest on inference.'] },
     { place: 'Monticello', date: 'September 23, 1800', to: 'To Dr. Benjamin Rush',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/189',
       text: ['I have sworn upon the altar of God eternal hostility against every form of tyranny over the mind of man.'] },
     { place: 'Washington', date: 'March 4, 1801', to: 'From the First Inaugural Address',
+      archive: 'Yale Law School', source: 'https://avalon.law.yale.edu/19th_century/jefinau1.asp',
       text: ['If there be any among us who would wish to dissolve this Union or to change its republican form, let them stand undisturbed as monuments of the safety with which error of opinion may be tolerated where reason is left free to combat it.'] },
     { place: 'Washington', date: 'January 1, 1802', to: 'To the Danbury Baptist Association',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/199',
       text: ['Believing with you that religion is a matter which lies solely between man and his God, that he owes account to none other for his faith or his worship, that the legitimate powers of government reach actions only, and not opinions, I contemplate with sovereign reverence that act of the whole American people which declared that their legislature should "make no law respecting an establishment of religion, or prohibiting the free exercise thereof," thus building a wall of separation between Church and State.'] },
     { place: 'Washington', date: 'June 11, 1807', to: 'To John Norvell',
-      text: ['The man who never looks into a newspaper is better informed than he who reads them; inasmuch as he who knows nothing is nearer to truth than he whose mind is filled with falsehoods and errors.'] },
+      archive: 'Library of Congress', source: 'https://www.loc.gov/resource/mtj1.038_0592_0594/?sp=2&st=text',
+      text: ['I will add, that the man who never looks into a newspaper is better informed than he who reads them; inasmuch as he who knows nothing is nearer to truth than he whose mind is filled with falsehoods and errors.'] },
     { place: 'Monticello', date: 'August 13, 1813', to: 'To Isaac McPherson',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/293',
       text: ['He who receives an idea from me, receives instruction himself without lessening mine; as he who lights his taper at mine, receives light without darkening me.'] },
     { place: 'Monticello', date: 'October 28, 1813', to: 'To John Adams',
-      text: ['I agree with you that there is a natural aristocracy among men. The grounds of this are virtue and talents. The natural aristocracy I consider as the most precious gift of nature for the instruction, the trusts, and government of society.'] },
+      archive: 'Teaching American History', source: 'https://teachingamericanhistory.org/document/letter-to-john-adams-2/',
+      text: ['I agree with you that there is a natural aristocracy among men. The grounds of this are virtue and talents. ... The natural aristocracy I consider as the most precious gift of nature for the instruction, the trusts, and government of society.'] },
     { place: 'Monticello', date: 'January 6, 1816', to: 'To Charles Yancey',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/327',
       text: ['If a nation expects to be ignorant and free, in a state of civilization, it expects what never was and never will be. The functionaries of every government have propensities to command at will the liberty and property of their constituents. There is no safe deposit for these but with the people themselves; nor can they be safe with them without information. Where the press is free and every man able to read, all is safe.'] },
     { place: 'Monticello', date: 'May 28, 1816', to: 'To John Taylor',
+      archive: 'Library of Congress', source: 'https://tile.loc.gov/storage-services/service/mss/mtj/mtj1/049/049_0147_0148.pdf#page=5',
       text: ['I sincerely believe, with you, that banking establishments are more dangerous than standing armies; and that the principle of spending money to be paid by posterity, under the name of funding, is but swindling futurity on a large scale.'] },
-    { place: 'Monticello', date: 'July 12, 1816', to: 'To Samuel Kercheval',
+    { place: 'Monticello', date: 'July 12, 1816', to: 'To Samuel Kercheval (Henry Tompkinson)',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/1384',
       text: ['I am certainly not an advocate for frequent and untried changes in laws and constitutions. ... But I know also, that laws and institutions must go hand in hand with the progress of the human mind. ... We might as well require a man to wear still the coat which fitted him when a boy, as civilized society to remain ever under the regimen of their barbarous ancestors.'] },
     { place: 'Monticello', date: 'August 1, 1816', to: 'To John Adams',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/1388',
       text: ['I like the dreams of the future better than the history of the past.'] },
     { place: 'Poplar Forest', date: 'September 6, 1819', to: 'To Spencer Roane',
+      archive: 'Teaching American History', source: 'https://teachingamericanhistory.org/library/document/letter-to-judge-spencer-roane/',
       text: ['The Constitution, on this hypothesis, is a mere thing of wax in the hands of the judiciary, which they may twist, and shape into any form they please.'] },
     { place: 'Monticello', date: 'September 28, 1820', to: 'To William Charles Jarvis',
-      text: ['. . . the ultimate arbiters of all constitutional questions; a very dangerous doctrine indeed, and one which would place us under the despotism of an oligarchy. Our judges are as honest as other men, and not more so.'] },
+      archive: 'Founders Online transcript', source: 'https://redzone.labette.edu/ICS/icsfs/Jefferson_Letter_to_Jarvis_on_Judicial_Supremacy.pdf?target=6136e760-6bf5-4c7b-ad2a-ad71e56e50f8',
+      text: ['... to consider the judges as the ultimate arbiters of all constitutional questions; a very dangerous doctrine indeed, and one which would place us under the despotism of an oligarchy. Our judges are as honest as other men, and not more so.'] },
     { place: 'Monticello', date: 'February 21, 1825', to: 'To Thomas Jefferson Smith',
+      archive: 'Library of Congress', source: 'https://www.loc.gov/item/mtjbib024892/',
       text: ['A Decalogue of Canons for observation in practical life.', '1. Never put off till tomorrow what you can do to-day.', '2. Never trouble another for what you can do yourself.', '3. Never spend your money before you have it.', '. . .', '10. When angry, count ten, before you speak; if very angry, an hundred.'] },
     { place: 'Monticello', date: 'June 24, 1826', to: 'To Roger C. Weightman',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/443',
       text: ['The general spread of the light of science has already laid open to every view the palpable truth, that the mass of mankind has not been born with saddles on their backs, nor a favored few booted and spurred, ready to ride them legitimately, by the grace of God.'] },
-    { place: '', date: '1776', to: 'From the Declaration of Independence',
+    { place: '', date: 'July 4, 1776', to: 'From the Declaration of Independence, as adopted by Congress',
+      archive: 'National Archives', source: 'https://www.archives.gov/founding-docs/declaration-transcript',
       text: ['We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.'] },
-    { place: '', date: '1785', to: 'From Notes on the State of Virginia, Query XVII',
-      text: ['The legitimate powers of government extend to such acts only as are injurious to others. But it does me no injury for my neighbor to say there are twenty gods, or no god. It neither picks my pocket nor breaks my leg.'] }
+    { place: '', date: '1782', to: 'From Notes on the State of Virginia, Query XVII',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2260',
+      text: ['The legitimate powers of government extend to such acts only as are injurious to others. But it does me no injury for my neighbor to say there are twenty gods, or no god. It neither picks my pocket nor breaks my leg.'] },
+    { place: 'Paris', date: 'November 25, 1785', to: 'To Thomas Mann Randolph',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/74',
+      text: ['Honesty, knowledge and industry are the qualities which will lead you to the highest employments of your country, and to its highest esteem, and with these to that satisfaction which renders life pleasant, and death secure.'] },
+    { place: 'Paris', date: 'August 13, 1786', to: 'To George Wythe',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/1283',
+      text: ['I think by far the most important bill in our whole code is that for the diffusion of knowledge among the people. No other sure foundation can be devised for the preservation of freedom, and happiness.'] },
+    { place: 'Paris', date: 'January 8, 1789', to: 'To Richard Price',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/118',
+      text: ['Wherever the people are well informed they can be trusted with their own government.'] },
+    { place: 'Paris', date: 'September 6, 1789', to: 'To James Madison',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/122',
+      text: ['I set out on this ground, which I suppose to be self evident, “that the earth belongs in usufruct to the living:” that the dead have neither powers nor rights over it.'] },
+    { place: 'Monticello', date: 'June 10, 1815', to: 'To John Adams',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/322',
+      text: ['I cannot live without books.'] },
+    { place: 'Washington', date: 'March 4, 1801', to: 'From the First Inaugural Address',
+      archive: 'Yale Law School', source: 'https://avalon.law.yale.edu/19th_century/jefinau1.asp',
+      text: ['But every difference of opinion is not a difference of principle. We have called by different names brethren of the same principle. We are all Republicans, we are all Federalists.'] },
+    { place: 'Monticello', date: 'September 28, 1820', to: 'To William Charles Jarvis',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/382',
+      text: ['I know no safe depository of the ultimate powers of the society, but the people themselves: and if we think them not enlightened enough to exercise their control with a wholesome discretion, the remedy is, not to take it from them, but to inform their discretion by education.'] }
   ];
   var jbag = [], jlast = -1;
   function nextQuote() {
@@ -2769,8 +2890,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     ['M49 137 C73 109 122 60 141.5 58', 178, 0],
     ['M141.5 58 C139 66 103 110 86 124.5', 173, 0],
     ['M86 124.5 C93 124 138 83 190 61 Q208 54 205 61', 202, 0],
-    ['M158.5 56 Q161 60 165 58', 58, 147],
-    ['M169.5 87 Q168 87 166 88', 45, 85],
+    ['M158.5 56 Q161 60 165 58', 58, 182],
+    ['M169.5 87 Q168 87 166 88', 45, 128],
     ['M205 61 C185 70 186 49 199 35 C207 26 242 -1 247 1.5', 203, 178],
     ['M247 1.5 C255 5 222 42 207 60 C184 89 165 118 145 128', 258, 0],
     ['M145 128 C151 114 180 100 203 85 C225 71 262 48 251 42', 197, 0],
@@ -2780,7 +2901,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     ['M214 125 C221 125 297 43 322 23', 218, 0],
     ['M322 23 C272 78 220 149 195 152', 251, 0],
     ['M195 152 C173 155 187 121 211 104 C232 87 279 73 331 79', 235, 0],
-    ['M285 84 C305 81 339 67 345 50', 115, 112],
+    ['M285 84 C305 81 339 67 345 50', 115, 155],
     ['M345 50 C344 42 291 81 278 116 C272 133 296 115 313 96', 223, 0],
     ['M313 96 C331 78 367 47 372 46', 110, 0],
     ['M372 46 C366 57 328 89 304 124', 165, 0],
@@ -2789,12 +2910,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     ['M409 39 C395 58 347 116 332 117', 216, 0],
     ['M332 117 C328 106 369 91 398 80 C418 72 445 59 440 54', 220, 0],
     ['M440 54 C429 47 400 75 384 94 C372 108 362 123 365 123', 221, 0],
-    ['M365 123 C372 123 411 82 440 54', 180, 0],
+    ['M365 123 C372 123 411 82 440 54', 164, 0],
     ['M440 54 Q453 44 456 45', 78, 0],
     ['M456 45 C454 52 418 88 396 117', 187, 0],
-    ['M396 117 C412 103 451 56 459 62', 197, 0],
+    ['M396 117 C412 103 451 56 459 62', 165, 0],
     ['M459 62 C462 67 421 97 428 103', 152, 0],
-    ['M428 103 C433 109 465 99 485 92', 204, 0]
+    ['M428 103 C433 109 465 99 485 92', 116, 0]
   ];
 
   function signHtml(t0, K) {
@@ -2802,7 +2923,11 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     SIG_PEN.forEach(function (p, i) {
       run += p[2] * K;
       var lift = i === SIG_PEN.length - 1 || SIG_PEN[i + 1][2];
-      var curve = lift ? 'cubic-bezier(.25,.25,.65,1)' : 'cubic-bezier(.33,.26,.67,.82)';
+      // Ease only at actual pen lifts. Joined segments carry momentum
+      // across their boundaries, including the oval and final upstroke.
+      var contact = !i || p[2];
+      var curve = lift ? 'cubic-bezier(.3,.3,.68,.98)' :
+        contact ? 'cubic-bezier(.32,.13,.63,.63)' : 'linear';
       out += '<path pathLength="1" d="' + p[0] + '" style="animation-duration:' +
         Math.round(p[1] * K) + 'ms;animation-delay:' + Math.round(run) +
         'ms;animation-timing-function:' + curve + '"/>';
@@ -2820,21 +2945,23 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     lt.setAttribute('aria-label', 'A passage from Thomas Jefferson');
     var n = 0, i;
     q.text.forEach(function (p) { n += p.split(/\s+/).length; });
-    var per = Math.min(84, 3600 / Math.max(1, n)), k = 0;
+    var start = 1170, per = Math.min(120, 5600 / Math.max(1, n)), k = 0;
     var body = q.text.map(function (p) {
       return '<p>' + p.split(/\s+/).map(function (w) {
-        var d = Math.round((600 + k * per) * K); k += 1;
+        var d = Math.round((start + k * per) * K); k += 1;
         return '<span class="w" style="transition-delay:' + d + 'ms">' + esc(w) + '</span> ';
       }).join('') + '</p>';
     }).join('');
-    var tEnd = Math.round((600 + k * per) * K);
+    var tEnd = Math.round((start + k * per) * K);
     var dateLine = (q.place ? q.place + ', ' : '') + q.date;
     lt.innerHTML =
       '<div class="lt-scroll" tabindex="0">' +
         '<div class="lt-date">' + esc(dateLine) + '</div>' +
         '<div class="lt-to">' + esc(q.to) + '</div>' +
         '<div class="lt-body">' + body + '</div>' +
-        '<div class="lt-sign">' + signHtml(tEnd + Math.round(250 * K), K * .9) + '</div>' +
+        '<div class="lt-sign">' + signHtml(tEnd + Math.round(360 * K), K * .67) + '</div>' +
+        '<a class="lt-source" target="_blank" rel="noopener noreferrer" href="' + escA(q.source) +
+        '" aria-label="Read the source for this excerpt (opens in a new tab)">Source &middot; ' + esc(q.archive) + '</a>' +
       '</div>';
     // Leave the exact original outline visible after the last pen stroke.
     var nib = lt.querySelector('.lt-sig mask path:last-child');
@@ -2854,7 +2981,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var lw = buildLetter();
     stage.classList.add('on', 'dimmed');
     stage.setAttribute('aria-hidden', 'false');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { lw.classList.add('on', 'writing'); }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (S.pw === lw && !lw.classList.contains('closing')) lw.classList.add('on', 'writing');
+    }); });
     later(700, function () {
       S.busy = false;
       ui.top.classList.add('show');
