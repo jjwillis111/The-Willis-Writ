@@ -61,7 +61,12 @@ FEEDS = [
                 'conditions[type][]': ['RULE', 'PRORULE']}},
 
     # Privacy: FTC consent orders appear in the Federal Register as notices, so the API
-    # supplements direct FTC coverage with notices and comment opportunities.
+    # supplement indexed announcements with official notices and comment opportunities.
+    {'id': 'ftc-index', 'section': 'privacy', 'kind': 'index', 'source': 'FTC',
+     'url': 'https://www.ftc.gov/news-events/news/press-releases',
+     'query': 'privacy OR "data security" OR COPPA OR "data brokers"', 'require': PRIVACY},
+    {'id': 'hhs-index', 'section': 'privacy', 'kind': 'index', 'source': 'HHS',
+     'url': 'https://www.hhs.gov/press-room', 'query': 'HIPAA', 'require': r'\bHIPAA\b'},
     {'id': 'fr-consent', 'section': 'regs', 'source': 'Federal Register (FTC)', 'kind': 'fr',
      'params': {'conditions[agencies][]': 'federal-trade-commission',
                 'conditions[term]': '"consent"', 'conditions[type][]': ['NOTICE']}},
@@ -285,25 +290,30 @@ def identity(item):
 
 
 def indexed_releases(feed, today):
-    """Accept only SEC-attributed results for this specific SEC release directory."""
+    """Accept only results credited to the requested government publisher."""
+    domain = urllib.parse.urlsplit(feed['url']).hostname.removeprefix('www.')
     path = feed['url'].split('www.', 1)[1] + '/'
+    if feed.get('query'):
+        path += ' (' + feed['query'] + ')'
     query = urllib.parse.urlencode({'q': 'site:' + path, 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
     root = ET.fromstring(get('https://news.google.com/rss/search?' + query))
     items = []
     for node in root.findall('./channel/item'):
         publisher = node.find('source')
-        if publisher is None or urllib.parse.urlsplit(publisher.get('url', '')).hostname not in ('sec.gov', 'www.sec.gov'):
+        if publisher is None or urllib.parse.urlsplit(publisher.get('url', '')).hostname not in (domain, 'www.' + domain):
             continue
         url = (node.findtext('link') or '').strip()
         if not url.startswith('https://news.google.com/rss/articles/'):
             continue
         date = to_iso(node.findtext('pubDate'))
-        title = re.sub(r' - (?:www\.)?sec\.gov$', '', clean(node.findtext('title')), flags=re.I)
+        title = clean(node.findtext('title')).removesuffix(' - ' + clean(publisher.text))
+        if feed.get('require') and not re.search(feed['require'], title, re.I):
+            continue
         if not title or not cutoff() <= date[:10] <= today:
             continue
         if title.lower() in ('litigation releases', 'administrative proceedings', 'trading suspensions'):
             continue
-        items.append(dict(section='sec', title=title, url=url, date=date,
+        items.append(dict(section=feed['section'], title=title, url=url, date=date,
                           source=feed['source'] + ' via Google News', feed=feed['id'], indexed=True))
     return items
 
@@ -326,10 +336,10 @@ def main():
     items, status = [], {}
     for feed in FEEDS:
         try:
-            if feed.get('debug'):
-                print('RAW', feed['id'], get(feed['url'])[:1800].decode('utf-8', 'replace'))
             if feed['kind'] == 'sec':
                 got = fetch_sec(feed)
+            elif feed['kind'] == 'index':
+                got = indexed_releases(feed, today)
             elif feed['kind'] == 'fr':
                 got = fetch_fr(feed)
             else:
@@ -397,7 +407,7 @@ def main():
     for it in sorted(items, key=lambda x: x['date'], reverse=True):
         if it['date'][:10] < cutoff() or not limits[it['feed']] or it['url'] in seen:
             continue
-        if it['feed'] in missing:
+        if it['feed'] in missing or it.get('indexed'):
             case = (it['feed'], identity(it), it['date'][:10])
             if case in cases:
                 continue
