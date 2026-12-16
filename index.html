@@ -266,6 +266,8 @@ i { font-style: normal; display: block; }
 .paperwrap.unfolded .p-flap { transform: rotateY(0deg); transition: transform 1400ms cubic-bezier(.42, .08, .28, 1) 260ms; }
 .paperwrap.unfolded .p-flap.r { transition-delay: 330ms; }
 .paperwrap.opened .p-flap { display: none; }
+.paperwrap:not(.opened) > .paper { pointer-events: none; }
+.paperwrap:not(.opened) .p-flap { will-change: transform; }
 .p-flap-front, .p-flap-back { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .p-flap-back { transform: rotateY(180deg); }
 .p-flap .p-clone { position: absolute; top: 0; width: 400%; height: 100%; clip-path: none; }
@@ -275,7 +277,7 @@ i { font-style: normal; display: block; }
 .p-flap.r .p-flap-back .p-clone { left: -200%; }
 .p-flap-back .p-clone > * { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .paperwrap, .paperwrap.on { transform: translate(-50%, -50%); transition: opacity 300ms ease; }
+  .paperwrap, .paperwrap.on { transform: translate(-50%, -50%); transition: none; }
   .paper { clip-path: none; }
   .p-flap { display: none; }
   .paper-shadow-mid { display: none; }
@@ -338,7 +340,7 @@ i { font-style: normal; display: block; }
   .mast-date > span:first-child { grid-area: d; }
   .mast-r { grid-area: r; }
   .mast-loc { grid-area: l; justify-self: center; }
-  .paper { font-size: 16px; height: clamp(380px, calc(100vh - 250px), 540px); height: clamp(380px, calc(100dvh - 250px), 540px); }
+  .paper { font-size: 16px; height: clamp(380px, calc(100vh - 250px), 540px); height: clamp(380px, calc(100svh - 250px), 540px); }
   /* printed-page framing: a double rule inset from the sheet's edge */
   /* phones keep the newspaper's columns: two narrow columns of short stories, like the desktop sheet */
   .paper { padding: 12px 18px 12px; box-shadow: inset 0 0 0 5px #e8dec4, inset 0 0 0 6px rgba(43, 33, 22, .85), inset 0 0 0 9px #e8dec4, inset 0 0 0 10px rgba(43, 33, 22, .6), inset 0 0 52px rgba(122, 88, 38, .17); }
@@ -389,15 +391,15 @@ i { font-style: normal; display: block; }
     99.8% 12%, 99.3% 27%, 99.9% 43%, 99.4% 58%, 99.8% 73%, 99.3% 88%, 99.7% 99.4%,
     92% 99.8%, 80% 99.2%, 66% 99.8%, 52% 99.3%, 38% 99.9%, 24% 99.3%, 11% 99.8%, 0.5% 99.5%,
     0.2% 86%, 0.8% 71%, 0.1% 56%, 0.7% 41%, 0.2% 26%, 0.8% 12%); }
-.lt-scroll { max-height: min(calc(100vh - 190px), 760px); max-height: min(calc(100dvh - 190px), 760px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9c8a63 transparent;
+.lt-scroll { max-height: min(calc(100vh - 190px), 760px); max-height: min(calc(100svh - 190px), 760px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9c8a63 transparent;
   padding: 12px 20px 30px; margin: -12px -20px -30px; /* room for swash and descender overhang, which the scroll box would otherwise clip */
   font-family: 'JSL Ancient', 'EB Garamond', Georgia, serif; }
 .lt-date { text-align: right; font-size: clamp(17px, 1.9vw, 24px); line-height: 1.2; color: #4a3520; }
 .lt-to { margin-top: .5em; font-size: clamp(18px, 2.1vw, 26px); line-height: 1.2; color: #3a2915; }
 .lt-body { margin-top: clamp(14px, 2.4vw, 28px); font-size: clamp(22px, 2.75vw, 34px); line-height: 1.42; color: #231509; text-shadow: 0 0 1px rgba(35, 21, 9, .35); }
 .lt-body p { margin: 0 0 .55em; }
-.lt-body .w { opacity: 0; filter: blur(2px); transition: opacity 380ms ease, filter 380ms ease; }
-.letterwrap.on .lt-body .w { opacity: 1; filter: none; }
+.lt-body .w { opacity: 0; transition: opacity 380ms ease; }
+.letterwrap.writing .lt-body .w { opacity: 1; }
 .lt-sign { position: relative; margin-top: clamp(10px, 2vw, 24px); text-align: right; }
 .lt-sig { display: block; margin: 0 0 0 auto; width: clamp(190px, 30vw, 340px); height: auto; overflow: visible; }
 .lt-ink { fill: #1c1108; }
@@ -407,11 +409,12 @@ i { font-style: normal; display: block; }
   from { visibility: visible; stroke-dashoffset: 1; }
   to { visibility: visible; stroke-dashoffset: 0; }
 }
-.letterwrap.on .lt-sig mask path { animation-name: writeInk; animation-fill-mode: forwards; }
+.letterwrap.writing .lt-sig mask path { animation-name: writeInk; animation-fill-mode: forwards; }
 .letter.still .lt-ink { mask: none; }
 .letter.still .lt-sig mask path { animation: none; }
 .letter.still .w { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
+  .letterwrap, .letterwrap.on { transform: translate(-50%, -50%); transition: none; }
   .lt-body .w { transition: none !important; }
   .lt-ink { mask: none; }
   .lt-sig mask path { animation: none !important; }
@@ -2219,6 +2222,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     }
     var turningBook = S.book;
     function completeTurn() {
+      if (S.book !== turningBook) return;
       S.turning = false;
       if (S.book === turningBook && turningBook) { showLeaves(S.spread - 3, S.spread + 2); }
       if (done) done();
@@ -2292,6 +2296,60 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     else later(ms, next);
   }
 
+  // Each opening has its own cancel function so late callbacks from an
+  // interrupted flight cannot start a second turn, even on the same book.
+  var openingBook = null;
+  function returnEarly(v, dm) {
+    openingBook = null;
+    S.queued = S.modePending = PRE = null;
+    ui.top.classList.remove('show');
+    ui.bot.classList.remove('show');
+    var sp = S.sp, book = S.book;
+    S.book = null; S.leaves = [];
+    if (S.turning && book && book.getAnimations && !reduce) {
+      // Rewind the actual hinge, board and face transitions together.
+      var turns = book.getAnimations({ subtree: true }).filter(function (a) {
+        return a.playState === 'running' && a.effect.getComputedTiming().endTime <= 1300 * K;
+      });
+      turns.forEach(function (a) {
+        if (a.effect.updateTiming) a.effect.updateTiming({ fill: 'both' });
+        a.playbackRate = -5;
+      });
+      Promise.allSettled(turns.map(function (a) { return a.finished; })).then(home);
+    } else home();
+
+    function home() {
+      if (!sp) {
+        dm = coverDims();
+        sp = makeSprite(v, landRect(), true);
+      }
+      var target = tf(shelfRect(v), dm, 0, 1);
+      var label = sp.firstChild;
+      function glide(node, end) {
+        if (!node || !node.animate) return;
+        var start = getComputedStyle(node).transform;
+        return node.animate([{ transform: start }, { transform: end }],
+          { duration: 360 * K, easing: 'cubic-bezier(.25,.1,.2,1)', fill: 'forwards' });
+      }
+      var flight = glide(sp, target);
+      glide(label, counter(target, parseFloat(sp.style.fontSize)));
+      sp.style.setProperty('opacity', '1', 'important');
+      sp.classList.remove('lit');
+      if (S.wrap) S.wrap.style.display = 'none';
+      stage.classList.remove('dimmed');
+      world.style.transitionDuration = (360 * K) + 'ms';
+      world.classList.remove('pushed');
+      viewport.classList.remove('opening');
+      afterFlight(flight, 360, function () {
+        world.style.removeProperty('transition-duration');
+        v.hs.style.visibility = '';
+        v.slot.classList.remove('on');
+        sp.remove();
+        finishClose(v);
+      });
+    }
+  }
+
   function openVol(id, btn) {
     if (S.open || S.busy) return;
     revealRoom();
@@ -2304,8 +2362,21 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     viewport.classList.add('opening');
 
     var dm = coverDims(), L = landRect(), sp = null, tLand, isNews = (id === 'news'), isLetter = (id === 'jefferson');
-    if (!isNews && !isLetter) { later(60, function () { if (S.open && S.id === id && !S.book) { try { prepBook(v); } catch (e) { PRE = null; } } }); }
+    if (isNews) {
+      loadNews();
+      if (doc.fonts) doc.fonts.load('700 42px "Old Standard TT"').catch(function () {});
+    }
+    var cancel = function () { returnEarly(v, dm); };
     if (v.hs) {
+      openingBook = cancel;
+      stage.classList.add('on');
+      stage.setAttribute('aria-hidden', 'false');
+      ui.top.classList.add('show');
+      ui.close.focus({ preventScroll: true });
+      later(60, function () {
+        if (openingBook !== cancel || S.book) return;
+        try { prepBook(v); } catch (e) { PRE = null; }
+      });
       var from = shelfRect(v);
       sp = makeSprite(v, from, false);
       S.sp = sp;
@@ -2313,6 +2384,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       var lifted = { cx: from.cx, cy: from.cy - 14, w: from.w, h: from.h };
       var lift = anim(sp, [{ transform: tf(from, dm, 0, 1) }, { transform: tf(lifted, dm, -1.5, 1.07) }], 380, 'cubic-bezier(.2,.8,.2,1)');
       afterFlight(lift, 380, function () {
+        if (openingBook !== cancel) return;
         sp.classList.add('lit');
         world.classList.add('pushed');
         var flight = anim(sp, flightPath(lifted, L, dm, false), 1050, 'cubic-bezier(.45,.05,.2,1)');
@@ -2327,6 +2399,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
     if (!sp) later(tLand, land);
     function land() {
+      if (sp && openingBook !== cancel) return;
       if (isNews) { openPaper(v); return; }
       if (isLetter) { openLetter(v); return; }
       buildBook(v, 0, !!sp);
@@ -2336,6 +2409,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         if (S.wrap && S.wrap.animate) { S.wrap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 * K, easing: 'ease-out' }); }
         var handoff = anim(sp, [{ opacity: 1, transform: tf(L, dm, 0, 1) }, { opacity: 1, transform: tf(L, dm, 0, 1), offset: 0.5 }, { opacity: 0, transform: tf(L, dm, 0, 1) }], 300, 'linear');
         afterFlight(handoff, 300, function () {
+          if (openingBook !== cancel) return;
           sp.remove(); S.sp = null;
           beginTurn();
         });
@@ -2346,13 +2420,19 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       function beginTurn() {
         var bk0 = S.book;
         whenArtReady(function () {
-          if (!S.open || S.book !== bk0) return;
+          if (!S.open || S.book !== bk0 || (sp && openingBook !== cancel)) return;
           turnTo(1, { dur: 1150 }, function () {
+            if (sp && openingBook !== cancel) return;
+            openingBook = null;
             S.busy = false;
             if (S.dirty) { S.dirty = false; rebuildOpen(); }
           });
         });
-        later(500, function () { ui.top.classList.add('show'); ui.bot.classList.add('show'); ui.close.focus({ preventScroll: true }); });
+        later(500, function () {
+          if (S.book !== bk0 || (sp && openingBook !== cancel && S.busy)) return;
+          if (!sp) { ui.top.classList.add('show'); ui.close.focus({ preventScroll: true }); }
+          ui.bot.classList.add('show');
+        });
       }
     }
   }
@@ -2482,14 +2562,29 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     if (S.scroller) { S.scroller.scrollTop = 0; }
   }
 
-  // keep the folded-over copy of the left half in step with the real sheet while it is still on screen
+  // The moving quarters must match the live masthead, tabs and scroll position.
   function syncFlap(paper) {
-    if (!S.flapFronts || !S.pw || S.pw.classList.contains('opened')) { return; }
-    var src = $('.p-scroll', paper);
+    if (!S.flapFronts || !S.pw || S.pw.classList.contains('opened')) return;
+    var y = $('.p-scroll', paper).scrollTop, x = $('.p-tabs', paper).scrollLeft;
     S.flapFronts.forEach(function (cl) {
-      var dst = $('.p-scroll', cl);
-      if (src && dst) { dst.innerHTML = src.innerHTML; $$('[id]', dst).forEach(function (n) { n.removeAttribute('id'); }); }
+      cl.replaceChildren(...Array.from(paper.children, function (child) { return child.cloneNode(true); }));
+      $$('[id]', cl).forEach(function (n) { n.removeAttribute('id'); });
+      $('.p-scroll', cl).scrollTop = y;
+      $('.p-tabs', cl).scrollLeft = x;
     });
+  }
+
+  function afterFold(pw, fallback, done) {
+    var flaps = $$('.p-flap', pw);
+    if (reduce) { done(); return; }
+    if (!flaps.length || !flaps[0].getAnimations) { later(fallback, done); return; }
+    var moves = [];
+    flaps.forEach(function (flap) {
+      flap.getAnimations().forEach(function (a) {
+        if (a.transitionProperty === 'transform') moves.push(a.finished);
+      });
+    });
+    Promise.allSettled(moves).then(done);
   }
 
   function buildPaper() {
@@ -2573,7 +2668,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     });
 
     loadNews().then(function (d) {
-      if (S.paper !== paper) { return; }
+      if (S.paper !== paper || pw.classList.contains('closing')) { return; }
       S.newsData = d;
       if (d) {
         var checked = new Date(d.updated);
@@ -2591,8 +2686,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var pw = buildPaper();
     stage.classList.add('on', 'dimmed');
     stage.setAttribute('aria-hidden', 'false');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { pw.classList.add('on', 'unfolded'); }); });
-    later(2040, function () { if (S.pw === pw && pw.classList.contains('unfolded')) { pw.classList.add('opened'); } });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (S.pw !== pw || pw.classList.contains('closing')) return;
+      pw.classList.add('on', 'unfolded');
+      afterFold(pw, 1800, function () {
+        if (S.pw === pw && pw.classList.contains('unfolded')) pw.classList.add('opened');
+      });
+    }); });
     later(700, function () {
       S.busy = false;
       ui.top.classList.add('show');
@@ -2720,7 +2820,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     lt.setAttribute('aria-label', 'A passage from Thomas Jefferson');
     var n = 0, i;
     q.text.forEach(function (p) { n += p.split(/\s+/).length; });
-    var per = Math.min(70, 3000 / Math.max(1, n)), k = 0;
+    var per = Math.min(84, 3600 / Math.max(1, n)), k = 0;
     var body = q.text.map(function (p) {
       return '<p>' + p.split(/\s+/).map(function (w) {
         var d = Math.round((600 + k * per) * K); k += 1;
@@ -2734,7 +2834,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         '<div class="lt-date">' + esc(dateLine) + '</div>' +
         '<div class="lt-to">' + esc(q.to) + '</div>' +
         '<div class="lt-body">' + body + '</div>' +
-        '<div class="lt-sign">' + signHtml(tEnd + Math.round(250 * K), K) + '</div>' +
+        '<div class="lt-sign">' + signHtml(tEnd + Math.round(250 * K), K * .9) + '</div>' +
       '</div>';
     // Leave the exact original outline visible after the last pen stroke.
     var nib = lt.querySelector('.lt-sig mask path:last-child');
@@ -2754,7 +2854,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var lw = buildLetter();
     stage.classList.add('on', 'dimmed');
     stage.setAttribute('aria-hidden', 'false');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { lw.classList.add('on'); }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { lw.classList.add('on', 'writing'); }); });
     later(700, function () {
       S.busy = false;
       ui.top.classList.add('show');
@@ -2767,21 +2867,17 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var v = S.vol, pw = S.pw;
     ui.top.classList.remove('show');
     var fold = !!(pw && pw.classList.contains('unfolded') && !reduce);
+    pw.classList.add('closing');
     if (fold) {
-      // the sheet folds back together before it falls away: bring the folded-over copies in line with what is on screen
-      var live = S.paper;
-      pw.classList.remove('opened');
-      void pw.offsetWidth;
-      (S.flapFronts || []).forEach(function (cl) {
-        cl.innerHTML = live.innerHTML;
-        $$('[id]', cl).forEach(function (n) { n.removeAttribute('id'); });
-        var a = $('.p-scroll', live), b = $('.p-scroll', cl);
-        if (a && b) { b.scrollTop = a.scrollTop; }
-      });
-      void pw.offsetWidth;
+      if (pw.classList.contains('opened')) {
+        pw.classList.remove('opened');
+        syncFlap(S.paper);
+        void pw.offsetWidth;
+      }
       pw.classList.remove('unfolded');
-    }
-    later(fold ? 1250 : 0, function () {
+      afterFold(pw, 1250, leave);
+    } else leave();
+    function leave() {
       if (pw) { pw.classList.remove('on'); }
       later(800, function () {
         stage.classList.remove('dimmed');
@@ -2789,7 +2885,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         viewport.classList.remove('opening');
         later(900, function () { finishClose(v); });
       });
-    });
+    }
   }
 
   function finishClose(v) {
@@ -2800,7 +2896,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     mount.innerHTML = '';
     var b = S.btn, nxt = S.next;
     S.open = false; S.busy = false; S.turning = false; S.leaves = []; S.book = null; S.wrap = null; S.dirty = false; S.sp = null;
-    S.pw = null; S.paper = null; S.scroller = null;
+    S.vol = S.pw = S.paper = S.scroller = S.flapFronts = null;
     if (S.globe) { S.globe.classList.remove('flare', 'hov'); }
     if (S.bust) { S.bust.classList.remove('flare', 'hov'); }
     viewport.classList.remove('opening');
@@ -2812,6 +2908,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   }
 
   function closeVol() {
+    if (openingBook) { openingBook(); return; }
     S.queued = null;
     if (S.open && S.busy && ui.top.classList.contains('show') && S.book) { S.closeAfterTurn = true; return; }
     if (S.turning && !S.busy) { S.closeAfterTurn = true; return; }
@@ -2918,6 +3015,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   stage.addEventListener('click', function (e) {
     if (!S.open) { return; }
     var t = e.target;
+    if (openingBook && !t.closest('.ui, a, button')) { closeVol(); return; }
     if (t === stage || t === mount || t.id === 'dim') {
       // a thumb that just misses a button must not close the book: ignore taps within a finger's width of any control
       var m = 30, hit = $$('.ui button').some(function (b) {
