@@ -9,6 +9,8 @@ Output: news.json with {"updated": ISO time, "items": [...], "status": {...}}.
 Each item: section, title, url, source, date, feed. Headlines and links only.
 """
 import json
+from html.parser import HTMLParser
+from time import sleep
 import re
 import sys
 import html
@@ -22,7 +24,11 @@ from email.utils import parsedate_to_datetime
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'news.json'
 UA = 'The-Willis-Writ-news/1.0 (+https://github.com/jjwillis111/The-Willis-Writ)'
 PER_FEED = 12
-MAX_ITEMS = 220
+PRIVACY = (r'\b(?:privacy|data (?:protection|security|breach(?:es)?|brokers?|minimization)|'
+           r'personal (?:information|data)|COPPA|HIPAA|biometric\w*|surveillance|geolocation|'
+           r'identity theft|facial recognition|wiretapp?\w*|sensitive data|health data|tracking technologies)\b')
+SEC = 'https://www.sec.gov/enforcement-litigation/'
+
 
 FR = 'https://www.federalregister.gov/api/v1/documents.json'
 
@@ -32,7 +38,11 @@ FEEDS = [
     # SEC: confirmed on sec.gov/about/rss-feeds
     {'id': 'sec-press', 'section': 'sec', 'source': 'SEC Press Releases', 'kind': 'rss',
      'url': 'https://www.sec.gov/news/pressreleases.rss'},
-    # Enforcement feeds return 403. The SEC section links to those dockets directly.
+    *[{'id': key, 'section': 'sec', 'source': name, 'kind': 'sec',
+       'url': SEC + path, 'limit': 24} for key, name, path in [
+        ('sec-lit', 'SEC Litigation Release', 'litigation-releases'),
+        ('sec-admin', 'SEC Administrative Proceeding', 'administrative-proceedings'),
+        ('sec-susp', 'SEC Trading Suspension', 'trading-suspensions')]],
     {'id': 'sec-speech', 'section': 'sec', 'source': 'SEC Speeches and Statements', 'kind': 'rss',
      'url': 'https://www.sec.gov/news/speeches-statements.rss'},
 
@@ -45,7 +55,16 @@ FEEDS = [
                 'conditions[type][]': ['RULE', 'PRORULE']}},
 
     # Privacy: FTC consent orders appear in the Federal Register as notices, so the API
-    # stands in for the FTC press release feed, which refuses automated requests.
+    # supplements direct FTC coverage with notices and comment opportunities.
+    {'id': 'ftc-privacy', 'section': 'privacy', 'source': 'FTC Consumer Protection', 'kind': 'rss',
+     'url': 'https://www.ftc.gov/feeds/press-release-consumer-protection.xml', 'require': PRIVACY},
+    {'id': 'fr-health', 'section': 'privacy', 'source': 'Federal Register (HHS)', 'kind': 'fr',
+     'params': {'conditions[agencies][]': 'health-and-human-services-department',
+                'conditions[term]': '"HIPAA" "privacy"', 'conditions[type][]': ['RULE','PRORULE']}},
+    {'id': 'fr-coppa', 'section': 'privacy', 'source': 'Federal Register (FTC)', 'kind': 'fr',
+     'params': {'conditions[agencies][]': 'federal-trade-commission', 'conditions[term]': 'COPPA'}},
+    {'id': 'fr-data', 'section': 'privacy', 'source': 'Federal Register', 'kind': 'fr',
+     'params': {'conditions[term]': '"data broker"', 'conditions[type][]': ['RULE','PRORULE','NOTICE']}},
     {'id': 'fr-ftc-notices', 'section': 'privacy', 'source': 'Federal Register (FTC)', 'kind': 'fr',
      'params': {'conditions[agencies][]': 'federal-trade-commission',
                 'conditions[term]': 'privacy',
@@ -61,11 +80,13 @@ FEEDS = [
      'url': 'https://www.dataprotectionreport.com/feed/', 'limit': 8},
 
     # GovInfo timestamps indicate posting dates, not enactment dates.
+    {'id': 'gpo-enrolled', 'section': 'congress', 'source': 'GovInfo · Enrolled bill', 'kind': 'rss',
+     'url': 'https://www.govinfo.gov/rss/bills-enr.xml'},
     {'id': 'gpo-laws', 'section': 'congress', 'source': 'GovInfo · Public law', 'kind': 'rss',
      'url': 'https://www.govinfo.gov/rss/plaw.xml'},
     {'id': 'gpo-bills', 'section': 'congress', 'source': 'GovInfo · Bill or resolution', 'kind': 'rss',
-     'url': 'https://www.govinfo.gov/rss/bills.xml', 'limit': 8,
-     'require': r'\b(privacy|data protection|securities|exchange commission|investigat\w*|cyber\w*|consumer|artificial intelligence|biometric|financial)\b'},
+     'url': 'https://www.govinfo.gov/rss/bills.xml', 'limit': 25,
+     'require': PRIVACY + '|' + r'\b(privacy|data protection|securities|exchange commission|investigat\w*|cyber\w*|consumer|artificial intelligence|biometric|financial)\b'},
 
     # Supreme Court (supremecourt.gov RSS returned a web page to the bot, so SCOTUSblog only)
     {'id': 'scotusblog', 'section': 'scotus', 'source': 'SCOTUSblog', 'kind': 'rss',
@@ -133,7 +154,7 @@ def parse_rss(data, feed):
         link = link or clean(fields.get('guid'))
         date = to_iso(fields.get('pubDate') or fields.get('published') or fields.get('date') or fields.get('updated'))
         source = feed['source']
-        if feed.get('require') and not re.search(feed['require'], title, re.I):
+        if feed.get('require') and not re.search(feed['require'], title + ' ' + clean(fields.get('description') or fields.get('summary')), re.I):
             continue
         if title and link.startswith('http'):
             item = {'section': feed['section'], 'title': title, 'url': link,
@@ -151,14 +172,14 @@ def fetch_fr(feed):
     for key, value in feed['params'].items():
         for v in (value if isinstance(value, list) else [value]):
             params.append((key, v))
-    params += [('per_page', str(PER_FEED)), ('order', 'newest'),
+    params += [('per_page', '50' if feed['section'] == 'privacy' else str(PER_FEED)), ('order', 'newest'),
                ('fields[]', 'title'), ('fields[]', 'html_url'), ('fields[]', 'publication_date'), ('fields[]', 'type'), ('fields[]', 'abstract')]
     data = json.loads(get(FR + '?' + urllib.parse.urlencode(params)))
     items = []
     for d in data['results']:
         title, url = clean(d.get('title')), d.get('html_url') or ''
         if feed['section'] == 'privacy' and not re.search(
-                r'\b(privacy|data (?:security|protection|breach)|personal (?:information|data)|COPPA|HIPAA|biometric\w*)\b',
+                PRIVACY,
                 title + ' ' + clean(d.get('abstract')), re.I):
             continue
         if title and url.startswith('http'):
@@ -166,6 +187,65 @@ def fetch_fr(feed):
                           'source': feed['source'] + ' · ' + d['type'], 'date': d['publication_date'],
                           'feed': feed['id']})
     return items
+
+
+class ReleaseTable(HTMLParser):
+    """Read the dated SEC table, selecting the case rather than related exhibits."""
+    def __init__(self, feed):
+        super().__init__()
+        self.config, self.items = feed, []
+        self.row = self.link = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'tr':
+            self.row, self.links = [], []
+        elif self.row is not None and tag == 'a':
+            self.link = (dict(attrs).get('href', ''), [])
+
+    def handle_data(self, text):
+        if self.row is not None:
+            self.row.append(text)
+            if self.link:
+                self.link[1].append(text)
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.link:
+            self.links.append(self.link)
+            self.link = None
+        if tag != 'tr' or self.row is None:
+            return
+        line = clean(' '.join(self.row))
+        self.row = None
+        match = re.search(r'\b([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),\s+(\d{4})', line)
+        if not match:
+            return
+        date = datetime.strptime(' '.join(match.groups()), '%b %d %Y').date().isoformat()
+        number = re.search(r'\b(?:LR|34|33|IA|IC|AAER)-\d+', line, re.I)
+        for href, parts in self.links:
+            url = urllib.parse.urljoin(self.config['url'], href)
+            title = clean(' '.join(parts))
+            if not title or urllib.parse.urlsplit(url).hostname not in ('www.sec.gov', 'sec.gov'):
+                continue
+            if not re.search(r'/(?:enforcement-litigation/[^/]+/|files/litigation/|litigation/)', url):
+                continue
+            if number and number[0] not in title:
+                title += ' (' + number[0] + ')'
+            self.items.append(dict(section='sec', title=title, url=url, date=date,
+                                   source=self.config['source'], feed=self.config['id']))
+            break
+
+
+def fetch_sec(feed):
+    sleep(1)
+    try:
+        table = ReleaseTable(feed)
+        table.feed(get(feed['url']).decode('utf-8'))
+        if table.items:
+            return table.items
+    except (OSError, ValueError):
+        pass
+    sleep(1)
+    return parse_rss(get(feed['url'] + '/rss'), feed)
 
 
 def load_old():
@@ -183,15 +263,25 @@ def main():
         try:
             if feed.get('debug'):
                 print('RAW', feed['id'], get(feed['url'])[:1800].decode('utf-8', 'replace'))
-            got = fetch_fr(feed) if feed['kind'] == 'fr' else parse_rss(get(feed['url']), feed)
+            if feed['kind'] == 'sec':
+                got = fetch_sec(feed)
+            elif feed['kind'] == 'fr':
+                got = fetch_fr(feed)
+            else:
+                got = parse_rss(get(feed['url']), feed)
             today = datetime.now(timezone.utc).date().isoformat()
             got = [i for i in got if i['date'] and i['date'][:10] <= today
                    and urllib.parse.urlsplit(i['url']).scheme in ('http', 'https')
                    and urllib.parse.urlsplit(i['url']).hostname]
             if not got and not (feed.get('require') or feed['section'] == 'privacy' and feed['kind'] == 'fr'):
                 raise ValueError('No usable dated stories')
-            got.sort(key=lambda x: x['date'], reverse=True)
-            items += got[:feed.get('limit', PER_FEED)]
+            # Short feeds roll over between runs. Preserve recent matches, but
+            # never report them as new results or overwrite an updated story.
+            if feed.get('require'):
+                current = {i['url'] for i in got}
+                items.extend(i for i in old if i.get('feed') == feed['id'] and i['url'] not in current
+                             and (datetime.fromisoformat(today) - datetime.fromisoformat(i['date'][:10])).days <= 30)
+            items.extend(got)
             status[feed['id']] = 'ok (%d)' % len(got)
         except Exception as exc:
             kept = [i for i in old if i.get('feed') == feed['id']]
@@ -201,13 +291,17 @@ def main():
             status[feed['id']] = 'error: %s (kept %d)' % (reason, len(kept))
         print(feed['id'], status[feed['id']])
 
+    limits = {f['id']: f.get('limit', PER_FEED) for f in FEEDS}
     seen, unique = set(), []
     for it in sorted(items, key=lambda x: x['date'], reverse=True):
-        if it['url'] in seen:
+        if not limits[it['feed']] or it['url'] in seen:
             continue
+        limits[it['feed']] -= 1
         seen.add(it['url'])
+        if re.search(PRIVACY, it['title'], re.I):
+            it['privacy'] = True
         unique.append(it)
-    unique = unique[:MAX_ITEMS]
+
 
     if not unique or sum(v.startswith('ok') for v in status.values()) * 2 < len(FEEDS):
         sys.exit('Too few healthy sources. Keeping previous edition.')
