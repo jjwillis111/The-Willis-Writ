@@ -235,23 +235,24 @@ class ReleaseTable(HTMLParser):
                 continue
             if not re.search(r'/(?:enforcement-litigation/[^/]+/|files/litigation/|litigation/)', url):
                 continue
+            if self.config['id'] == 'sec-newsroom':
+                kind = re.match(r'(Litigation Release|Administrative Proceeding|Trading Suspension)s?\b', title, re.I)
+                if not kind:
+                    continue
+                feed_id = {'litigation release': 'sec-lit', 'administrative proceeding': 'sec-admin',
+                           'trading suspension': 'sec-susp'}[kind[1].lower()]
+                config = next(f for f in FEEDS if f['id'] == feed_id)
+                title = title[kind.end():].lstrip(' :-')
+            else:
+                config = self.config
             if number and number[0] not in title:
                 title += ' (' + number[0] + ')'
             self.items.append(dict(section='sec', title=title, url=url, date=date,
-                                   source=self.config['source'], feed=self.config['id']))
+                                   source=config['source'], feed=config['id']))
             break
 
 
 def fetch_sec(feed):
-    # The SEC also publishes legacy RSS URLs, as it does for press releases.
-    legacy = {'sec-lit': 'litreleases', 'sec-admin': 'admin', 'sec-susp': 'suspensions'}
-    sleep(1)
-    try:
-        rows = parse_rss(get('https://www.sec.gov/litigation/' + legacy[feed['id']] + '.rss'), feed)
-        if any(row['date'][:10] >= cutoff() for row in rows):
-            return rows
-    except (OSError, ValueError, ET.ParseError):
-        pass
     sleep(1)
     try:
         table = ReleaseTable(feed)
@@ -262,6 +263,15 @@ def fetch_sec(feed):
         pass
     sleep(1)
     return parse_rss(get(feed['url'] + '/rss'), feed)
+
+
+def newsroom():
+    # A rolling cross-section, not a complete history of any docket.
+    url = 'https://www.sec.gov/newsroom/whats-new'
+    table = ReleaseTable({'url': url, 'id': 'sec-newsroom'})
+    sleep(1)
+    table.feed(get(url).decode('utf-8'))
+    return table.items
 
 
 def load_old():
@@ -278,6 +288,7 @@ def cutoff():
 
 def main():
     old = load_old()
+    today = datetime.now(timezone.utc).date().isoformat()
     items, status = [], {}
     for feed in FEEDS:
         try:
@@ -289,7 +300,6 @@ def main():
                 got = fetch_fr(feed)
             else:
                 got = parse_rss(get(feed['url']), feed)
-            today = datetime.now(timezone.utc).date().isoformat()
             got = [i for i in got if i['date'] and i['date'][:10] <= today
                    and urllib.parse.urlsplit(i['url']).scheme in ('http', 'https')
                    and urllib.parse.urlsplit(i['url']).hostname]
@@ -305,12 +315,32 @@ def main():
             status[feed['id']] = 'ok (%d)' % len(got)
         except Exception as exc:
             kept = [i for i in old if i.get('feed') == feed['id']]
+            for item in kept:
+                item.pop('newsroom', None)
             items += kept
             print('::warning::Could not refresh ' + feed['id'])
             reason = 'HTTP %d' % exc.code if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
             status[feed['id']] = 'error: %s (kept %d)' % (reason, len(kept))
         print(feed['id'], status[feed['id']])
 
+    missing = {key for key in ('sec-lit','sec-admin','sec-susp') if status[key].startswith('error')}
+    if missing:
+        try:
+            updates = [i for i in newsroom() if i['feed'] in missing and cutoff() <= i['date'] <= today]
+            print('SEC newsroom additions or confirmations:', len(updates))
+            for entry in updates:
+                entry['newsroom'] = True
+            previous = {entry['url']: entry for entry in items}
+            for entry in updates:
+                if entry['url'] in previous:
+                    entry['title'] = previous[entry['url']]['title']
+            items = updates + items
+            for key in missing:
+                count = sum(i['feed'] == key for i in updates)
+                if count:
+                    status[key] += ' (newsroom %d)' % count
+        except (ValueError, OSError) as exc:
+            print('::warning::SEC newsroom unavailable', str(exc)[:120])
     limits = {f['id']: f.get('limit', PER_FEED) for f in FEEDS}
     seen, unique = set(), []
     for it in sorted(items, key=lambda x: x['date'], reverse=True):
