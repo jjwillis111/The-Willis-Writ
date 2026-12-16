@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:55:57Z",
+ "updated": "2026-12-16T22:57:22Z",
  "items": [
   {
    "section": "sec",
@@ -325,6 +325,38 @@
    "feed": "gpo-enrolled"
   },
   {
+   "section": "regs",
+   "title": "Implementation of the Executive Order Entitled “Zero-Based Regulatory Budgeting to Unleash American Energy”",
+   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25535/implementation-of-the-executive-order-entitled-zero-based-regulatory-budgeting-to-unleash-american",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-15",
+   "feed": "fr-cyber"
+  },
+  {
+   "section": "regs",
+   "title": "Authority To Require Supervision and Regulation of Certain Nonbank Financial Companies",
+   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25524/authority-to-require-supervision-and-regulation-of-certain-nonbank-financial-companies",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-15",
+   "feed": "fr-cyber"
+  },
+  {
+   "section": "regs",
+   "title": "Fees for Commercial Driver's License Information System",
+   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25468/fees-for-commercial-drivers-license-information-system",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-15",
+   "feed": "fr-cyber"
+  },
+  {
+   "section": "regs",
+   "title": "Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies",
+   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-15",
+   "feed": "fr-cyber"
+  },
+  {
    "section": "sec",
    "title": "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee",
@@ -397,6 +429,14 @@
    "feed": "fr-sec"
   },
   {
+   "section": "regs",
+   "title": "Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository Institutions and GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Issuers and Insured Depository Institutions",
+   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-14",
+   "feed": "fr-cyber"
+  },
+  {
    "section": "sec",
    "title": "Statement on Proposed Amendments to Short Position and Securities Lending Reporting Requirements",
    "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-statement-proposed-amendments-120926-statement-proposed-amendments-short-position-securities-lending-reporting-requirements",
@@ -443,6 +483,14 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T15:20:46Z",
    "feed": "sec-press"
+  },
+  {
+   "section": "regs",
+   "title": "Reducing Federal Burden for Head Start Programs",
+   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25172/reducing-federal-burden-for-head-start-programs",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-11",
+   "feed": "fr-cyber"
   },
   {
    "section": "privacy",
@@ -502,6 +550,14 @@
    "feed": "sec-speech"
   },
   {
+   "section": "regs",
+   "title": "Transparency in Property Broker Transactions",
+   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-12-10",
+   "feed": "fr-cyber"
+  },
+  {
    "section": "sec",
    "title": "Clear Eyes, Full Hearts, Ambitious Agenda",
    "url": "https://www.sec.gov/newsroom/speeches-statements/selway-remarks-blockchain-association-120926",
@@ -548,6 +604,14 @@
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-09",
    "feed": "fr-ftc"
+  },
+  {
+   "section": "regs",
+   "title": "Prediction Markets; Public Interest Determinations",
+   "url": "https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-09",
+   "feed": "fr-cyber"
   },
   {
    "section": "privacy",
@@ -621,6 +685,14 @@
    "source": "Data Protection Report",
    "date": "2026-12-08T06:00:00Z",
    "feed": "dataprotection"
+  },
+  {
+   "section": "regs",
+   "title": "American Security Drone Act of 2023; Unmanned Aircraft System (UAS) List of Associated Elements",
+   "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24845/american-security-drone-act-of-2023-unmanned-aircraft-system-uas-list-of-associated-elements",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-08",
+   "feed": "fr-cyber"
   },
   {
    "section": "sec",
@@ -701,6 +773,14 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-01T14:54:00Z",
    "feed": "gpo-laws"
+  },
+  {
+   "section": "regs",
+   "title": "Supervisory Committee Audits And Verifications",
+   "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23997/supervisory-committee-audits-and-verifications",
+   "source": "Federal Register · Rule",
+   "date": "2026-11-25",
+   "feed": "fr-cyber"
   },
   {
    "section": "privacy",
@@ -811,21 +891,20 @@
    "feed": "fr-ftc"
   },
   {
-   "section": "privacy",
-   "title": "Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity",
-   "url": "https://www.federalregister.gov/documents/2026/10/28/2026-21943/health-data-technology-and-interoperability-onc-deregulatory-actions-to-unleash-prosperity",
-   "source": "Federal Register (HHS) · Rule",
-   "date": "2026-10-28",
-   "feed": "fr-health",
-   "privacy": true
-  },
-  {
    "section": "regs",
    "title": "List of Rules To Be Reviewed Pursuant to the Regulatory Flexibility Act",
    "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21657/list-of-rules-to-be-reviewed-pursuant-to-the-regulatory-flexibility-act",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-10-23",
    "feed": "fr-sec"
+  },
+  {
+   "section": "regs",
+   "title": "Publicis and LiveRamp; Analysis of Proposed Agreement Containing Consent Order To Aid Public Comment",
+   "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21659/publicis-and-liveramp-analysis-of-proposed-agreement-containing-consent-order-to-aid-public-comment",
+   "source": "Federal Register (FTC) · Notice",
+   "date": "2026-10-23",
+   "feed": "fr-consent"
   },
   {
    "section": "regs",
@@ -940,6 +1019,22 @@
    "feed": "fr-ftc"
   },
   {
+   "section": "regs",
+   "title": "FleetCor Technologies; Analysis of Proposed Consent Order To Aid Public Comment",
+   "url": "https://www.federalregister.gov/documents/2026/09/22/2026-19289/fleetcor-technologies-analysis-of-proposed-consent-order-to-aid-public-comment",
+   "source": "Federal Register (FTC) · Notice",
+   "date": "2026-09-22",
+   "feed": "fr-consent"
+  },
+  {
+   "section": "regs",
+   "title": "Beretta and Ruger; Analysis of Proposed Agreement Containing Consent Order To Aid Public Comment",
+   "url": "https://www.federalregister.gov/documents/2026/09/18/2026-19189/beretta-and-ruger-analysis-of-proposed-agreement-containing-consent-order-to-aid-public-comment",
+   "source": "Federal Register (FTC) · Notice",
+   "date": "2026-09-18",
+   "feed": "fr-consent"
+  },
+  {
    "section": "privacy",
    "title": "Internet privacy updates: CalPrivacy fines data brokers, Colorado proposes new AI regulations",
    "url": "https://www.dataprotectionreport.com/2026/09/internet-privacy-updates-calprivacy-fines-data-brokers-colorado-proposes-new-ai-regulations/",
@@ -955,360 +1050,6 @@
    "source": "Federal Register · Proposed Rule",
    "date": "2026-09-15",
    "feed": "fr-ftc"
-  },
-  {
-   "section": "privacy",
-   "title": "Privacy Act of 1974; System of Records",
-   "url": "https://www.federalregister.gov/documents/2026/08/06/2026-15955/privacy-act-of-1974-system-of-records",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2026-08-06",
-   "feed": "fr-ftc-notices",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Privacy Act of 1974; System of Records",
-   "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11114/privacy-act-of-1974-system-of-records",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2026-06-03",
-   "feed": "fr-ftc-notices",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Improving Customer Service and Protecting Consumers Through Onshoring",
-   "url": "https://www.federalregister.gov/documents/2026/04/23/2026-07960/improving-customer-service-and-protecting-consumers-through-onshoring",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-04-23",
-   "feed": "fr-privacy"
-  },
-  {
-   "section": "privacy",
-   "title": "Concept Release on Consolidated Audit Trail and Other Audit Trails and Data Sources",
-   "url": "https://www.federalregister.gov/documents/2026/04/20/2026-07651/concept-release-on-consolidated-audit-trail-and-other-audit-trails-and-data-sources",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-04-20",
-   "feed": "fr-privacy"
-  },
-  {
-   "section": "privacy",
-   "title": "Medicare and Medicaid Programs; Patient Protection and Affordable Care Act; Interoperability Standards and Prior Authorization for Drugs for Medicare Advantage Organizations, Medicaid Managed Care Plans, State Medicaid Agencies, Children's Health Insurance Program (CHIP) Agencies and CHIP Managed Care Entities, and Issuers of Qualified Health Plans on the Federally-Facilitated Exchanges",
-   "url": "https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards",
-   "source": "Federal Register (HHS) · Proposed Rule",
-   "date": "2026-04-14",
-   "feed": "fr-health"
-  },
-  {
-   "section": "privacy",
-   "title": "Administrative Simplification; Adoption of Standards for Health Care Claims Attachments Transactions and Electronic Signatures",
-   "url": "https://www.federalregister.gov/documents/2026/03/24/2026-05676/administrative-simplification-adoption-of-standards-for-health-care-claims-attachments-transactions",
-   "source": "Federal Register (HHS) · Rule",
-   "date": "2026-03-24",
-   "feed": "fr-health"
-  },
-  {
-   "section": "privacy",
-   "title": "Tribal Consultation on Proposed Modifications to the HIPAA Privacy Rule",
-   "url": "https://www.federalregister.gov/documents/2026/01/14/2026-00561/tribal-consultation-on-proposed-modifications-to-the-hipaa-privacy-rule",
-   "source": "Federal Register (HHS) · Proposed Rule",
-   "date": "2026-01-14",
-   "feed": "fr-health",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Health Data, Technology, and Interoperability: ASTP/ONC Deregulatory Actions To Unleash Prosperity",
-   "url": "https://www.federalregister.gov/documents/2025/12/29/2025-23896/health-data-technology-and-interoperability-astponc-deregulatory-actions-to-unleash-prosperity",
-   "source": "Federal Register (HHS) · Proposed Rule",
-   "date": "2025-12-29",
-   "feed": "fr-health",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Collection and Use of Biometrics by U.S. Citizenship and Immigration Services",
-   "url": "https://www.federalregister.gov/documents/2025/11/03/2025-19747/collection-and-use-of-biometrics-by-us-citizenship-and-immigration-services",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2025-11-03",
-   "feed": "fr-privacy",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Collection of Biometric Data From Aliens Upon Entry to and Departure From the United States",
-   "url": "https://www.federalregister.gov/documents/2025/10/27/2025-19655/collection-of-biometric-data-from-aliens-upon-entry-to-and-departure-from-the-united-states",
-   "source": "Federal Register · Rule",
-   "date": "2025-10-27",
-   "feed": "fr-privacy",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Privacy Act of 1974; System of Records",
-   "url": "https://www.federalregister.gov/documents/2025/09/25/2025-18547/privacy-act-of-1974-system-of-records",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2025-09-25",
-   "feed": "fr-ftc-notices",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Implementation of the National Suicide Hotline Act of 2018",
-   "url": "https://www.federalregister.gov/documents/2025/09/16/2025-17895/implementation-of-the-national-suicide-hotline-act-of-2018",
-   "source": "Federal Register · Rule",
-   "date": "2025-09-16",
-   "feed": "fr-privacy"
-  },
-  {
-   "section": "privacy",
-   "title": "Personal Financial Data Rights Reconsideration",
-   "url": "https://www.federalregister.gov/documents/2025/08/22/2025-16139/personal-financial-data-rights-reconsideration",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2025-08-22",
-   "feed": "fr-privacy"
-  },
-  {
-   "section": "privacy",
-   "title": "Medicare Program; Hospital Inpatient Prospective Payment Systems for Acute Care Hospitals (IPPS) and the Long-Term Care Hospital Prospective Payment System and Policy Changes and Fiscal Year (FY) 2026 Rates; Changes to the FY 2025 IPPS Rates Due to Court Decision; Requirements for Quality Programs; and Other Policy Changes; Health Data, Technology, and Interoperability: Electronic Prescribing, Real-Time Prescription Benefit and Electronic Prior Authorization",
-   "url": "https://www.federalregister.gov/documents/2025/08/04/2025-14681/medicare-program-hospital-inpatient-prospective-payment-systems-for-acute-care-hospitals-ipps-and",
-   "source": "Federal Register (HHS) · Rule",
-   "date": "2025-08-04",
-   "feed": "fr-health",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Protecting Americans From Harmful Data Broker Practices (Regulation V); Withdrawal of Proposed Rule",
-   "url": "https://www.federalregister.gov/documents/2025/05/15/2025-08644/protecting-americans-from-harmful-data-broker-practices-regulation-v-withdrawal-of-proposed-rule",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2025-05-15",
-   "feed": "fr-data",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Children's Online Privacy Protection Rule",
-   "url": "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule",
-   "source": "Federal Register (FTC) · Rule",
-   "date": "2025-04-22",
-   "feed": "fr-coppa",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Submission for OMB Review; Comment Request; Extension",
-   "url": "https://www.federalregister.gov/documents/2025/03/21/2025-04871/agency-information-collection-activities-submission-for-omb-review-comment-request-extension",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2025-03-21",
-   "feed": "fr-coppa"
-  },
-  {
-   "section": "privacy",
-   "title": "Protecting Americans From Harmful Data Broker Practices (Regulation V); Extension of Comment Period",
-   "url": "https://www.federalregister.gov/documents/2025/03/05/2025-03547/protecting-americans-from-harmful-data-broker-practices-regulation-v-extension-of-comment-period",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2025-03-05",
-   "feed": "fr-data",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Preventing Access to U.S. Sensitive Personal Data and Government-Related Data by Countries of Concern or Covered Persons",
-   "url": "https://www.federalregister.gov/documents/2025/01/08/2024-31486/preventing-access-to-us-sensitive-personal-data-and-government-related-data-by-countries-of-concern",
-   "source": "Federal Register · Rule",
-   "date": "2025-01-08",
-   "feed": "fr-data",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "HIPAA Security Rule To Strengthen the Cybersecurity of Electronic Protected Health Information",
-   "url": "https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information",
-   "source": "Federal Register (HHS) · Proposed Rule",
-   "date": "2025-01-06",
-   "feed": "fr-health",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Health Data, Technology, and Interoperability: Protecting Care Access",
-   "url": "https://www.federalregister.gov/documents/2024/12/17/2024-29683/health-data-technology-and-interoperability-protecting-care-access",
-   "source": "Federal Register (HHS) · Rule",
-   "date": "2024-12-17",
-   "feed": "fr-health",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Health Data, Technology, and Interoperability: Trusted Exchange Framework and Common Agreement (TEFCA)",
-   "url": "https://www.federalregister.gov/documents/2024/12/16/2024-29163/health-data-technology-and-interoperability-trusted-exchange-framework-and-common-agreement-tefca",
-   "source": "Federal Register (HHS) · Rule",
-   "date": "2024-12-16",
-   "feed": "fr-health",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Protecting Americans From Harmful Data Broker Practices (Regulation V)",
-   "url": "https://www.federalregister.gov/documents/2024/12/13/2024-28690/protecting-americans-from-harmful-data-broker-practices-regulation-v",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2024-12-13",
-   "feed": "fr-data",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Required Rulemaking on Personal Financial Data Rights",
-   "url": "https://www.federalregister.gov/documents/2024/11/18/2024-25079/required-rulemaking-on-personal-financial-data-rights",
-   "source": "Federal Register · Rule",
-   "date": "2024-11-18",
-   "feed": "fr-data"
-  },
-  {
-   "section": "privacy",
-   "title": "Provisions Pertaining to Preventing Access to U.S. Sensitive Personal Data and Government-Related Data by Countries of Concern or Covered Persons",
-   "url": "https://www.federalregister.gov/documents/2024/10/29/2024-24582/provisions-pertaining-to-preventing-access-to-us-sensitive-personal-data-and-government-related-data",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2024-10-29",
-   "feed": "fr-data",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Extension",
-   "url": "https://www.federalregister.gov/documents/2024/09/30/2024-22379/agency-information-collection-activities-proposed-collection-comment-request-extension",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2024-09-30",
-   "feed": "fr-coppa"
-  },
-  {
-   "section": "privacy",
-   "title": "Health Breach Notification Rule",
-   "url": "https://www.federalregister.gov/documents/2024/05/30/2024-10855/health-breach-notification-rule",
-   "source": "Federal Register · Rule",
-   "date": "2024-05-30",
-   "feed": "fr-data"
-  },
-  {
-   "section": "privacy",
-   "title": "National Security Division; Provisions Regarding Access to Americans' Bulk Sensitive Personal Data and Government-Related Data by Countries of Concern",
-   "url": "https://www.federalregister.gov/documents/2024/03/05/2024-04594/national-security-division-provisions-regarding-access-to-americans-bulk-sensitive-personal-data-and",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2024-03-05",
-   "feed": "fr-data",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Children's Online Privacy Protection Rule",
-   "url": "https://www.federalregister.gov/documents/2024/01/11/2023-28569/childrens-online-privacy-protection-rule",
-   "source": "Federal Register (FTC) · Proposed Rule",
-   "date": "2024-01-11",
-   "feed": "fr-coppa",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Request for Information Regarding Data Brokers and Other Business Practices Involving the Collection and Sale of Consumer Information",
-   "url": "https://www.federalregister.gov/documents/2023/06/13/2023-12550/request-for-information-regarding-data-brokers-and-other-business-practices-involving-the-collection",
-   "source": "Federal Register · Notice",
-   "date": "2023-06-13",
-   "feed": "fr-data",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Request for Information Regarding Data Brokers and Other Business Practices Involving the Collection and Sale of Consumer Information",
-   "url": "https://www.federalregister.gov/documents/2023/03/21/2023-05670/request-for-information-regarding-data-brokers-and-other-business-practices-involving-the-collection",
-   "source": "Federal Register · Notice",
-   "date": "2023-03-21",
-   "feed": "fr-data",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Privacy, Equity, and Civil Rights Request for Comment",
-   "url": "https://www.federalregister.gov/documents/2023/01/20/2023-01088/privacy-equity-and-civil-rights-request-for-comment",
-   "source": "Federal Register · Notice",
-   "date": "2023-01-20",
-   "feed": "fr-data",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Trade Regulation Rule on Commercial Surveillance and Data Security",
-   "url": "https://www.federalregister.gov/documents/2022/08/22/2022-17752/trade-regulation-rule-on-commercial-surveillance-and-data-security",
-   "source": "Federal Register (FTC) · Proposed Rule",
-   "date": "2022-08-22",
-   "feed": "fr-coppa",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Submission for OMB Review; Comment Request",
-   "url": "https://www.federalregister.gov/documents/2022/02/25/2022-04063/agency-information-collection-activities-submission-for-omb-review-comment-request",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2022-02-25",
-   "feed": "fr-coppa"
-  },
-  {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request",
-   "url": "https://www.federalregister.gov/documents/2021/10/06/2021-21753/agency-information-collection-activities-proposed-collection-comment-request",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2021-10-06",
-   "feed": "fr-coppa"
-  },
-  {
-   "section": "privacy",
-   "title": "The Federal Trade Commission's Implementation of the Children's Online Privacy Protection Rule",
-   "url": "https://www.federalregister.gov/documents/2019/10/22/2019-22940/the-federal-trade-commissions-implementation-of-the-childrens-online-privacy-protection-rule",
-   "source": "Federal Register (FTC) · Proposed Rule",
-   "date": "2019-10-22",
-   "feed": "fr-coppa",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Request for Public Comment on the Federal Trade Commission's Implementation of the Children's Online Privacy Protection Rule",
-   "url": "https://www.federalregister.gov/documents/2019/07/25/2019-15754/request-for-public-comment-on-the-federal-trade-commissions-implementation-of-the-childrens-online",
-   "source": "Federal Register (FTC) · Proposed Rule",
-   "date": "2019-07-25",
-   "feed": "fr-coppa",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "ClixSense.com; Analysis to Aid Public Comment",
-   "url": "https://www.federalregister.gov/documents/2019/05/01/2019-08786/clixsensecom-analysis-to-aid-public-comment",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2019-05-01",
-   "feed": "fr-coppa"
-  },
-  {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Submission for OMB Review; Comment Request",
-   "url": "https://www.federalregister.gov/documents/2019/02/04/2019-00904/agency-information-collection-activities-submission-for-omb-review-comment-request",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2019-02-04",
-   "feed": "fr-coppa"
-  },
-  {
-   "section": "privacy",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request",
-   "url": "https://www.federalregister.gov/documents/2018/10/02/2018-21377/agency-information-collection-activities-proposed-collection-comment-request",
-   "source": "Federal Register (FTC) · Notice",
-   "date": "2018-10-02",
-   "feed": "fr-coppa"
-  },
-  {
-   "section": "privacy",
-   "title": "Privacy Shield Framework",
-   "url": "https://www.federalregister.gov/documents/2016/08/02/2016-17961/privacy-shield-framework",
-   "source": "Federal Register · Notice",
-   "date": "2016-08-02",
-   "feed": "fr-data",
-   "privacy": true
   }
  ],
  "status": {
@@ -1319,8 +1060,9 @@
   "sec-speech": "ok (25)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
-  "ftc-privacy": "error: HTTP 403 (kept 0)",
-  "fr-health": "ok (10)",
+  "fr-consent": "ok (9)",
+  "fr-cyber": "ok (12)",
+  "fr-health": "ok (3)",
   "fr-coppa": "ok (38)",
   "fr-data": "ok (13)",
   "fr-ftc-notices": "ok (3)",
