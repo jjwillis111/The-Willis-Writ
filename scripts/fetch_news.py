@@ -280,6 +280,34 @@ def newsroom():
     return table.items
 
 
+def identity(item):
+    return re.sub(r'[^a-z0-9]', '', re.sub(r' \((?:LR|34|IA|33)-\d+\)$', '', item['title']).lower())
+
+
+def indexed_releases(feed, today):
+    """Accept only SEC-attributed results for this specific SEC release directory."""
+    path = feed['url'].split('www.', 1)[1] + '/'
+    query = urllib.parse.urlencode({'q': 'site:' + path, 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
+    root = ET.fromstring(get('https://news.google.com/rss/search?' + query))
+    items = []
+    for node in root.findall('./channel/item'):
+        publisher = node.find('source')
+        if publisher is None or urllib.parse.urlsplit(publisher.get('url', '')).hostname not in ('sec.gov', 'www.sec.gov'):
+            continue
+        url = (node.findtext('link') or '').strip()
+        if not url.startswith('https://news.google.com/rss/articles/'):
+            continue
+        date = to_iso(node.findtext('pubDate'))
+        title = re.sub(r' - (?:www\.)?sec\.gov$', '', clean(node.findtext('title')), flags=re.I)
+        if not title or not cutoff() <= date[:10] <= today:
+            continue
+        if title.lower() in ('litigation releases', 'administrative proceedings', 'trading suspensions'):
+            continue
+        items.append(dict(section='sec', title=title, url=url, date=date,
+                          source=feed['source'] + ' via Google News', feed=feed['id'], indexed=True))
+    return items
+
+
 def load_old():
     try:
         with open(OUT, encoding='utf-8') as f:
@@ -323,6 +351,7 @@ def main():
             kept = [i for i in old if i.get('feed') == feed['id']]
             for item in kept:
                 item.pop('newsroom', None)
+                item['cached'] = True
             items += kept
             print('::warning::Could not refresh ' + feed['id'])
             reason = 'HTTP %d' % exc.code if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
@@ -347,22 +376,32 @@ def main():
                     status[key] += ' (newsroom %d)' % count
         except (ValueError, OSError) as exc:
             print('::warning::SEC newsroom unavailable', str(exc)[:120])
-    if 'sec-lit' in missing and not any(i.get('newsroom') and i['feed'] == 'sec-lit' for i in items):
-        # Search only the SEC's own litigation-release path. Never infer an LR
-        # number or present outside reporting as a Commission release.
+    for key in sorted(missing):
+        feed = next(f for f in FEEDS if f['id'] == key)
         try:
-            params = urllib.parse.urlencode({'q': 'site:sec.gov/enforcement-litigation/litigation-releases/',
-                                             'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
-            result = get('https://news.google.com/rss/search?' + params)
-            indexed = parse_rss(result, {'section': 'sec', 'source': 'SEC via Google News', 'id': 'sec-lit'})
-            print('Indexed releases:', len(indexed), [i['title'][:80] for i in indexed[:2]])
+            indexed = indexed_releases(feed, today)
+            if not indexed:
+                print('No matching indexed releases for', key)
+                continue
+            # Index results describe publication discovery, not an official
+            # docket date. Merge with recent cached copies on subsequent runs.
+            existing = {identity(i) for i in items if i['feed'] == key and not i.get('indexed')}
+            indexed = [i for i in indexed if identity(i) not in existing]
+            items = indexed + items
+            status[key] += ' (indexed %d)' % len(indexed)
+            print(key, status[key])
         except (OSError, ValueError, ET.ParseError) as exc:
-            print('::warning::Litigation index unavailable', str(exc)[:100])
+            print('::warning::SEC index unavailable', key, str(exc)[:100])
     limits = {f['id']: f.get('limit', PER_FEED) for f in FEEDS}
-    seen, unique = set(), []
+    seen, unique, cases = set(), [], set()
     for it in sorted(items, key=lambda x: x['date'], reverse=True):
         if it['date'][:10] < cutoff() or not limits[it['feed']] or it['url'] in seen:
             continue
+        if it['feed'] in missing:
+            case = (it['feed'], identity(it), it['date'][:10])
+            if case in cases:
+                continue
+            cases.add(case)
         limits[it['feed']] -= 1
         seen.add(it['url'])
         if re.search(PRIVACY, it['title'], re.I):
