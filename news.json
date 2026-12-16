@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:57:22Z",
+ "updated": "2026-12-16T22:59:38Z",
  "items": [
   {
    "section": "sec",
@@ -178,6 +178,30 @@
    "feed": "scotusblog"
   },
   {
+   "section": "sec",
+   "title": "Preston Earl Byrd and Horizon Companies, LLC (LR-26720)",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26720",
+   "date": "2026-12-16",
+   "feed": "sec-lit",
+   "source": "SEC Litigation Release"
+  },
+  {
+   "section": "sec",
+   "title": "Jon Darrell Seawright (34-107189)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107189.pdf",
+   "date": "2026-12-16",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
+   "title": "RTW Investments, LP (34-107188)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107188.pdf",
+   "date": "2026-12-16",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
    "section": "regs",
    "title": "Reporting of Securities Loans",
    "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25606/reporting-of-securities-loans",
@@ -208,30 +232,6 @@
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-16",
    "feed": "fr-ftc"
-  },
-  {
-   "section": "sec",
-   "title": "Preston Earl Byrd and Horizon Companies, LLC (LR-26720)",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26720",
-   "date": "2026-12-16",
-   "feed": "sec-lit",
-   "source": "SEC Litigation Release"
-  },
-  {
-   "section": "sec",
-   "title": "Jon Darrell Seawright (34-107189)",
-   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107189.pdf",
-   "date": "2026-12-16",
-   "feed": "sec-admin",
-   "source": "SEC Administrative Proceeding"
-  },
-  {
-   "section": "sec",
-   "title": "RTW Investments, LP (34-107188)",
-   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107188.pdf",
-   "date": "2026-12-16",
-   "feed": "sec-admin",
-   "source": "SEC Administrative Proceeding"
   },
   {
    "section": "sec",
@@ -349,6 +349,30 @@
    "feed": "gpo-enrolled"
   },
   {
+   "section": "sec",
+   "title": "Yuanzhi \"Josh\" Qiao (34-107176)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107176.pdf",
+   "date": "2026-12-15",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
+   "title": "Boyang Zhang (34-107175)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107175.pdf",
+   "date": "2026-12-15",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "sec",
+   "title": "Feng \"Jason\" Liu, CPA (34-107174)",
+   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107174.pdf",
+   "date": "2026-12-15",
+   "feed": "sec-admin",
+   "source": "SEC Administrative Proceeding"
+  },
+  {
    "section": "regs",
    "title": "Implementation of the Executive Order Entitled “Zero-Based Regulatory Budgeting to Unleash American Energy”",
    "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25535/implementation-of-the-executive-order-entitled-zero-based-regulatory-budgeting-to-unleash-american",
@@ -379,30 +403,6 @@
    "source": "Federal Register · Rule",
    "date": "2026-12-15",
    "feed": "fr-cyber"
-  },
-  {
-   "section": "sec",
-   "title": "Yuanzhi \"Josh\" Qiao (34-107176)",
-   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107176.pdf",
-   "date": "2026-12-15",
-   "feed": "sec-admin",
-   "source": "SEC Administrative Proceeding"
-  },
-  {
-   "section": "sec",
-   "title": "Boyang Zhang (34-107175)",
-   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107175.pdf",
-   "date": "2026-12-15",
-   "feed": "sec-admin",
-   "source": "SEC Administrative Proceeding"
-  },
-  {
-   "section": "sec",
-   "title": "Feng \"Jason\" Liu, CPA (34-107174)",
-   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107174.pdf",
-   "date": "2026-12-15",
-   "feed": "sec-admin",
-   "source": "SEC Administrative Proceeding"
   },
   {
    "section": "sec",
@@ -469,22 +469,6 @@
    "feed": "gpo-laws"
   },
   {
-   "section": "regs",
-   "title": "Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, Security-Based Swap Dealers, Major Security-Based Swap Participants, Municipal Advisors, and Nationally Recognized Statistical Rating Organizations; Investment Adviser Recordkeeping Rule",
-   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25395/off-channel-communications-safe-harbor-for-investment-advisers-broker-dealers-security-based-swap",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-12-14",
-   "feed": "fr-sec"
-  },
-  {
-   "section": "regs",
-   "title": "Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository Institutions and GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Issuers and Insured Depository Institutions",
-   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-14",
-   "feed": "fr-cyber"
-  },
-  {
    "section": "sec",
    "title": "Goldco Direct LLC; Trevor Gerszt; Johnathan Douglas (“JD”) Koehler; Kenneth (“Sean”) Dozier; James Assalley (LR-26718)",
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26718",
@@ -541,6 +525,22 @@
    "source": "SEC Trading Suspension"
   },
   {
+   "section": "regs",
+   "title": "Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, Security-Based Swap Dealers, Major Security-Based Swap Participants, Municipal Advisors, and Nationally Recognized Statistical Rating Organizations; Investment Adviser Recordkeeping Rule",
+   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25395/off-channel-communications-safe-harbor-for-investment-advisers-broker-dealers-security-based-swap",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-12-14",
+   "feed": "fr-sec"
+  },
+  {
+   "section": "regs",
+   "title": "Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository Institutions and GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Issuers and Insured Depository Institutions",
+   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-14",
+   "feed": "fr-cyber"
+  },
+  {
    "section": "sec",
    "title": "Statement on Proposed Amendments to Short Position and Securities Lending Reporting Requirements",
    "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-statement-proposed-amendments-120926-statement-proposed-amendments-short-position-securities-lending-reporting-requirements",
@@ -589,20 +589,20 @@
    "feed": "sec-press"
   },
   {
-   "section": "regs",
-   "title": "Reducing Federal Burden for Head Start Programs",
-   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25172/reducing-federal-burden-for-head-start-programs",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-11",
-   "feed": "fr-cyber"
-  },
-  {
    "section": "sec",
    "title": "Nikola Corporation (34-107138)",
    "url": "https://www.sec.gov/files/litigation/admin/2026/34-107138.pdf",
    "date": "2026-12-11",
    "feed": "sec-admin",
    "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "regs",
+   "title": "Reducing Federal Burden for Head Start Programs",
+   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25172/reducing-federal-burden-for-head-start-programs",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-11",
+   "feed": "fr-cyber"
   },
   {
    "section": "privacy",
@@ -662,20 +662,20 @@
    "feed": "sec-speech"
   },
   {
-   "section": "regs",
-   "title": "Transparency in Property Broker Transactions",
-   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-12-10",
-   "feed": "fr-cyber"
-  },
-  {
    "section": "sec",
    "title": "Sisu Capital, LLC, et al. (LR-26715)",
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26715",
    "date": "2026-12-10",
    "feed": "sec-lit",
    "source": "SEC Litigation Release"
+  },
+  {
+   "section": "regs",
+   "title": "Transparency in Property Broker Transactions",
+   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-12-10",
+   "feed": "fr-cyber"
   },
   {
    "section": "sec",
@@ -718,22 +718,6 @@
    "feed": "gpo-laws"
   },
   {
-   "section": "regs",
-   "title": "Petition for Rulemaking of Matheus Garcia Pereira",
-   "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24976/petition-for-rulemaking-of-matheus-garcia-pereira",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-12-09",
-   "feed": "fr-ftc"
-  },
-  {
-   "section": "regs",
-   "title": "Prediction Markets; Public Interest Determinations",
-   "url": "https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-09",
-   "feed": "fr-cyber"
-  },
-  {
    "section": "sec",
    "title": "Andrew Nemeth, An Tu Le, and Chan Nhan Le (LR-26714)",
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26714",
@@ -756,6 +740,22 @@
    "date": "2026-12-09",
    "feed": "sec-admin",
    "source": "SEC Administrative Proceeding"
+  },
+  {
+   "section": "regs",
+   "title": "Petition for Rulemaking of Matheus Garcia Pereira",
+   "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24976/petition-for-rulemaking-of-matheus-garcia-pereira",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-12-09",
+   "feed": "fr-ftc"
+  },
+  {
+   "section": "regs",
+   "title": "Prediction Markets; Public Interest Determinations",
+   "url": "https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-09",
+   "feed": "fr-cyber"
   },
   {
    "section": "privacy",
@@ -831,14 +831,6 @@
    "feed": "dataprotection"
   },
   {
-   "section": "regs",
-   "title": "American Security Drone Act of 2023; Unmanned Aircraft System (UAS) List of Associated Elements",
-   "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24845/american-security-drone-act-of-2023-unmanned-aircraft-system-uas-list-of-associated-elements",
-   "source": "Federal Register · Rule",
-   "date": "2026-12-08",
-   "feed": "fr-cyber"
-  },
-  {
    "section": "sec",
    "title": "Fawn Weaver; Keith Weaver; Michael Senzaki; Uncle Nearest, Inc. (LR-26712)",
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26712",
@@ -893,6 +885,14 @@
    "date": "2026-12-08",
    "feed": "sec-lit",
    "source": "SEC Litigation Release"
+  },
+  {
+   "section": "regs",
+   "title": "American Security Drone Act of 2023; Unmanned Aircraft System (UAS) List of Associated Elements",
+   "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24845/american-security-drone-act-of-2023-unmanned-aircraft-system-uas-list-of-associated-elements",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-08",
+   "feed": "fr-cyber"
   },
   {
    "section": "sec",
