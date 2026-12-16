@@ -1,6 +1,86 @@
 {
- "updated": "2026-12-15T14:18:29Z",
+ "updated": "2026-12-16T07:43:13Z",
  "items": [
+  {
+   "section": "congress",
+   "title": "H.R. 11312 (IH) - Clear Liability for Artificial Intelligence Misconduct Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11312ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-16T06:00:06Z",
+   "feed": "gpo-bills"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 11305 (IH) - Artificial Intelligence Security and Threat Information Sharing Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11305ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-16T06:00:06Z",
+   "feed": "gpo-bills"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 5584 (EH) - Literacy in Future Technologies Artificial Intelligence Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr5584eh",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-16T04:15:07Z",
+   "feed": "gpo-bills"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2385 (EH) - Creating Resources for Every American To Experiment with Artificial Intelligence Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2385eh",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-16T04:15:05Z",
+   "feed": "gpo-bills"
+  },
+  {
+   "section": "scotus",
+   "title": "Court declines request from female wrestler seeking to avoid competing against transgender girls",
+   "url": "https://www.scotusblog.com/2026/12/court-declines-request-from-female-wrestler-seeking-to-avoid-competing-against-transgender-girls/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-16T00:12:10Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
+   "source": "SEC Press Releases",
+   "date": "2026-12-15T18:00:14Z",
+   "feed": "sec-press"
+  },
+  {
+   "section": "privacy",
+   "title": "CISA and FBI Issue Alerts on Malicious Use of Agentic AI Frameworks",
+   "url": "https://www.insideprivacy.com/artificial-intelligence/cisa-and-fbi-issue-alerts-on-malicious-use-of-agentic-ai-frameworks/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-15T16:35:41Z",
+   "feed": "insideprivacy"
+  },
+  {
+   "section": "privacy",
+   "title": "Colorado Adopts ADMT Rules: Key Requirements for Deployers and Developers of ADMT",
+   "url": "https://www.insideprivacy.com/state-privacy/colorado-adopts-admt-rules-key-requirements-for-deployers-and-developers-of-admt/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-15T16:28:14Z",
+   "feed": "insideprivacy"
+  },
+  {
+   "section": "scotus",
+   "title": "Are judges good jazz musicians?",
+   "url": "https://www.scotusblog.com/2026/12/are-judges-good-jazz-musicians/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-15T15:00:00Z",
+   "feed": "scotusblog"
+  },
+  {
+   "section": "scotus",
+   "title": "The justices asked the wrong questions in the AR-15 case",
+   "url": "https://www.scotusblog.com/2026/12/the-justices-asked-the-wrong-questions-in-the-ar-15-case/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-15T14:30:00Z",
+   "feed": "scotusblog"
+  },
   {
    "section": "scotus",
    "title": "Supreme Court won’t enter Ten Commandments battle",
@@ -66,6 +146,14 @@
    "feed": "sec-speech"
   },
   {
+   "section": "sec",
+   "title": "Statement at the Open Commission Meeting on the Public Company Accounting Oversight Board 2027 Budget and Accounting Support Fee",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/hohl-statement-ocm-121426",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-14T15:26:48Z",
+   "feed": "sec-speech"
+  },
+  {
    "section": "scotus",
    "title": "The reporter, the Black Panthers, and press freedom: A Q&A with Lee Levine on his book about Earl Caldwell",
    "url": "https://www.scotusblog.com/2026/12/the-reporter-the-black-panthers-and-press-freedom-a-qa-with-lee-levine-on-his-book-about-earl-ca/",
@@ -112,14 +200,6 @@
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-14",
    "feed": "fr-sec"
-  },
-  {
-   "section": "congress",
-   "title": "S. 5886 (IS) - Clear Liability for Artificial Intelligence Misconduct Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s5886is",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-12T05:41:00Z",
-   "feed": "gpo-bills"
   },
   {
    "section": "scotus",
@@ -202,30 +282,6 @@
    "feed": "scotusblog"
   },
   {
-   "section": "scotus",
-   "title": "The second half of the December sitting",
-   "url": "https://www.scotusblog.com/2026/12/the-second-half-of-the-december-sitting/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-11T14:00:00Z",
-   "feed": "scotusblog"
-  },
-  {
-   "section": "congress",
-   "title": "H. Res. 1694 (IH) - Expressing the sense of the House of Representatives that the taxpayers of the United States must not be responsible for the bailout of artificial intelligence companies, their executives, or their investors, and that Congress must address the warning signs of systemic financial risk.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hres1694ih",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-11T10:05:02Z",
-   "feed": "gpo-bills"
-  },
-  {
-   "section": "scotus",
-   "title": "Court hears argument arising from man’s attempt to have Jewish services in his home",
-   "url": "https://www.scotusblog.com/2026/12/court-hears-argument-stemming-from-mans-attempt-to-have-jewish-services-in-his-home/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-10T23:06:43Z",
-   "feed": "scotusblog"
-  },
-  {
    "section": "privacy",
    "title": "Unanimous Supreme Court Adopts Broad Reading of VPPA “Consumer” in Salazar v. Paramount Global",
    "url": "https://www.insideprivacy.com/data-privacy/unanimous-supreme-court-adopts-broad-reading-of-vppa-consumer-in-salazar-v-paramount-global/",
@@ -256,14 +312,6 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-10T15:29:48Z",
    "feed": "sec-speech"
-  },
-  {
-   "section": "scotus",
-   "title": "Guiding the lower courts?",
-   "url": "https://www.scotusblog.com/2026/12/guiding-the-lower-courts/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-10T15:00:00Z",
-   "feed": "scotusblog"
   },
   {
    "section": "sec",
@@ -395,14 +443,6 @@
   },
   {
    "section": "sec",
-   "title": "Statement on Proposed Amendments to Broker-Dealer Financial Responsibility Rules as Applied to Crypto Assets",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-120826-statement-proposed-amendments-broker-dealer-financial-responsibility-rules-applied-crypto-assets",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-12-08T15:28:58Z",
-   "feed": "sec-speech"
-  },
-  {
-   "section": "sec",
    "title": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
    "source": "SEC Press Releases",
@@ -463,14 +503,6 @@
    "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
    "source": "SEC Press Releases",
    "date": "2026-12-04T13:55:00Z",
-   "feed": "sec-press"
-  },
-  {
-   "section": "sec",
-   "title": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
-   "source": "SEC Press Releases",
-   "date": "2026-12-04T11:47:02Z",
    "feed": "sec-press"
   },
   {
@@ -610,14 +642,6 @@
    "feed": "calprivacy"
   },
   {
-   "section": "privacy",
-   "title": "Pennsylvania Enacts Artificial Intelligence Deceptive Advertising Act",
-   "url": "https://www.insideprivacy.com/artificial-intelligence/pennsylvania-enacts-artificial-intelligence-deceptive-advertising-act/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-11-09T21:22:07Z",
-   "feed": "insideprivacy"
-  },
-  {
    "section": "regs",
    "title": "Amendments to the “Small Business” and “Small Organization” Definitions for Investment Companies and Investment Advisers for Purposes of the Regulatory Flexibility Act",
    "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22741/amendments-to-the-small-business-and-small-organization-definitions-for-investment-companies-and",
@@ -632,14 +656,6 @@
    "source": "Federal Register · Proposed Rule",
    "date": "2026-11-05",
    "feed": "fr-ftc"
-  },
-  {
-   "section": "privacy",
-   "title": "CPPA Proposes Amendments to Opt-Out Preference Signal Regulations",
-   "url": "https://www.insideprivacy.com/ccpa/cppa-proposes-amendments-to-opt-out-preference-signal-regulations/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-11-04T01:31:37Z",
-   "feed": "insideprivacy"
   },
   {
    "section": "regs",
@@ -829,7 +845,7 @@
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
   "gpo-laws": "ok (100)",
-  "gpo-bills": "ok (4)",
+  "gpo-bills": "ok (6)",
   "scotusblog": "ok (25)"
  }
 }
