@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-16T23:01:57Z",
+ "updated": "2026-12-16T23:03:25Z",
  "items": [
+  {
+   "section": "sec",
+   "title": "Preston Earl Byrd and Horizon Companies, LLC",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9tUkdWWGJNYnlCWWpLRXlLNGd5ZVowdUQzZzV5b0R1REVtUHRhQUJUUzBsVmN3V1RGNVlSdEZHbmRfckpEQnlSZkctbEVFaDNMam8xZVZubU5nZzJVRC0wdlBkM2pyRTg2RE1iTXBhWlh2N1ZnZENQMkpGZw?oc=5",
+   "date": "2026-12-16T21:51:34Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
   {
    "section": "sec",
    "title": "Statement on Onchain Lending Pools",
@@ -333,6 +342,15 @@
    "feed": "gpo-enrolled"
   },
   {
+   "section": "sec",
+   "title": "Goldco Direct LLC; Trevor Gerszt; Johnathan Douglas (“JD”) Koehler; Kenneth (“Sean”) Dozier; James Assalley",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1ZQUY4eU03dWFtZ3hoWHNoR2hLb0FySWZwU1ZUTDQ0ZzlYb2hIbE9PSnBEZFg1cFpqRTdxMzhveHp1UzlSZlM2SXVqSXpSd3hDSUNNZ2NWaEF4NDBhWUVheW13Z21OcTNoSGVUZ2ZFRXRRYjBvNVowUmV2TQ?oc=5",
+   "date": "2026-12-15T05:11:34Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
    "section": "regs",
    "title": "Implementation of the Executive Order Entitled “Zero-Based Regulatory Budgeting to Unleash American Energy”",
    "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25535/implementation-of-the-executive-order-entitled-zero-based-regulatory-budgeting-to-unleash-american",
@@ -363,6 +381,24 @@
    "source": "Federal Register · Rule",
    "date": "2026-12-15",
    "feed": "fr-cyber"
+  },
+  {
+   "section": "sec",
+   "title": "Vuk Vukovic",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9SWlZPM3Fxc1QtOFI5eVk1cUsza09lQXUtaUdGZEIwMDRzRmdvWV96MmZDTG4zdFpyWENQeXhVaTlZd21KNnduOGY4V0JKNDE0T2RtQ3QwUmRpcHdLbEl3MUU4MU5RLTZZT0Z1dDNLU3BIdVJlaGIzaThiMA?oc=5",
+   "date": "2026-12-14T18:38:11Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "Theodore P. Woo",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAxREE4cmU4aHdIVnVYQk1PZXVpX0FKVUVJQndCUnFjMEhvNnpncmhIcDg3RUtHNFhXb1ZfRGJVUGhXdmVSR3lqU0dzcWJidW1ESVZ3clI4M3ZVV0tlbUJhdDBNeGNJNXRDaDJHbkM2LVJ3c1NPci1WV0JOZw?oc=5",
+   "date": "2026-12-14T18:17:31Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
   },
   {
    "section": "sec",
@@ -582,12 +618,30 @@
    "feed": "sec-analysis"
   },
   {
+   "section": "sec",
+   "title": "Andrew Nemeth, An Tu Le, and Chan Nhan Le",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE43VWFiNkZLRHJORkNjNDN5dVlNY09fclBhb215OWU1VnBUcm94MG5DaDJuZHVQWlVrOVU1MmR5ZHJrVXQtLURGS0dHU0JNSXFEdFBnZG1sczZpLWVlaFNST0p6LWVKTXdHSGZOSXZjbURBNEtXbVVXd2dYSQ?oc=5",
+   "date": "2026-12-10T04:54:18Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
    "section": "regs",
    "title": "Transparency in Property Broker Transactions",
    "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
    "source": "Federal Register · Proposed Rule",
    "date": "2026-12-10",
    "feed": "fr-cyber"
+  },
+  {
+   "section": "sec",
+   "title": "Hector Ignacio Lopez Agudelo",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4xMzJGX2JXdjJtbFpBaHFfQmFxMlNLRVN5aC1IUTRQbHV5ZG5BbzctQVlVYWhVSUd2N0hDdVY4eFNvUVJlUE9pSGdONUZKcEZGYklFMUdVMWJTTEZQX0l5RFJuZDV1T0xLMVVfN2w3MzN4b3h6UVk0TjlLRQ?oc=5",
+   "date": "2026-12-09T22:47:06Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
   },
   {
    "section": "sec",
@@ -704,6 +758,42 @@
   },
   {
    "section": "sec",
+   "title": "Network 1 Financial Securities, Inc.; Adam T. Pasholk; Damon D. Testaverde",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0tc2Ewa3V6dXp3M3RPb0VYRlVFMUVISkpFcmRoQnd3eVU3OWppWXdiM3BvcFJTQWl5NWtCUG5ZQldMYXJHNUFrT2lFMmFHRDVUNWdJOHJHVXNOaEVOUzhhY2Q3dWpqWWlXQVVIbTR1NklCOFp1dnNjUkNzaw?oc=5",
+   "date": "2026-12-08T14:44:19Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "Ostin Technology Group Co., Ltd.; Lai Kui Sen",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBZZFJBdkk0Smo1d0xUNGJoYXBiT04yaDktOFlpS1ZvdVZJaDdzb1NTVzFUZ0tiNVUyQU5tazNlZi1OOWVlWkZIRGJOR19fVVdpTGtfZmh6TEplUHZUNGZMQmRRak1NVThVOFlQR1NnN0pvM0NUeThIWlNsSQ?oc=5",
+   "date": "2026-12-08T14:42:40Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "Man Cheung Miu; Mi Zhang; Shi Chen; Yijun Ding; Fulong He; Qinying Hu; Tsz Ying Kung; Chun Lau; Qing Liu; Dongmei Liu; Yuhan Liu; Hau Sze Mo; Huangyihui Shi; Alfred Lut Yiu Wong; Hu Xiaoyuan; Tsang Yung; Yusi Zheng",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9sVTdQZlFZS0JtLUZlNzd6Ny02UXF3bVFZcjZGVWYwNGhrSENaT0JoZFJTc21naUlPTFFHX243YmVybFROUXFlSWFQa1MzNGdaTGJXQ3pLbjJYd0ljanB1eEc4Z19Ea3M2ZWZTZVNYVGQ5R3UwWW8wX1llYw?oc=5",
+   "date": "2026-12-08T14:41:55Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "Boustead Securities, LLC and Daniel J. McClory",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1fS1JqTjZtWno5WlVRY0p6Ukx0WHNLMjB1SF9HMWtXWGhYNDBPZ1JleThPMFp5YjBSdUd6TFpsQUtxdlQxREx0Wkd0cVliUFoyQ1FkcWNUNDFMazVfY2Y4SVVyemIyeDBVYXYzTlpfSFNrZlpSS2pscmkyNA?oc=5",
+   "date": "2026-12-08T14:15:07Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
+   "section": "sec",
    "title": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
    "source": "SEC Press Releases",
@@ -759,6 +849,15 @@
    "feed": "sec-press"
   },
   {
+   "section": "sec",
+   "title": "Fawn Weaver; Keith Weaver; Michael Senzaki; Uncle Nearest, Inc.",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9rN19jc09fVlc3a1hHeHRrTW95MUYxbFpCbEpNTFJPektVWEU2c1o2ZUVqQjdlLW1OdHhURGlmWGg0OEN3MU1lZHNpcHFOS0dSbkdpdmtnSDhycmZUUWthclAtRENMMXNndkdRdGtOSll3STEtQmtjQzVnMA?oc=5",
+   "date": "2026-12-07T08:00:00Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
    "section": "privacy",
    "title": "AI and health care - clinic’s ambient audio recordings not discoverable",
    "url": "https://www.dataprotectionreport.com/2026/12/ai-and-health-care-clinics-ambient-audio-recordings-not-discoverable/",
@@ -767,12 +866,30 @@
    "feed": "dataprotection"
   },
   {
+   "section": "sec",
+   "title": "Nathan Fuller",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9zWVRvbEFRVHhPckRDRHRtRWFJMzB1ZS1MMFFsVnctd2p6Z05BdFBIbmlRV0JPWVVqUi1ZM3hlLXE1eklvV25tQll3c1lEUXJYY3hLZGNmWmNZcHhDQ3d4NjQ4SGUwMHUtSnpIeUtKb2FtZW51TURuTW1oZw?oc=5",
+   "date": "2026-12-04T20:18:46Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
    "section": "privacy",
    "title": "CalPrivacy Releases Notice of Proposed Regulatory Action for Opt-out Preference Signals (OOPS)",
    "url": "https://privacy.ca.gov/2026/12/calprivacy-releases-notice-of-proposed-regulatory-action-for-opt-out-preference-signals-oops/",
    "source": "CalPrivacy",
    "date": "2026-12-04T18:21:05Z",
    "feed": "calprivacy"
+  },
+  {
+   "section": "sec",
+   "title": "Freedom Holding Corp. and Timur Turlov",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5OWUpzekN3clpqRTh0eVNIeHh1WlU1d3FuUWVDSjR4MTJRM3pLOUt4MFg5M2N3V19UQnNNdTNmSm9OOVJWRDdtS1ZGaUI1LW11UURpY2I1RG82S2oxNjFJdTFmVXh0QmN6Nm9ZeHdYTTZkOUdFRGV6dUJQQQ?oc=5",
+   "date": "2026-12-04T13:43:31Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
   },
   {
    "section": "regs",
@@ -856,6 +973,24 @@
    "feed": "insideprivacy"
   },
   {
+   "section": "sec",
+   "title": "SEC Institutes Settled Order as to R.R. Donnelley for FCPA Violations in Brazil",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNczBtN3ZfYXFkell0dEk0RUstZVdsVHVtTXR0bjBPdFZyRG5zUFk5VzV0Unp5RGRHMGNXREN6bzZrS3pObjVtajJ6WXloeWo0TmVucjhTOXRsNDZKVFoxcUFCdGY3MU5LX2ZaVnM4ZUhOYnpRajhvOEVzOVdMak94OEVOWFpmM0FE?oc=5",
+   "date": "2026-12-03T08:00:00Z",
+   "source": "SEC Administrative Proceeding via Google News",
+   "feed": "sec-admin",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "Shravan Parsi and American Ventures, LLC",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9JWkFkclhzNDFPR2tILTRuMGUtd3FNTC1QZWpiSC1pbUFfdVNfU0xlQl9jX3A4bU5GOWFlRTVWSXJVcHA3QmxTOVJSSkVYU1lQbl9jQVZ4Skt2N3J3Qjd4VzVseGtMcjRkblR0Y25HaExMYXdpZHV4bEp1Yw?oc=5",
+   "date": "2026-12-02T17:58:10Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
    "section": "congress",
    "title": "Public Law 119 - 144 - Claiming Age Clarity Act",
    "url": "https://www.govinfo.gov/app/details/PLAW-119publ144",
@@ -886,6 +1021,15 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-11-25T17:33:12Z",
    "feed": "privacy-insider"
+  },
+  {
+   "section": "sec",
+   "title": "Michael P. Hanlon and J. Streicher Financial, LLC",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5CT0FrMTliQ08xLWhxcWRkX1QzcGwtcXladE5UZVNLMWh4c1VqMXNiNXI2TFBUaXdJbzNXVzUzMmN1VHFLZXQtZ1VjTjY2bXhhR3ptd0lOWjg4UXZFaWxlR2hGaVZORVFRdmVlMV9xT2hBR0VHVTh1RFF4NA?oc=5",
+   "date": "2026-11-25T16:11:43Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
   },
   {
    "section": "regs",
@@ -920,6 +1064,42 @@
    "feed": "fr-sec"
   },
   {
+   "section": "sec",
+   "title": "Backward Hat Capital Management LLC, TPC MC, LLC d/b/a Traders Point Capital, Phillip P. Williams, Devin A. Johnson, and Joseph Anderson",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9yU2RmWU9mdWhNbm5SU1BoY2ZreGlWdmh3clQxUVJjcTBOT0ZJQUFRYWZrb3pEZUZIQkpmU1h5X3RZeXUwWXQ2UkRRekFWeGhNSzdHLTFTMDExa0k1eXJ6VDZPR0JVdmg1WVNEb0dBb01QbmRtMlh0TXNYVQ?oc=5",
+   "date": "2026-11-23T16:54:44Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "Three Brothers Trading, LLC d/b/a Alternative Execution Group",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5meWFuR21qb0VJTWtDQmN6Ynk3TFBhT3p3LXpsM0dEeVB5Wm0xZnlLWFhUZEJsT0JudTNEU0o4YmJXUGZwaVVDaHh2Y2l6VHNxOUpqYW14cDZPQkZpcmNqX2lPRlBrcU4wNWp1MHA5Qk12WnJtbE9GNzA1OA?oc=5",
+   "date": "2026-11-23T16:49:24Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges Pharmaceutical Officer and His Two Family Members with Insider Trading",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZnhza2V3WDkycm9wRnhya20zZm9ZdkM1bFAtSThfNmRaUFhXTFNOeHgwNHhVMEhrei1ZQ1ZUSnpuNmc3RGlMYjE2aDh6dUJqY3lnTnFxOHZTd3VtOUdFTFRkOXEwSVNTX05WU1lRUU9qM2ZJRlVPbVpNRXNpMTBSeU1JRkxmOWVC?oc=5",
+   "date": "2026-11-23T08:00:00Z",
+   "source": "SEC Administrative Proceeding via Google News",
+   "feed": "sec-admin",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "SEC Institutes Settled Order Against Former CEO for False and Misleading Statements Surrounding Tech Company’s Merger with a Publicly Traded SPAC",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONDM4QXJ2N0FFMi14ZE5zWFN2bFN3dHhxamQ5Z3JtY1haWmJFajctcWc1Q3F2bjBwZTVsSE5JQlJ2UF9tNERnRGJIbXdCb1B0TzJ2QnJNYy01bXcwS19sb3JmcEhGZmJPZ0ZzZ24yMkNtY0djY3VmQUVMcmNCcGxDYnVKSXhBaVE?oc=5",
+   "date": "2026-11-23T08:00:00Z",
+   "source": "SEC Administrative Proceeding via Google News",
+   "feed": "sec-admin",
+   "indexed": true
+  },
+  {
    "section": "privacy",
    "title": "HHS Finalizes Changes to the HIPAA Privacy Rule",
    "url": "https://www.insideprivacy.com/health-privacy/hhs-finalizes-changes-to-the-hipaa-privacy-rule/",
@@ -937,6 +1117,15 @@
    "feed": "fr-ftc"
   },
   {
+   "section": "sec",
+   "title": "Advisor WeChat Capital, Tech Brokerage Asset Alliance Ltd., HB Wealth Advisors, IdeaCrypto Exchange LLC, Convergent Wealth Advisors Inc., RealSimple Crypto Exchange Inc., Associated Wealth Advisors Ltd., and Essential Crypto Exchange",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBjeFBYakJ5bGo1czZKeTJkSjNFYmtxSjYweXkzSlpvWG94QXZsa0tib0stNTBDdnFsalNscVVrMURpb1ltV1c5a012ZHBUdjRpdlFIOEJTZEh5cEJKM3ZvbHBnUkptZWtrd1N3SXVuRTYwejYzZ0QzRG11cw?oc=5",
+   "date": "2026-11-19T18:23:02Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
    "section": "privacy",
    "title": "CalPrivacy and Minnesota Attorney General Collaborate on Privacy Enforcement Against Powersports Leader Polaris",
    "url": "https://privacy.ca.gov/2026/11/calprivacy-and-minnesota-attorney-general-collaborate-on-privacy-enforcement-against-powersports-leader-polaris/",
@@ -944,6 +1133,15 @@
    "date": "2026-11-19T15:00:06Z",
    "feed": "calprivacy",
    "privacy": true
+  },
+  {
+   "section": "sec",
+   "title": "SEC Institutes Settled Order Against Houlihan Lokey Capital for Failing to Register as a Municipal Advisor",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbm1NM2pMTzE4a3JLdjFwOU5GNVljak81c2pBNU9OaEZTQnBqQzF3TkJ0Z1ZhZjNCY0daT1hyUkJoeGhFaU9ZRE1Cd0JlS0hFYk1SblhwZ3FHeTJFQzFUWXlsSk9uRjMyRE00OU5raEl4Si14WXBjOUxFS0NQamhZM3dEU1dPTE0t?oc=5",
+   "date": "2026-11-19T08:00:00Z",
+   "source": "SEC Administrative Proceeding via Google News",
+   "feed": "sec-admin",
+   "indexed": true
   },
   {
    "section": "regs",
@@ -1116,6 +1314,15 @@
    "feed": "fr-ftc"
   },
   {
+   "section": "sec",
+   "title": "Cheryl R. Kramer",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9HOTRMal9mNzlRV3dwUXhONDlvUHdCVUh3T1RRUXBuSEY3VzVTZW9MQTZZMTBFdTZ6aVVhRnN1emVxTUNCOGo1T0pLby0zcnBBaTd0eWU3dF9kNGRxdlBFUlpWdVdIa3pXN013YkJJeF9vZWh0SV80Y05sbw?oc=5",
+   "date": "2026-09-29T19:08:57Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
    "section": "regs",
    "title": "Rules of Practice",
    "url": "https://www.federalregister.gov/documents/2026/09/24/2026-19598/rules-of-practice",
@@ -1138,6 +1345,24 @@
    "source": "Federal Register (FTC) · Notice",
    "date": "2026-09-22",
    "feed": "fr-consent"
+  },
+  {
+   "section": "sec",
+   "title": "Michael T. Christensen",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1USXhkQjlkSUt0c0NIU2tMUjdsdEwzWWs3V3h3UTlGeURtd1pFeHA2eHdNeEJvSkk3cUN5d2R1bEhSUkVCSm5oM3FZbXVPQVpqT0NyUU1LNE1KdFB2d0dUODNuTkphTlhnMU1vWU03ZThoOFA1T0hTazdCRQ?oc=5",
+   "date": "2026-09-21T21:36:58Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "SEC Institutes Settled Order as to Investment Adviser and Its Principal for Breach of Fiduciary Duties",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOakZEX0pXZ00ySFY1Ui1JT252M202MWJKLUoyMHFJN1JwX1FKam9VV3pBVVRzazdxUHl1SlBmUzYtVHA5X3NHZV81dDJuVm1NM2JmbWZrakU5SmV6MWNKb0tMejZrcllELW13Q3FEOFdELVRlcDBwVUZqUS1rZkt4emQ0MkNuMnVt?oc=5",
+   "date": "2026-09-18T07:00:00Z",
+   "source": "SEC Administrative Proceeding via Google News",
+   "feed": "sec-admin",
+   "indexed": true
   },
   {
    "section": "regs",
@@ -1163,12 +1388,30 @@
    "source": "Federal Register · Proposed Rule",
    "date": "2026-09-15",
    "feed": "fr-ftc"
+  },
+  {
+   "section": "sec",
+   "title": "Institutional Shareholder Services, Inc.",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBQbDB3QVBiUm84UjN6VkZfa09WWWZJVTlvSUFVQW9SdE9JOFdVNS1sN3cxTFpHaXI4NzFPODdLZVB1eS04TkNTQW94NlR6RkVuVDRickhDMUNnM3JmUzNNSUx4bGxTQkdLUE94Z2sxdzd0aTBWZ0xJZjZ2Zw?oc=5",
+   "date": "2026-09-05T00:11:55Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
+  {
+   "section": "sec",
+   "title": "Waldon Fenster",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE01Z2R1Vk0yWkVTZjFTQVFSSnA0NDl6UVpqM0R3M1YxaXR3MWdyXzQzSUh4eTRVRkNReTUtZGtPZmdpUEs2QlNvVjNxSkNRTEFwSkwzYnlrTUJJd2k5WmM5Q3B0R0tNZTYtQVQ2MkZYdkZGRlduc1p4NElHRQ?oc=5",
+   "date": "2026-09-04T16:16:40Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
   }
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 0)",
-  "sec-admin": "error: HTTP 403 (kept 0)",
+  "sec-lit": "error: HTTP 403 (kept 0) (indexed 22)",
+  "sec-admin": "error: HTTP 403 (kept 0) (indexed 5)",
   "sec-susp": "error: HTTP 403 (kept 0)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (7)",
