@@ -718,7 +718,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 }
 
 .ui:not(.show) { visibility: hidden; }
-.pg, .st, .sources { overflow-wrap: anywhere; }
+.pg { overflow-wrap: anywhere; }
 .pg li.cont { list-style: none; }
 .pg .contact a { display: block; max-width: 100%; }
 @media (max-width: 360px), (max-height: 360px) {
@@ -729,30 +729,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .pg a:focus-visible, .paper :focus-visible, .lt-scroll:focus-visible { outline: 2px solid #681d17; outline-offset: -2px; }
 .sources, .p-body > [role=status] { margin: 0 0 12px; font-size: 16px; text-align: center; line-height: 1.5; }
 .sources a { color: #661c18; display: inline-block; }
-.p-tab { min-height: 36px; }
 @media (pointer: coarse) {
   .ui .cbtn { min-height: 42px; min-width: 44px; justify-content: center; }
   .pt #viewmodes .vm { min-height: 42px; }
 }
-@media (max-width: 760px), (max-height: 500px) {
-  .paperwrap { top: calc(50% + 24px); width: calc(100% - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
-  .paper { height: calc(100svh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
-  .p-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px; padding: 4px 0; }
-  .p-tab { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; font-size: clamp(14px, 3.9vw, 17px); white-space: normal; letter-spacing: .01em; line-height: 1.1; }
-  .mast-date { font-family: 'EB Garamond', Georgia, serif; font-size: 14px; letter-spacing: normal; }
-}
-@media (max-width: 620px) {
-  .p-cols { column-count: 1; }
-  .p-cols .st h3 { font-size: 19px; line-height: 1.23; }
-  .p-cols .st :is(.ss,.sk) { font-size: 14px; }
-}
 @media (max-height: 500px) {
   .paperwrap { top: calc(50% + 23px); }
   .paper { padding: 12px 16px; height: calc(100svh - 76px - env(safe-area-inset-bottom)); }
-  .mast-name, .mast-loc { display: none; }
-  .mast-date { display: flex; justify-content: space-between; padding: 2px; }
-  .p-tabs { grid-template-columns: repeat(6,minmax(0,1fr)); }
-  .p-tab { font-size: 14px; overflow-wrap: anywhere; }
   .book.single .pg { padding: 1em 1.5em 2em; }
   .book.single .pg.title .mono { display: none; }
   .book.single .pg .orgmark { height: 3.5em; }
@@ -2401,7 +2384,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   function fmtDay(iso) {
     var t = Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso + 'T12:00:00' : iso);
     if (isNaN(t)) { return ''; }
-    return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
   function byDate(list) {
     return list.slice().sort(function (a, b) { return (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0); });
@@ -2461,11 +2444,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var when = fmtDay(it.date), sec = SECLABEL[it.section] || '';
     if (/^gpo-/.test(it.feed)) when = 'Posted ' + when;
     if (/^error/.test((S.newsData.status || {})[it.feed])) when += ' · Saved copy';
-    if (['insideprivacy', 'dataprotection', 'scotusblog'].indexOf(it.feed) >= 0) sec += ' · Commentary';
+    var credit = it.source || '';
+    if (['insideprivacy', 'dataprotection', 'scotusblog'].indexOf(it.feed) >= 0) credit += ' · Commentary';
     return '<article class="st' + (lead ? ' lead' : '') + '" style="--i:' + (i || 0) + '">' +
       '<p class="sk">' + esc(sec) + (when ? ' &middot; ' + esc(when) : '') + '</p>' +
       '<h3><a href="' + escA(safeUrl(it.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a></h3>' +
-      '<p class="ss">' + esc(it.source || '') + '</p></article>';
+      '<p class="ss">' + esc(credit) + '</p></article>';
   }
 
   function emptyHtml(failed) {
@@ -2493,6 +2477,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var rest = list.slice(1);
     body.innerHTML = editionNote(data, tab) + '<div class="p-lead">' + storyHtml(list[0], true, 0) + '</div>' +
       (rest.length ? '<div class="p-cols">' + rest.map(function (it, n) { return storyHtml(it, false, n + 1); }).join('') + '</div>' : '');
+    var sources = $('.sources', body);
+    if (sources) body.appendChild(sources);
     if (S.scroller) { S.scroller.scrollTop = 0; }
   }
 
@@ -2507,7 +2493,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   }
 
   function buildPaper() {
-    var ds = 'Checking edition';
+    var ds = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     var pw = el('div', 'paperwrap');
     var paper = el('article', 'paper');
     paper.setAttribute('aria-label', 'The Willis Writ, Legal Wire');
@@ -2531,7 +2517,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var scroller = $('.p-scroll', paper); S.scroller = scroller;
     var pend = false, nameEl = $('.mast-name', paper), dateEl = $('.mast-date', paper);
     scroller.addEventListener('scroll', function () {
-      if (pend || reduce || H <= 500 || W <= 660) { return; }
+      if (pend || reduce) { return; }
       pend = true;
       requestAnimationFrame(function () {
         pend = false;
@@ -2589,9 +2575,11 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     loadNews().then(function (d) {
       if (S.paper !== paper) { return; }
       S.newsData = d;
-      dateEl.firstElementChild.textContent = d ? 'Checked ' + new Date(d.updated).toLocaleString('en-US', {
-        month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
-      }) : 'Edition unavailable';
+      if (d) {
+        var checked = new Date(d.updated);
+        dateEl.firstElementChild.textContent = checked.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        $('.p-foot', paper).textContent += ' Checked ' + checked.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) + '.';
+      } else dateEl.firstElementChild.textContent = 'Edition unavailable';
       renderPaperBody(cur);
       syncFlap(paper);
     });
