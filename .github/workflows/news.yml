@@ -3,6 +3,9 @@ name: Update Legal Wire
 on:
   schedule:
     - cron: '23 4,10,16,22 * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/fetch_news.py', '.github/workflows/news.yml']
   workflow_dispatch:
 
 permissions:
