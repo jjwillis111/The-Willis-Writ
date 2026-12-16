@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T23:03:25Z",
+ "updated": "2026-12-16T23:04:34Z",
  "items": [
   {
    "section": "sec",
@@ -33,6 +33,16 @@
    "source": "SCOTUSblog",
    "date": "2026-12-16T16:28:58Z",
    "feed": "scotusblog"
+  },
+  {
+   "section": "privacy",
+   "title": "FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children’s Privacy Law by Turning its Gemini Service on by Default for Children",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPV3VWb1U4NzZWZ3hDYnNhTEFmLXhlLUV5cVdmdTlzb0JDTHgyR1ZDRjRsemlNQlluZWVjTnQwWjlNZFFXbC02Nk5vOTJ2bUFKTFg5Y2xLQzFsV2YxelVBb3VCc0hjMnlHYlE2NS1ZMXVyTVJ6c2htc0FGeTIxckljNEh0M18zZkVYWWJYRk1ScFAzUWR3ZFRPdWRERHZoclJic3dRSU1NeUlxRVVhbzdYa2xEZmJUa2tFRmVqZ1ZZQjA2RlBpVmx6U0EtR1RCTTI1YlE2dV9Nd2FOSEJmem50aEdBTFlidlda?oc=5",
+   "date": "2026-12-16T15:46:56Z",
+   "source": "FTC via Google News",
+   "feed": "ftc-index",
+   "indexed": true,
+   "privacy": true
   },
   {
    "section": "scotus",
@@ -1179,6 +1189,16 @@
   },
   {
    "section": "privacy",
+   "title": "HHS Issues New Final Rule to Modernize the HIPAA Privacy Rule to Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOR0xvTHRFSWVOVmt5bnFzQ3ZMelJXSDBWaS1SWDU5bG1ac2pGUG1PLUQ4bUJWNzdaZlQ0NE5qUWxIY092dVU3RmU4cE9EREpBUERoMU44VDJQSVBRRlBNQlotOFJSQi03azIwX3dhM0dKMDFJd253QjUtLXJzdVhsdVBkeFY5UjY4VGZQVzZMUXF4UW0zUGdJZjh2VE5YaE9yanB1a0N5NmRkMm5DcGFGdGR1UVhQZVpod3cyY2lYWjFOT0lUeGNaUTQxdFE4Y0xFeEVUUnBSOHpUQnhZNDJtVHMtSXlWSXQ3eV9kZ2lPemRRbkd3M0E?oc=5",
+   "date": "2026-11-16T08:00:00Z",
+   "source": "HHS via Google News",
+   "feed": "hhs-index",
+   "indexed": true,
+   "privacy": true
+  },
+  {
+   "section": "privacy",
    "title": "CalPrivacy Releases Notice of Proposed Regulatory Action for Delete Request and Opt-out Platform Audits",
    "url": "https://privacy.ca.gov/2026/11/calprivacy-releases-notice-of-proposed-regulatory-action-for-delete-request-and-opt-out-platform-audits/",
    "source": "CalPrivacy",
@@ -1264,6 +1284,16 @@
    "source": "Data Protection Report",
    "date": "2026-10-09T14:19:54Z",
    "feed": "dataprotection"
+  },
+  {
+   "section": "privacy",
+   "title": "HHS’ Office for Civil Rights Settles HIPAA Privacy Rule Investigation with Dr. Linda L. Shen d/b/a Shen Smiles, P.C.",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOHhWdFZBaFFEdC1TbzJJOC1iZDlCUVBUSXJwc2NvdjU5RkRLSDktU0NhU1FkTVc0MDBvRmUzcnRHZVBiTzhkUFFXUW16V2xmRGl0em0wVFNSSGg1ZUdlSGo1cTljWXJJbkRPV0dWTXdvN2lHVWFnSVlRczJvMUdTTkxxTXo2MkxQRDQ0NHNVRnFtb0dXajZVaHFKRXJ6MHE2UmRPMXRPbnRFTnk5am9pSEdR?oc=5",
+   "date": "2026-10-08T07:00:00Z",
+   "source": "HHS via Google News",
+   "feed": "hhs-index",
+   "indexed": true,
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -1374,6 +1404,16 @@
   },
   {
    "section": "privacy",
+   "title": "HHS’ Office for Civil Rights Settles HIPAA Investigation of Ambry Genetics Phishing Attack Affecting 225,000 Individuals",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPcmRVNVBpdkkzMDRDR3BtZFgxV0hnWDV3cjk3bW9sQ0N4OUdUbWZ2dk9ncmF4M29OYUFUbVlSeTBJX1NyM2h3Y3B1eU1neWgyZUJscmZJdTFqMTRCRW53TXFhenZtakNyQ0FfTjdWVTJqQmhZa0JuUUZWSmgwMnpob1JyMm1zT0J1dzNkV2dnbWQ4LW1Ya1EzV3IzanM3THF1WXFnbGg3VmxrYWRlcTA5THM1M3BaSi12SGx1d2xJcFRoQ3J5QVJyN0VzNWxjQ1VFS2dMNkFiR0d6RHVpSGV2TA?oc=5",
+   "date": "2026-09-17T07:00:00Z",
+   "source": "HHS via Google News",
+   "feed": "hhs-index",
+   "indexed": true,
+   "privacy": true
+  },
+  {
+   "section": "privacy",
    "title": "Internet privacy updates: CalPrivacy fines data brokers, Colorado proposes new AI regulations",
    "url": "https://www.dataprotectionreport.com/2026/09/internet-privacy-updates-calprivacy-fines-data-brokers-colorado-proposes-new-ai-regulations/",
    "source": "Data Protection Report",
@@ -1406,18 +1446,30 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true
+  },
+  {
+   "section": "privacy",
+   "title": "HHS’ Office for Civil Rights Settles HIPAA Right of Access Investigation with Azul Vision, Inc.",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUlF0NndsTTl3cFV5TlpJYTFLOHpFQ0V3WEl0Q0F0R1dISkEyTy1qLUFUYU1LemFPakxhNFNuR0tSV3U2SzJVUmk0WXZHcE1Jb083OWJ5WGZMQzlNLWd6R2J3NFNrbUo2Sk5VRUJwZVE2MXU0eHduUUhWMWEwZDBFTFk5ZTFWMXZiZnVuN2t3amF3Zw?oc=5",
+   "date": "2026-08-27T07:00:00Z",
+   "source": "HHS via Google News",
+   "feed": "hhs-index",
+   "indexed": true,
+   "privacy": true
   }
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 0) (indexed 22)",
-  "sec-admin": "error: HTTP 403 (kept 0) (indexed 5)",
+  "sec-lit": "error: HTTP 403 (kept 22) (indexed 22)",
+  "sec-admin": "error: HTTP 403 (kept 5) (indexed 5)",
   "sec-susp": "error: HTTP 403 (kept 0)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (7)",
   "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
+  "ftc-index": "ok (1)",
+  "hhs-index": "ok (4)",
   "fr-consent": "ok (9)",
   "fr-cyber": "ok (12)",
   "fr-health": "ok (3)",
