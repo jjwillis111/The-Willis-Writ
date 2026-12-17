@@ -382,7 +382,7 @@ i { font-style: normal; display: block; }
   transition: transform 740ms ease-in, opacity 580ms ease; }
 .letterwrap.on { transform: translate(-50%, -50%) rotate(-.7deg) scale(1); opacity: 1;
   transition: transform 1520ms cubic-bezier(.32,.12,.18,1), opacity 920ms ease-in-out; }
-.lt-source { display: inline-block; padding: 8px 2px; color: #5a361d; font: 16px/1.3 'EB Garamond', Georgia, serif; text-underline-offset: 3px; }
+.lt-source { display: inline-block; padding: 8px 2px; color: #5a361d; font-family: inherit; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.3; text-underline-offset: 3px; }
 .lt-source:focus-visible { outline: 2px solid currentColor; }
 .letter-shadow { position: absolute; left: 2%; right: 2%; top: 4%; bottom: -1%; box-shadow: 0 34px 80px 8px rgba(0, 0, 0, .7); pointer-events: none; }
 .letter { position: relative; box-sizing: border-box; color: #2a1b10;
@@ -2490,7 +2490,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       return r.json();
     }).then(function (d) {
       if (!d || !Array.isArray(d.items) || !d.items.length || !isFinite(Date.parse(d.updated))) { throw new Error('bad data'); }
-      return d;
+      d.items = d.items.filter(function (it) {
+        return it && it.retrieved && it.feed && d.status && Object.prototype.hasOwnProperty.call(d.status, it.feed);
+      });
+      return d.items.length ? d : null;
     }).catch(function () { return null; });
     var t = new Promise(function (res) { setTimeout(function () { res(null); }, 5000); });
     return Promise.race([p, t]);
@@ -2512,37 +2515,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     return S.newsP;
   }
 
-  function editionNote(data, tab) {
-    var failed = Object.keys(data.status || {}).filter(function (k) {
-      if (!/^error/.test(data.status[k])) return false;
-      if (tab === 'all') return true;
-      if (tab === 'sec') return /^sec-/.test(k);
-      if (tab === 'congress') return /^gpo-/.test(k);
-      if (tab === 'scotus') return k === 'scotusblog';
-      if (tab === 'regs') return /^fr-/.test(k);
-      return !/^(sec-|scotusblog)/.test(k);
-    });
-    var sources = { 'sec-lit': 'litigation releases', 'sec-admin': 'administrative proceedings',
-      'sec-susp': 'trading suspensions', 'sec-analysis': 'Securities Docket', 'privacy-insider': 'Privacy Insider',
-      'ftc-index': 'FTC privacy announcements', 'hhs-index': 'HHS HIPAA announcements',
-      'fr-health': 'HIPAA rules', 'fr-coppa': 'COPPA actions', 'fr-data': 'data brokers',
-      'fr-consent': 'FTC consent notices', 'fr-cyber': 'cybersecurity rules', 'gpo-enrolled': 'enrolled bills',
-      'sec-press': 'SEC releases', 'sec-speech': 'SEC speeches', 'fr-sec': 'SEC rules',
-      'fr-ftc': 'FTC rules', 'fr-ftc-notices': 'FTC notices', 'fr-privacy': 'privacy rules',
-      'gpo-laws': 'public laws', 'gpo-bills': 'bill texts', scotusblog: 'SCOTUSblog',
-      insideprivacy: 'Inside Privacy', dataprotection: 'Data Protection Report', calprivacy: 'CalPrivacy' };
-    var backup = failed.filter(function (k) {
-      return /^sec-(lit|admin|susp)$/.test(k) && data.items.some(function (it) { return it.feed === k; });
-    });
-    failed = failed.filter(function (k) { return backup.indexOf(k) < 0; });
-    var stale = Date.now() - Date.parse(data.updated) > 24 * 3600000;
-    var msg = (stale ? 'Edition over 24 hours old. ' : '') +
-      (backup.length ? 'SEC feed interruption. Showing saved or indexed results for ' +
-        backup.map(function (k) { return sources[k]; }).join(' and ') + '. ' : '') +
-      (failed.length ? 'Updates unavailable for ' + failed.map(function (id) { return sources[id] || id; }).join(', ') + '.' : '');
-    if (tab === 'sec' && data.items.some(function (it) { return it.section === 'sec' && it.indexed; })) {
-      msg += ' Indexed dates may differ from release dates.';
-    }
+  function sectionLinks(tab) {
     var links = {
       sec: [['Litigation releases', 'https://www.sec.gov/enforcement-litigation/litigation-releases'],
             ['Administrative proceedings', 'https://www.sec.gov/enforcement-litigation/administrative-proceedings'],
@@ -2554,10 +2527,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
                 SOURCE_LINKS[1], ['DOJ Data Security Program', 'https://www.justice.gov/nsd/data-security']],
       regs: [SOURCE_LINKS[2]]
     }[tab];
-    return (msg ? '<p role="status">' + esc(msg) + '</p>' : '') +
-      (links ? '<div class="sources">Track at the source &middot; ' + links.map(function (l) {
+    return links ? '<div class="sources">Track at the source &middot; ' + links.map(function (l) {
         return '<a target="_blank" rel="noopener noreferrer" href="' + escA(l[1]) + '">' + esc(l[0]) + '</a>';
-      }).join(' &middot; ') + '</div>' : '');
+      }).join(' &middot; ') + '</div>' : '';
   }
 
   function storyHtml(it, lead, i) {
@@ -2619,7 +2591,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var index = filter || 0;
     if (groups && groups[index][1]) list = list.filter(groups[index][1]);
     var rest = list.slice(1);
-    body.innerHTML = (data ? editionNote(data, tab) : '') +
+    body.innerHTML = (data ? sectionLinks(tab) : '') +
       (list.length ? '<div class="p-lead">' + storyHtml(list[0], true, 0) + '</div>' +
       (rest.length ? '<div class="p-cols">' + rest.map(function (it, n) { return storyHtml(it, false, n + 1); }).join('') + '</div>' : '') :
       !data ? emptyHtml(true) : '<p class="p-load">No matching items in this edition. Check the source for the full record.</p>');
@@ -2809,7 +2781,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/199',
       text: ['Believing with you that religion is a matter which lies solely between man and his God, that he owes account to none other for his faith or his worship, that the legitimate powers of government reach actions only, and not opinions, I contemplate with sovereign reverence that act of the whole American people which declared that their legislature should "make no law respecting an establishment of religion, or prohibiting the free exercise thereof," thus building a wall of separation between Church and State.'] },
     { place: 'Washington', date: 'June 11, 1807', to: 'To John Norvell',
-      archive: 'Library of Congress', source: 'https://www.loc.gov/resource/mtj1.038_0592_0594/?sp=2&st=text',
+      archive: 'Library of Congress', source: 'https://tile.loc.gov/storage-services/service/mss/mtj/mtj1/038/038_0592_0594.pdf#page=2',
       text: ['I will add, that the man who never looks into a newspaper is better informed than he who reads them; inasmuch as he who knows nothing is nearer to truth than he whose mind is filled with falsehoods and errors.'] },
     { place: 'Monticello', date: 'August 13, 1813', to: 'To Isaac McPherson',
       archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/293',
@@ -2823,7 +2795,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     { place: 'Monticello', date: 'May 28, 1816', to: 'To John Taylor',
       archive: 'Library of Congress', source: 'https://tile.loc.gov/storage-services/service/mss/mtj/mtj1/049/049_0147_0148.pdf#page=5',
       text: ['I sincerely believe, with you, that banking establishments are more dangerous than standing armies; and that the principle of spending money to be paid by posterity, under the name of funding, is but swindling futurity on a large scale.'] },
-    { place: 'Monticello', date: 'July 12, 1816', to: 'To Samuel Kercheval (Henry Tompkinson)',
+    { place: 'Monticello', date: 'July 12, 1816', to: 'To Samuel Kercheval',
       archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/1384',
       text: ['I am certainly not an advocate for frequent and untried changes in laws and constitutions. ... But I know also, that laws and institutions must go hand in hand with the progress of the human mind. ... We might as well require a man to wear still the coat which fitted him when a boy, as civilized society to remain ever under the regimen of their barbarous ancestors.'] },
     { place: 'Monticello', date: 'August 1, 1816', to: 'To John Adams',
@@ -2836,7 +2808,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       archive: 'Founders Online transcript', source: 'https://redzone.labette.edu/ICS/icsfs/Jefferson_Letter_to_Jarvis_on_Judicial_Supremacy.pdf?target=6136e760-6bf5-4c7b-ad2a-ad71e56e50f8',
       text: ['... to consider the judges as the ultimate arbiters of all constitutional questions; a very dangerous doctrine indeed, and one which would place us under the despotism of an oligarchy. Our judges are as honest as other men, and not more so.'] },
     { place: 'Monticello', date: 'February 21, 1825', to: 'To Thomas Jefferson Smith',
-      archive: 'Library of Congress', source: 'https://www.loc.gov/item/mtjbib024892/',
+      archive: 'Monticello', source: 'https://www.monticello.org/encyclopedia/canons-conduct',
       text: ['A Decalogue of Canons for observation in practical life.', '1. Never put off till tomorrow what you can do to-day.', '2. Never trouble another for what you can do yourself.', '3. Never spend your money before you have it.', '. . .', '10. When angry, count ten, before you speak; if very angry, an hundred.'] },
     { place: 'Monticello', date: 'June 24, 1826', to: 'To Roger C. Weightman',
       archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/443',
@@ -2867,7 +2839,46 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       text: ['But every difference of opinion is not a difference of principle. We have called by different names brethren of the same principle. We are all Republicans, we are all Federalists.'] },
     { place: 'Monticello', date: 'September 28, 1820', to: 'To William Charles Jarvis',
       archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/382',
-      text: ['I know no safe depository of the ultimate powers of the society, but the people themselves: and if we think them not enlightened enough to exercise their control with a wholesome discretion, the remedy is, not to take it from them, but to inform their discretion by education.'] }
+      text: ['I know no safe depository of the ultimate powers of the society, but the people themselves: and if we think them not enlightened enough to exercise their control with a wholesome discretion, the remedy is, not to take it from them, but to inform their discretion by education.'] },
+    { place: 'Paris', date: 'August 10, 1787', to: 'To Peter Carr',
+      archive: 'Teaching American History', source: 'https://teachingamericanhistory.org/document/letter-to-peter-carr/',
+      text: ['Travelling. This makes men wiser, but less happy. When men of sober age travel, they gather knowledge, which they may apply usefully for their country, but they are subject ever after to recollections mixed with regret, their affections are weakened by being extended over more objects, and they learn new habits which cannot be gratified when they return home.'] },
+    { place: 'Paris', date: 'circa June 19, 1788', to: 'From Hints to Americans Travelling in Europe',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/1301',
+      text: ['When you are doubting whether a thing is worth the trouble of going to see, recollect that you will never again be so near it, that you may repent the not having seen it, but can never repent having seen it.'] },
+    { place: 'Paris', date: 'August 10, 1787', to: 'To Peter Carr',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/1916',
+      text: ['Be good, be learned, and be industrious, and you will not want the aid of travelling to render you precious to your country, dear to your friends, happy within yourself.'] },
+    { place: '', date: '1782', to: 'From Notes on the State of Virginia, Query XIII',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2544',
+      text: ['The time to guard against corruption and tyranny, is before they shall have gotten hold on us. It is better to keep the wolf out of the fold, than to trust to drawing his teeth and talons after he shall have entered.'] },
+    { place: 'Monticello', date: 'December 27, 1796', to: 'To Edward Rutledge',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2543',
+      text: ['I love to see honest men and honorable men at the helm, men who will not bend their politics to their purses, nor pursue measures by which they may profit, and then profit by their measures.'] },
+    { place: 'Washington', date: 'March 23, 1801', to: 'To Moses Robinson',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2542',
+      text: ['I sincerely wish with you we could see our government so secured as to depend less on the character of the person in whose hands it is trusted. Bad men will sometimes get in, and with such an immense patronage, may make great progress in corrupting the public mind and principles.'] },
+    { place: 'Monticello', date: 'July 12, 1816', to: 'To Samuel Kercheval',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2484',
+      text: ['I have not been in the habit of mysterious reserve on any subject, nor of buttoning up my opinions within my own doublet. On the contrary, while in public service especially, I have thought the public entitled to frankness, and intimately to know whom they employed.'] },
+    { place: 'Monticello', date: 'January 1, 1814', to: 'To Thomas Leiper',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2482',
+      text: ['I cannot act as if all men were unfaithful because some are so; nor believe that all will betray me, because some do. I had rather be the victim of occasional infidelities, than relinquish my general confidence in the honesty of man.'] },
+    { place: 'Monticello', date: 'April 8, 1816', to: 'To John Adams',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2473',
+      text: ['I regret that distance separates us so widely. An hour of conversation would be worth a volume of letters. But we must take things as they come.'] },
+    { place: 'Monticello', date: 'May 19, 1816', to: 'To George Logan',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2472',
+      text: ['I might have manifested my dissatisfaction by a silent reserve of all answer: but this would have offered a blank, which might have been filled up by erroneous imputations of sentiment. I prefer candid and open expression.'] },
+    { place: '', date: 'circa 1805 to 1810', to: 'To Cornelia J. Randolph, from A Dozen Canons of Conduct in Life',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/216',
+      text: ['How much pain have cost us the evils which have never happened.'] },
+    { place: 'Monticello', date: 'March 12, 1815', to: 'To Louis H. Girardin',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2458',
+      text: ['What institution is insusceptible of abuse in wicked hands?'] },
+    { place: 'Monticello', date: 'November 23, 1821', to: 'To Nathaniel Macon',
+      archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/2475',
+      text: ['A line from my good old friends is like balm to my soul.'] }
   ];
   var jbag = [], jlast = -1;
   function nextQuote() {

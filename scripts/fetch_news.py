@@ -266,16 +266,33 @@ class ReleaseTable(HTMLParser):
 
 
 def fetch_sec(feed):
-    sleep(1)
-    try:
-        table = ReleaseTable(feed)
-        table.feed(get(feed['url']).decode('utf-8'))
-        if table.items:
-            return table.items
-    except (OSError, ValueError):
-        pass
-    sleep(1)
-    return parse_rss(get(feed['url'] + '/rss'), feed)
+    # Prefer the machine-readable feed. Log both routes independently so a
+    # blocked request can be distinguished from a change in table markup.
+    for route in ('rss', 'table'):
+        sleep(1)
+        try:
+            if route == 'rss':
+                data = get(feed['url'] + '/rss')
+                try:
+                    rows = parse_rss(data, feed)
+                except ET.ParseError:
+                    # Some SEC titles contain literal ampersands in company names.
+                    fixed = re.sub(rb'&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)', b'&amp;', data)
+                    rows = parse_rss(fixed, feed)
+            else:
+                table = ReleaseTable(feed)
+                table.feed(get(feed['url']).decode('utf-8'))
+                rows = table.items
+            rows = [row for row in rows if row['date'] and
+                    urllib.parse.urlsplit(row['url']).hostname in ('sec.gov', 'www.sec.gov')]
+            if not rows:
+                raise ValueError('No dated SEC releases')
+            print(feed['id'], 'using SEC', route)
+            return rows
+        except (OSError, ValueError, ET.ParseError) as exc:
+            print(feed['id'], route, str(exc)[:120])
+            if route == 'table':
+                raise
 
 
 def newsroom():
@@ -333,7 +350,8 @@ def cutoff():
 
 
 def main():
-    old = load_old()
+    # Only reuse results stamped by a successful automated retrieval.
+    old = [i for i in load_old() if i.get('retrieved')]
     today = datetime.now(timezone.utc).date().isoformat()
     items, status = [], {}
     for feed in FEEDS:
@@ -352,6 +370,8 @@ def main():
             if not got and not (feed.get('require') or feed['id'] in ('fr-cyber', 'fr-consent') or
                                 (feed['section'] == 'privacy' and feed['kind'] == 'fr')):
                 raise ValueError('No usable dated stories')
+            for item in got:
+                item['retrieved'] = today
             # Short feeds roll over between runs. Preserve recent matches, but
             # never report them as new results or overwrite an updated story.
             if feed.get('require'):
@@ -378,6 +398,7 @@ def main():
             print('SEC newsroom additions or confirmations:', len(updates))
             for entry in updates:
                 entry['newsroom'] = True
+                entry['retrieved'] = today
             previous = {entry['url']: entry for entry in items}
             for entry in updates:
                 if entry['url'] in previous:
@@ -400,6 +421,8 @@ def main():
             # docket date. Merge with recent cached copies on subsequent runs.
             existing = {identity(i) for i in items if i['feed'] == key and not i.get('indexed')}
             indexed = [i for i in indexed if identity(i) not in existing]
+            for item in indexed:
+                item['retrieved'] = today
             items = indexed + items
             status[key] += ' (indexed %d)' % len(indexed)
             print(key, status[key])
