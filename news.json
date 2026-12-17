@@ -1,6 +1,56 @@
 {
- "updated": "2026-12-16T23:05:21Z",
+ "updated": "2026-12-17T02:30:46Z",
  "items": [
+  {
+   "section": "privacy",
+   "title": "Surveillance Pricing Toolkit: Staying Ahead of the Curve",
+   "url": "https://www.insideprivacy.com/surveillance/surveillance-pricing-toolkit-staying-ahead-of-the-curve/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-17T01:43:08Z",
+   "feed": "insideprivacy",
+   "privacy": true
+  },
+  {
+   "section": "congress",
+   "title": "S. 2126 (ENR) - An Act To designate the Federal Office Building located at 308 W. 21st Street in Cheyenne, Wyoming, as the \"Louisa Swain Federal Office Building\", and for other purposes.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-117s2126enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-17T00:57:00Z",
+   "feed": "gpo-enrolled"
+  },
+  {
+   "section": "congress",
+   "title": "S. 233 (ENR) - Donna M. Doss Memorial Act of 2021",
+   "url": "https://www.govinfo.gov/app/details/BILLS-117s233enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-17T00:57:00Z",
+   "feed": "gpo-enrolled"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 118 - 7 - Changing Age-Determined Eligibility To Student Incentive Payments Act\" or the \"CADETS Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-118publ7",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-17T00:57:00Z",
+   "feed": "gpo-laws"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 118 - 1 - Joint resolution disapproving the action of the District of Columbia Council in approving the Revised Criminal Code Act of 2022.",
+   "url": "https://www.govinfo.gov/app/details/PLAW-118publ1",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-17T00:57:00Z",
+   "feed": "gpo-laws"
+  },
+  {
+   "section": "sec",
+   "title": "CryptoFX: Ismael Zarco Sanchez et al.",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1fNEZPZHNIZlc4WXJ5aXZkU0RZX1NNTDA0REhwbjRnOVBubHR2VEFOaHV1VjE0VVdPVDNkMkdaVjJROG1aNGZCYW1hcURBamZkRXowdnNTT3ZDNjd0cUZ1cTJXLXVZQ0xrVVFXWFJ0anVkbGJaNUxxT09oNA?oc=5",
+   "date": "2026-12-16T23:21:46Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true
+  },
   {
    "section": "sec",
    "title": "Preston Earl Byrd and Horizon Companies, LLC",
@@ -337,22 +387,6 @@
    "section": "congress",
    "title": "H.R. 226 (ENR) - Eastern Band of Cherokee Historic Lands Reacquisition Act",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr226enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-15T06:51:00Z",
-   "feed": "gpo-enrolled"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 7618 (ENR) - American Battlefield Protection Program Amendments Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr7618enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-15T06:51:00Z",
-   "feed": "gpo-enrolled"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 9489 (ENR) - GRACE for Military Survivors Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr9489enr",
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-15T06:51:00Z",
    "feed": "gpo-enrolled"
@@ -950,22 +984,6 @@
    "indexed": true
   },
   {
-   "section": "congress",
-   "title": "Public Law 119 - 144 - Claiming Age Clarity Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ144",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-01T18:53:00Z",
-   "feed": "gpo-laws"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 145 - Criminal History Access Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ145",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-01T14:54:00Z",
-   "feed": "gpo-laws"
-  },
-  {
    "section": "privacy",
    "title": "Ransomware Group n0n Claims it Hit Financial Industry with AI Agents",
    "url": "https://www.dataprivacyandsecurityinsider.com/2026/11/ransomware-group-n0n-claims-it-hit-financial-industry-with-ai-agents/",
@@ -1125,15 +1143,6 @@
    "source": "Federal Register (HHS) · Rule",
    "date": "2026-11-19",
    "feed": "fr-health",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "The EU Digital Fairness Act Proposal: European Commission Proposes Major Update of EU Consumer Law",
-   "url": "https://www.insideprivacy.com/consumer-protection/the-eu-digital-fairness-act-proposal-european-commission-proposes-major-update-of-eu-consumer-law/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-11-18T10:04:30Z",
-   "feed": "insideprivacy",
    "privacy": true
   },
   {
@@ -1440,7 +1449,7 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 22) (indexed 22)",
+  "sec-lit": "error: HTTP 403 (kept 22) (indexed 23)",
   "sec-admin": "error: HTTP 403 (kept 5) (indexed 5)",
   "sec-susp": "error: HTTP 403 (kept 0)",
   "sec-speech": "ok (25)",
@@ -1460,8 +1469,8 @@
   "calprivacy": "ok (10)",
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
-  "gpo-enrolled": "ok (100)",
-  "gpo-laws": "ok (100)",
+  "gpo-enrolled": "ok (99)",
+  "gpo-laws": "ok (99)",
   "gpo-bills": "ok (8)",
   "scotusblog": "ok (25)"
  }
