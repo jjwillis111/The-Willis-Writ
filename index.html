@@ -43,7 +43,9 @@ i { font-style: normal; display: block; }
 #viewport { position: fixed; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
 #room { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background: #070504; }
 
-@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+/* Keep the room entrance independent of the header's exit on an early click. */
+#room { opacity: 0; transition: opacity 180ms ease; }
+#room.ready { opacity: 1; }
 
 #bgblur {
   display: block; position: absolute; left: -8%; top: -8%; right: -8%; bottom: -8%;
@@ -55,7 +57,7 @@ i { font-style: normal; display: block; }
   position: absolute; left: 0; top: 0; overflow: visible;
   background-position: 0 0; background-size: 100% 100%; background-repeat: no-repeat;
   transition: transform 1100ms cubic-bezier(.6, .02, .2, 1), filter 1100ms ease;
-  will-change: transform; animation: fadein 1400ms ease backwards;
+  will-change: transform;
 }
 .pt #world {
   -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%), linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
@@ -98,7 +100,7 @@ i { font-style: normal; display: block; }
 .hot-book { position: absolute; z-index: 3; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 3px; }
 .hot-book:focus-visible { outline: 2px solid #e4cd92; outline-offset: 3px; }
 
-#hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 5; pointer-events: none; transition: opacity 700ms ease; animation: fadein 1800ms ease backwards; }
+#hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 5; pointer-events: none; transition: opacity 700ms ease; }
 .opening #hud { opacity: 0; }
 #hud > * { pointer-events: auto; }
 #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12vw; max-height: 150px; pointer-events: none;
@@ -175,9 +177,6 @@ i { font-style: normal; display: block; }
   #fly .sp { filter: none; box-shadow: 0 12px 24px rgba(0, 0, 0, .5); }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   #viewport { width: 100%; height: 100%; height: 100svh; bottom: auto; contain: layout paint; }
-  #world, #hud { animation: none; }
-  #room { opacity: 0; transition: opacity 180ms ease; }
-  #room.ready { opacity: 1; }
   #bgblur, .pt #bgblur { display: none; }
   .pt #world { transition: transform 950ms ease, opacity 700ms ease; }
   .pt #world.pushed { transform: scale(1.06); opacity: .42; filter: none; }
@@ -439,8 +438,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 /* leaves nobody can see right now (see showLeaves in app.js) */
 .leaf.far, .base.far { visibility: hidden; }
 
-/* The page block and the back cover are already in place at landing.
-   The front cover reveals them as it swings away from the spine. */
+/* The WebP has transparent corners and gaps at the spine. Reveal only
+   the part behind the swinging cover, in both directions. */
+.book.closed > :is(.bd, .stk, .base, .leaf:not(.cover)) { visibility: hidden; }
 .leaf:not(.cover) .face.front, .base .face { clip-path: inset(2px 2px 2px 0); }
 .book.single .leaf:not(.cover) .face.front, .book.single .base .face { clip-path: inset(2px); }
 .leaf:not(.cover) .face.back { clip-path: inset(2px 0 2px 2px); }
@@ -738,10 +738,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   .pg h3::after { margin: .35em 0 .55em; }
 }
 .pg a:focus-visible, .paper :focus-visible, .lt-scroll:focus-visible { outline: 2px solid #681d17; outline-offset: -2px; }
-.sources, .p-body > [role=status] { margin: 0 0 12px; font-size: 16px; text-align: center; line-height: 1.5; }
+.p-body > [role=status] { margin: 0 0 12px; font-size: 16px; text-align: center; line-height: 1.5; }
 .p-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 14px; margin: -6px 0 10px; }
 .p-filters button { min-height: 38px; font-size: 16px; }
-.sources a { color: #661c18; display: inline-block; }
 @media (pointer: coarse) {
   .ui .cbtn { min-height: 42px; min-width: 44px; justify-content: center; }
   .pt #viewmodes .vm { min-height: 42px; }
@@ -1357,7 +1356,6 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var d = coverDims();
     var sp = el('div', 'sp cv shade' + (lit ? ' lit' : ''), coverInner(v));
     sp.style.backgroundImage = coverImg(v);
-    sp.style.backgroundColor = THEMES[v.id] || '#5b2229';
     sp.style.width = d.P + 'px'; sp.style.height = d.Hh + 'px';
     sp.style.fontSize = bookFs(d.pageWidth) + 'px';
     fly.appendChild(sp);
@@ -2050,8 +2048,6 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
     var cover = mkLeaf('cover');
     var cf = el('div', 'face front cv', coverInner(v)); cf.style.backgroundImage = coverImg(v);
-    // The cover artwork has a translucent spine. Block the white sheet below it.
-    cf.style.backgroundColor = color;
     var cb = el('div', 'face back sheet l');
     if (d) fillFace(cb, pages[0], 0); else cb.className += ' blank';
     cover.appendChild(cf); cover.appendChild(cb);
@@ -2130,6 +2126,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       l.style.zIndex = fl ? i : leaves.length - i;
     });
     book.classList.toggle('open', S.spread > 0);
+    book.classList.toggle('closed', !S.spread);
     S.queued = null;
     if (instant) wrap.classList.add('landed');
     void book.offsetWidth;
@@ -2227,7 +2224,24 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       var bk = S.book;
       setTimeout(function () {
         if (S.book !== bk) return;
-        bk.style.transitionDuration = (dur * K) + 'ms';
+        // Clip the stationary layers while the front is near the spine.
+        // Start the reveal under the cover so the moving edge never leaves a gap.
+        var ms = dur * K, opening = target > 0;
+        bk.classList.remove('closed');
+        if (bk.animate && !reduce) {
+          var frames = [];
+          for (var i = 0; i <= 32; i++) {
+            var t = i / 32, angle = leafCurve(t);
+            if (!opening) angle = 1 - angle;
+            var inset = Math.max(0, 1 - 2 * angle);
+            var clip = inset ? 'inset(-80px 0 -80px ' + (100 * inset) + '%)' : 'inset(-80px)';
+            frames.push({ offset: t, clipPath: clip });
+          }
+          $$('.bd.br, .base:not(.far), .leaf:not(.cover):not(.far):not(.flipped)', bk).forEach(function (layer) {
+            layer.animate(frames, { duration: ms, easing: 'linear', fill: opening ? 'none' : 'forwards' });
+          });
+        }
+        bk.style.transitionDuration = ms + 'ms';
         bk.style.transitionTimingFunction = LEAF_EASE;
         $$('.bd.bl', bk).forEach(function (x) { trackBoard(x, target > 0, dur * K); });
         bk.classList.toggle('open', target > 0);
@@ -2236,6 +2250,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var turningBook = S.book;
     function completeTurn() {
       if (S.book !== turningBook) return;
+      if (!target) turningBook.classList.add('closed');
       S.turning = false;
       if (S.book === turningBook && turningBook) { showLeaves(S.spread - 3, S.spread + 2); }
       if (done) done();
@@ -2275,7 +2290,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   function setStacks() {
     if (!S.stkL) return;
-    var s = S.spread, T = S.stkT, wl = 0, wr = T + 2, p;
+    var s = S.spread, T = S.stkT, wl = 0, wr = 0, p;
     if (s >= 1) {
       p = (s - 1) / Math.max(1, S.total - 1);
       if (S.dual) { wl = T * p + 2; wr = T * (1 - p) + 2; } else { wr = T * (1 - p) + 2; }
@@ -2365,8 +2380,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   function openVol(id, btn) {
     if (S.open || S.busy) return;
-    revealRoom();
     var v = BY[id]; if (!v) return;
+    // Preserve the actual hover lift, even partway through its transition.
+    var startRect = v.hs && v.hs.getBoundingClientRect();
+    revealRoom();
     S.busy = true; S.open = true; S.id = id; S.btn = btn; S.closeAfterTurn = false; S.modePending = null; S.queued = null; S.next = null;
     $$('.hs.hov').forEach(function (h) { h.classList.remove('hov'); });
     ui.title.textContent = v.label;
@@ -2391,11 +2408,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         if (openingBook !== cancel || S.book) return;
         try { prepBook(v); } catch (e) { PRE = null; }
       });
-      var from = shelfRect(v);
+      var slotRect = shelfRect(v);
+      var from = { cx: startRect.left + startRect.width / 2, cy: startRect.top + startRect.height / 2,
+        w: startRect.width, h: startRect.height };
       sp = makeSprite(v, from, false);
       S.sp = sp;
       v.slot.classList.add('on'); v.hs.style.visibility = 'hidden';
-      var lifted = { cx: from.cx, cy: from.cy - 14, w: from.w, h: from.h };
+      var lifted = { cx: slotRect.cx, cy: slotRect.cy - 14, w: slotRect.w, h: slotRect.h };
       var lift = anim(sp, [{ transform: tf(from, dm, 0, 1) }, { transform: tf(lifted, dm, -1.5, 1.07) }], 380, 'cubic-bezier(.2,.8,.2,1)');
       afterFlight(lift, 380, function () {
         if (openingBook !== cancel) return;
@@ -2515,23 +2534,6 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     return S.newsP;
   }
 
-  function sectionLinks(tab) {
-    var links = {
-      sec: [['Litigation releases', 'https://www.sec.gov/enforcement-litigation/litigation-releases'],
-            ['Administrative proceedings', 'https://www.sec.gov/enforcement-litigation/administrative-proceedings'],
-            ['Trading suspensions', 'https://www.sec.gov/enforcement-litigation/trading-suspensions']],
-      scotus: [SOURCE_LINKS[4], ['Court orders', 'https://www.supremecourt.gov/orders/ordersofthecourt.aspx']],
-      congress: [SOURCE_LINKS[3], ['Enacted laws', 'https://www.govinfo.gov/app/collection/PLAW']],
-      privacy: [['State privacy bills (NCSL)', 'https://www.ncsl.org/technology-and-communication/consumer-privacy-legislation-database'],
-                ['State privacy tracker (IAPP)', 'https://www.iapp.org/resources/article/us-state-privacy-legislation-tracker'],
-                SOURCE_LINKS[1], ['DOJ Data Security Program', 'https://www.justice.gov/nsd/data-security']],
-      regs: [SOURCE_LINKS[2]]
-    }[tab];
-    return links ? '<div class="sources">Track at the source &middot; ' + links.map(function (l) {
-        return '<a target="_blank" rel="noopener noreferrer" href="' + escA(l[1]) + '">' + esc(l[0]) + '</a>';
-      }).join(' &middot; ') + '</div>' : '';
-  }
-
   function storyHtml(it, lead, i) {
     var when = fmtDay(it.date), sec = SECLABEL[it.section] || '';
     if (/^gpo-/.test(it.feed)) when = 'Posted ' + when;
@@ -2591,10 +2593,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var index = filter || 0;
     if (groups && groups[index][1]) list = list.filter(groups[index][1]);
     var rest = list.slice(1);
-    body.innerHTML = (data ? sectionLinks(tab) : '') +
-      (list.length ? '<div class="p-lead">' + storyHtml(list[0], true, 0) + '</div>' +
+    body.innerHTML = (list.length ? '<div class="p-lead">' + storyHtml(list[0], true, 0) + '</div>' +
       (rest.length ? '<div class="p-cols">' + rest.map(function (it, n) { return storyHtml(it, false, n + 1); }).join('') + '</div>' : '') :
-      !data ? emptyHtml(true) : '<p class="p-load">No matching items in this edition. Check the source for the full record.</p>');
+      !data ? emptyHtml(true) : '<p class="p-load">No matching items in this edition.</p>');
     if (groups && data) {
       var row = el('div', 'p-filters');
       row.setAttribute('role', 'group');
