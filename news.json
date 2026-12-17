@@ -1,6 +1,152 @@
 {
- "updated": "2026-12-17T11:00:48Z",
+ "updated": "2026-12-17T20:37:52Z",
  "items": [
+  {
+   "section": "privacy",
+   "title": "The EU Digital Omnibus: Key Issues to Watch in 2027",
+   "url": "https://www.insideprivacy.com/artificial-intelligence/the-eu-digital-omnibus-key-issues-to-watch-in-2027/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-17T18:30:01Z",
+   "feed": "insideprivacy",
+   "retrieved": "2026-12-17",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "Threat Actors Wreaking Havoc on Organizations with ARTEX",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/threat-actors-wreaking-havoc-on-organizations-with-artex/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-17T17:34:24Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-17",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "Late Packages and Missing Stars: The FTC’s Complaint Against SHEIN",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/late-packages-and-missing-stars-the-ftcs-complaint-against-shein/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-17T17:34:22Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-17",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "California Narrows Website Tracking Lawsuits, but Consent Still Matters",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/california-narrows-website-tracking-lawsuits-but-consent-still-matters/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-17T17:34:20Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-17",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "When Clients’ AI Use Creates More Work Instead of Less",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/when-clients-ai-use-creates-more-work-instead-of-less/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-17T17:34:18Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-17",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "The EU AI Act: Transparency Requirements for Companies Using AI",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/the-eu-ai-act-transparency-requirements-for-companies-using-ai/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-17T17:34:16Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-17",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "Privacy Tip #520 - Google to Pay $1B for Alleged Violations of COPPA",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/privacy-tip-520-google-to-pay-1b-for-alleged-violations-of-coppa/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-17T17:34:14Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-17",
+   "privacy": true
+  },
+  {
+   "section": "sec",
+   "title": "Michael Senzaki",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB4a2s0dmdibFR4SVdnRTV4ZllISFdtSnlialhtTVA5VXhXSVkwaFhCejZXRjVFdEh0aFdubF8ydmViMkxYUU5QWWVFUWxka24tY1plVkxxWFI1WjIyTVJEaVp5RnlGSWkzaDBkdFJTSEszLXBlbGdIaWxWTQ?oc=5",
+   "date": "2026-12-17T16:41:38Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true,
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "sec",
+   "title": "Hans K. Hernandez",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBqOXBLUWotVFJwcW9nZWhMaG9yaFdTSjdvRnZMa0k5OFphVE5RZXNNY3YtVE5ZZ3o0b0RxQzhXV0RzWlU1Um8wT2JhZkFWOXhKNnVKN28tTE9WQi1acTkwWTdodHJBU0xCTnNIb0JNX2o4SHFSTVZIS1NDRQ?oc=5",
+   "date": "2026-12-17T16:22:12Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true,
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "sec",
+   "title": "Saumil Thakkar, Poorvesh Thakkar, PASMAA GP Investment Fund Manager, LLC, and Perfect Group Holdings, LLC",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9jeEpDV2pucEozLS1rWXA3cFhaMVBERE9WUFhmY251TlZxeTltRnpzcEVScDE3dEtGa3RkTzBDNHVCNzRRcE4yOTlySTByQ2g1MGRPbDZBaXdDSkt0Rmdtd3dtY0ZXcFpQRzlqY1VzRlJvanR0ZG1qQmljOA?oc=5",
+   "date": "2026-12-17T16:14:03Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true,
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "sec",
+   "title": "RAM Global Enterprises, LLC, Ronald I. Gross, William G. Hicks, Esq. and John A. Antonio",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5JNEttRmRyXzZOWmVaSU9xVzZsemFpUXVLTW9Iakh0V0VwWDUzdmFpSTdlUXVnUHI2MkV3em4ySmdGcjc1UmxUTmdfdTliRzZ3Wmo3UUJDMjJTQ2lrZVFMbHlwRTZBZlRyUVBYR1hfSWtwXzlpQkg3VG1ETQ?oc=5",
+   "date": "2026-12-17T16:06:53Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true,
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "scotus",
+   "title": "Who writes the Supreme Court's unsigned emergency orders?",
+   "url": "https://www.scotusblog.com/2026/12/who-writes-the-supreme-courts-unsigned-emergency-orders/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-17T15:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "scotus",
+   "title": "Trump administration stumbles over basic questions at third-country removal oral argument",
+   "url": "https://www.scotusblog.com/2026/12/trump-administration-stumbles-over-basic-questions-at-third-country-removal-oral-argument/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-17T14:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "scotus",
+   "title": "Court adds major cases to oral argument docket",
+   "url": "https://www.scotusblog.com/2026/12/court-adds-major-cases-to-oral-argument-docket/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-17T14:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "sec",
+   "title": "RTW Settles SEC Charges Over Masimo Stake Reporting",
+   "url": "https://securitiesdocket.com/rtw-settles-sec-charges-over-masimo-stake-reporting/",
+   "source": "Securities Docket",
+   "date": "2026-12-17T12:00:00Z",
+   "feed": "sec-analysis",
+   "retrieved": "2026-12-17"
+  },
   {
    "section": "congress",
    "title": "H.R. 9327 (ENR) - Providing Emotional Assistance with Relief and Love Act",
@@ -225,7 +371,7 @@
   },
   {
    "section": "scotus",
-   "title": "Supreme Court to decide constitutionality of large-capacity magazine bans",
+   "title": "Justices to decide constitutionality of large-capacity magazine bans",
    "url": "https://www.scotusblog.com/2026/12/supreme-court-to-decide-constitutionality-of-large-capacity-magazines/",
    "source": "SCOTUSblog",
    "date": "2026-12-16T17:17:44Z",
@@ -450,15 +596,6 @@
    "retrieved": "2026-12-17"
   },
   {
-   "section": "scotus",
-   "title": "Supreme Court won’t enter Ten Commandments battle",
-   "url": "https://www.scotusblog.com/2026/12/supreme-court-wont-enter-ten-commandments-battle/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-15T14:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-17"
-  },
-  {
    "section": "privacy",
    "title": "CalPrivacy Continues Trend of Strong Enforcement Against Data Brokers",
    "url": "https://privacy.ca.gov/2026/12/calprivacy-continues-trend-of-strong-enforcement-against-data-brokers/",
@@ -548,15 +685,6 @@
    "retrieved": "2026-12-17"
   },
   {
-   "section": "scotus",
-   "title": "Court declines to hear cases on Ten Commandments in public schools",
-   "url": "https://www.scotusblog.com/2026/12/court-declines-to-hear-cases-on-ten-commandments-in-public-schools/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-14T16:17:38Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-17"
-  },
-  {
    "section": "sec",
    "title": "Statement at the Open Commission Meeting on the Public Company Accounting Oversight Board 2027 Budget and Accounting Support Fee",
    "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-statement-ocm-121426",
@@ -581,15 +709,6 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-14T15:26:48Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-17"
-  },
-  {
-   "section": "scotus",
-   "title": "The reporter, the Black Panthers, and press freedom: A Q&A with Lee Levine on his book about Earl Caldwell",
-   "url": "https://www.scotusblog.com/2026/12/the-reporter-the-black-panthers-and-press-freedom-a-qa-with-lee-levine-on-his-book-about-earl-ca/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-14T15:00:00Z",
-   "feed": "scotusblog",
    "retrieved": "2026-12-17"
   },
   {
@@ -1085,15 +1204,6 @@
    "retrieved": "2026-12-17"
   },
   {
-   "section": "sec",
-   "title": "SEC Charges Whiskey Company Uncle Nearest Founders Over Inflated Revenue",
-   "url": "https://securitiesdocket.com/sec-charges-whiskey-company-uncle-nearest-founders-over-inflated-revenue/",
-   "source": "Securities Docket",
-   "date": "2026-12-08T12:00:00Z",
-   "feed": "sec-analysis",
-   "retrieved": "2026-12-17"
-  },
-  {
    "section": "privacy",
    "title": "Policies are not enough: Recent NYDFS $4.75 M and $2M fines",
    "url": "https://www.dataprotectionreport.com/2026/12/policies-are-not-enough-recent-nydfs-4-75-m-and-2m-fines/",
@@ -1202,16 +1312,6 @@
    "cached": true
   },
   {
-   "section": "sec",
-   "title": "Alexander Mashinsky",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26700",
-   "source": "SEC Litigation Release",
-   "date": "2026-12-04T18:21:24Z",
-   "feed": "sec-lit",
-   "retrieved": "2026-12-17",
-   "cached": true
-  },
-  {
    "section": "privacy",
    "title": "CalPrivacy Releases Notice of Proposed Regulatory Action for Opt-out Preference Signals (OOPS)",
    "url": "https://privacy.ca.gov/2026/12/calprivacy-releases-notice-of-proposed-regulatory-action-for-opt-out-preference-signals-oops/",
@@ -1220,16 +1320,6 @@
    "feed": "calprivacy",
    "retrieved": "2026-12-17",
    "privacy": true
-  },
-  {
-   "section": "sec",
-   "title": "Freedom Holding Corp. and Timur Turlov",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26699",
-   "source": "SEC Litigation Release",
-   "date": "2026-12-04T13:30:34Z",
-   "feed": "sec-lit",
-   "retrieved": "2026-12-17",
-   "cached": true
   },
   {
    "section": "sec",
@@ -1302,46 +1392,6 @@
   },
   {
    "section": "privacy",
-   "title": "NetChoice Asks Eleventh Circuit to Keep Georgia’s Social Media Age-Verification Law on Hold",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/netchoice-asks-eleventh-circuit-to-keep-georgias-social-media-age-verification-law-on-hold/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-03T13:53:02Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-17",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "PowerSchool Breach Puts Subcontractor Security in Focus",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/powerschool-breach-puts-subcontractor-security-in-focus/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-03T13:47:59Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-17",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Canada Confirms Attacks Using Agentic AI Agents",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/canada-confirms-attacks-using-agentic-ai-agents/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-03T13:44:30Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-17",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Privacy Tip #519 - When AI Agents Talk Behind Your Back",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/privacy-tip-519-when-ai-agents-talk-behind-your-back/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-03T13:39:15Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-17",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
    "title": "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority",
    "url": "https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/",
    "source": "Inside Privacy (Covington)",
@@ -1367,26 +1417,6 @@
    "date": "2026-12-03",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17",
-   "cached": true
-  },
-  {
-   "section": "sec",
-   "title": "Shravan Parsi and American Ventures, LLC",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26698",
-   "source": "SEC Litigation Release",
-   "date": "2026-12-02T17:52:27Z",
-   "feed": "sec-lit",
-   "retrieved": "2026-12-17",
-   "cached": true
-  },
-  {
-   "section": "sec",
-   "title": "Albert Vagnozzi, Alec Vagnozzi, and Michael Tierney",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26697",
-   "source": "SEC Litigation Release",
-   "date": "2026-12-02T16:32:37Z",
-   "feed": "sec-lit",
    "retrieved": "2026-12-17",
    "cached": true
   },
@@ -1442,26 +1472,6 @@
   },
   {
    "section": "privacy",
-   "title": "Ransomware Group n0n Claims it Hit Financial Industry with AI Agents",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/11/ransomware-group-n0n-claims-it-hit-financial-industry-with-ai-agents/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-11-25T17:33:17Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-17",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "The Doctor Is In … and So Is the AI",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/11/the-doctor-is-in-and-so-is-the-ai/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-11-25T17:33:12Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-17",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
    "title": "CalPrivacy Executive Director to Depart in December 2026",
    "url": "https://privacy.ca.gov/2026/11/calprivacy-executive-director-to-depart-in-december-2026/",
    "source": "CalPrivacy",
@@ -1499,16 +1509,6 @@
    "feed": "fr-cyber",
    "privacy": true,
    "retrieved": "2026-12-17"
-  },
-  {
-   "section": "privacy",
-   "title": "HHS Finalizes Changes to the HIPAA Privacy Rule",
-   "url": "https://www.insideprivacy.com/health-privacy/hhs-finalizes-changes-to-the-hipaa-privacy-rule/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-11-20T02:04:50Z",
-   "feed": "insideprivacy",
-   "retrieved": "2026-12-17",
-   "privacy": true
   },
   {
    "section": "regs",
@@ -1817,7 +1817,7 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24) (indexed 8)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 12)",
   "sec-admin": "error: HTTP 403 (kept 24) (indexed 5)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
