@@ -63,6 +63,10 @@ i { font-style: normal; display: block; }
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 #world.pushed { transform: scale(1.5); filter: blur(7px) brightness(.42); }
+/* Keep the large photo on one composited layer during the paper entrance. */
+#viewport:not(.pt) #world.reading-paper { transition: transform 900ms cubic-bezier(.4,0,.2,1), opacity 850ms ease; }
+#viewport:not(.pt) #world.reading-paper.pushed { transform: scale(1.15); opacity: .34; filter: none; }
+.paperwrap, .letterwrap { will-change: transform, opacity; }
 .pt #world.pushed { transform: scale(1.25); filter: blur(6px) brightness(.4); }
 
 /* the real cover art, used on the shelf, in flight, and on the opened book */
@@ -198,20 +202,20 @@ i { font-style: normal; display: block; }
 .hot-globe::after { content: ""; position: absolute; left: 0; right: 0; top: 5%; bottom: 15%; border-radius: 50%; pointer-events: none; opacity: 0;
   border: 1px solid rgba(240, 208, 140, .7); animation: globepulse 4.8s ease-out 2.4s infinite; }
 .hot-globe:hover::before, .hot-globe:focus-visible::before, .hot-globe.hov::before, .hot-globe.flare::before { opacity: 1; }
-.hot-globe.flare::before { animation: globeflare 520ms ease-out; }
+.hot-globe.flare::before { animation: globeflare 520ms ease-out both; }
 .opening .hot-globe::after { animation: none; opacity: 0; }
 @keyframes globepulse { 0% { opacity: 0; transform: scale(.97); } 18% { opacity: .75; } 100% { opacity: 0; transform: scale(1.12); } }
-@keyframes globeflare { 0% { opacity: 0; transform: scale(.9); } 40% { opacity: 1; } 100% { opacity: 1; transform: scale(1.3); } }
+@keyframes globeflare { 0% { opacity: 0; transform: scale(.9); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.3); } }
 @media (prefers-reduced-motion: reduce) { .hot-globe::after { animation: none; } .hot-globe.flare::before { animation: none; } }
 
-.globe-cap, .bust-cap { position: absolute; z-index: 3; transform: translate(-50%, -22%); pointer-events: none; white-space: nowrap;
-  padding: .2em .95em .3em; border: 1px solid rgba(58, 36, 8, .75); border-radius: 2px;
+.globe-cap, .bust-cap { position: absolute; z-index: 3; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
+  text-align: center; padding: .36em .95em .14em; border: 1px solid rgba(58, 36, 8, .75); border-radius: 2px;
   font: normal 400 clamp(11px, 1.02vw, 17px)/1.15 'JSL Ancient', 'EB Garamond', Georgia, serif; color: #2a1a06; letter-spacing: .02em;
   background: linear-gradient(180deg, #ecd69a, #b98f45 55%, #dcc07e);
   box-shadow: inset 0 1px 0 rgba(255, 240, 196, .65), 0 2px 6px rgba(0, 0, 0, .65); transition: filter 300ms ease; }
 .hot-globe:hover + .globe-cap, .hot-globe:focus-visible + .globe-cap, .hot-globe.hov + .globe-cap,
 .hot-bust:hover + .bust-cap, .hot-bust:focus-visible + .bust-cap, .hot-bust.hov + .bust-cap { filter: brightness(1.14); }
-.pt .globe-cap, .pt .bust-cap { transform: translate(-50%, -85%); font-size: 11px; padding: .15em .7em .25em; }
+.pt .globe-cap, .pt .bust-cap { transform: translate(-50%, -85%); font-size: 11px; padding: .31em .7em .09em; }
 
 /* ==========================================================================
    Legal Wire broadsheet
@@ -371,7 +375,7 @@ i { font-style: normal; display: block; }
 .hot-bust::before { content: ""; position: absolute; left: -14%; right: -14%; top: -8%; bottom: 2%; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 320ms ease;
   background: radial-gradient(circle at 50% 45%, rgba(255, 222, 150, .40), rgba(255, 196, 110, .15) 52%, rgba(255, 190, 100, 0) 72%); mix-blend-mode: screen; }
 .hot-bust:hover::before, .hot-bust:focus-visible::before, .hot-bust.hov::before, .hot-bust.flare::before { opacity: 1; }
-.hot-bust.flare::before { animation: globeflare 520ms ease-out; }
+.hot-bust.flare::before { animation: globeflare 520ms ease-out both; }
 
 .letterwrap { position: absolute; left: 50%; top: calc(50% + 14px); width: min(780px, calc(100vw - 28px)); pointer-events: auto;
   transform: translate(-50%, calc(-50% + 42px)) rotate(-3.5deg) scale(.94); opacity: 0;
@@ -458,7 +462,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .pg .orgmark img[src$="bcbs-kansas.png"] { width: 13.4em; height: auto; max-width: 96%; }
 
 /* Desk nameplate: a crisp brass plaque laid over the one in the photograph, in the site's own type */
-.desk-plate { position: absolute; z-index: 3; pointer-events: none; box-sizing: border-box; padding: .22em .62em .62em; border-radius: 3px;
+.desk-plate { position: absolute; z-index: 3; pointer-events: none; box-sizing: border-box; padding: .15em .62em .42em; border-radius: 3px;
   background: linear-gradient(180deg, #1c1510, #0b0806); box-shadow: 0 1px 0 rgba(255, 220, 160, .12) inset, 0 .5em .7em rgba(0, 0, 0, .5); }
 .dp-face { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; white-space: nowrap; color: #2a1a06;
   border-radius: 1px; background: linear-gradient(180deg, #e2c985 0, #c9a55c 42%, #b78f45 58%, #d6b872 100%);
@@ -466,10 +470,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .dp-face::before, .dp-face::after { content: ""; position: absolute; top: 50%; width: .42em; height: .42em; margin-top: -.21em; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #f6e2aa, #8a6428 70%); box-shadow: 0 .06em .08em rgba(40, 24, 4, .6); }
 .dp-face::before { left: 4%; } .dp-face::after { right: 4%; }
-.dp-face b { display: block; font: normal 400 1.3em/1.05 'JSL Ancient', 'EB Garamond', Georgia, serif; letter-spacing: .01em; text-shadow: 0 1px 0 rgba(255, 238, 190, .55); }
+.dp-face b { position: relative; top: .11em; display: block; font: normal 400 1.3em/1.05 'JSL Ancient', 'EB Garamond', Georgia, serif; letter-spacing: .01em; text-shadow: 0 1px 0 rgba(255, 238, 190, .55); }
 .dp-face i { display: block; margin-top: .12em; font: italic 400 .8em/1.1 'EB Garamond', 'Times New Roman', Georgia, serif; letter-spacing: .02em; color: #3b2709; }
 /* on a phone the plate is small and its second line must still be 11px, so the frame and line spacing tighten */
-.pt .desk-plate { padding: 2px 8px 4px; }
+.pt .desk-plate { padding: 2px 8px 4px; min-height: 37px; min-width: 158px; left: 50% !important; transform: translateX(-50%); }
 .pt .dp-face b { font-size: 1.02em; line-height: 1; }
 .pt .dp-face i { margin-top: .04em; line-height: 1.05; }
 
@@ -1199,14 +1203,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       var g = p.globe;
       pos(S.globe, g);
       S.cap.style.left = ((g[0] + g[2] / 2) / IW * 100) + '%';
-      S.cap.style.top = ((g[1] + g[3]) / IH * 100) + '%';
+      S.cap.style.top = ((key === "l" ? p.rect.about[1] - 14 : g[1] + g[3]) / IH * 100) + '%';
     }
     if (S.desk && p.desk) pos(S.desk, p.desk);
     if (S.bust && p.bust) {
       var bb = p.bust;
       pos(S.bust, bb);
       S.bcap.style.left = ((bb[0] + bb[2] / 2) / IW * 100) + '%';
-      S.bcap.style.top = ((bb[1] + bb[3]) / IH * 100) + '%';
+      S.bcap.style.top = ((key === "l" ? p.rect.about[1] - 14 : bb[1] + bb[3]) / IH * 100) + '%';
     }
   }
   function btnFor(id) { var v = BY[id]; return v ? (v.hot || v.nav) : null; }
@@ -2371,6 +2375,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     viewport.classList.add('opening');
 
     var dm = coverDims(), L = landRect(), sp = null, tLand, isNews = (id === 'news'), isLetter = (id === 'jefferson');
+    if (isNews || isLetter) world.classList.add('reading-paper');
     if (isNews) {
       loadNews();
       if (doc.fonts) doc.fonts.load('700 42px "Old Standard TT"').catch(function () {});
@@ -2526,20 +2531,17 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       'fr-ftc': 'FTC rules', 'fr-ftc-notices': 'FTC notices', 'fr-privacy': 'privacy rules',
       'gpo-laws': 'public laws', 'gpo-bills': 'bill texts', scotusblog: 'SCOTUSblog',
       insideprivacy: 'Inside Privacy', dataprotection: 'Data Protection Report', calprivacy: 'CalPrivacy' };
-    if (['sec-lit','sec-admin','sec-susp'].every(function (k) { return failed.indexOf(k) >= 0; })) {
-      failed = failed.filter(function (k) { return !/^sec-(lit|admin|susp)$/.test(k); });
-      failed.push('direct SEC enforcement feeds');
-    }
+    var backup = failed.filter(function (k) {
+      return /^sec-(lit|admin|susp)$/.test(k) && data.items.some(function (it) { return it.feed === k; });
+    });
+    failed = failed.filter(function (k) { return backup.indexOf(k) < 0; });
     var stale = Date.now() - Date.parse(data.updated) > 24 * 3600000;
     var msg = (stale ? 'Edition over 24 hours old. ' : '') +
-      (failed.length ? 'Incomplete coverage. Unavailable feeds: ' + failed.map(function (id) { return sources[id] || id; }).join(', ') + '.' : '');
+      (backup.length ? 'SEC feed interruption. Showing saved or indexed results for ' +
+        backup.map(function (k) { return sources[k]; }).join(' and ') + '. ' : '') +
+      (failed.length ? 'Updates unavailable for ' + failed.map(function (id) { return sources[id] || id; }).join(', ') + '.' : '');
     if (tab === 'sec' && data.items.some(function (it) { return it.section === 'sec' && it.indexed; })) {
       msg += ' Indexed dates may differ from release dates.';
-    }
-    if (failed.length === 1 && failed[0] === 'direct SEC enforcement feeds') {
-      msg = (stale ? 'Edition over 24 hours old. ' : '') +
-        (tab === 'sec' ? 'SEC feeds unavailable. Indexed coverage is partial. Check release dates at the source.' :
-          'SEC enforcement coverage is partial.');
     }
     var links = {
       sec: [['Litigation releases', 'https://www.sec.gov/enforcement-litigation/litigation-releases'],
@@ -3026,6 +3028,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var b = S.btn, nxt = S.next;
     S.open = false; S.busy = false; S.turning = false; S.leaves = []; S.book = null; S.wrap = null; S.dirty = false; S.sp = null;
     S.vol = S.pw = S.paper = S.scroller = S.flapFronts = null;
+    world.classList.remove('reading-paper');
     if (S.globe) { S.globe.classList.remove('flare', 'hov'); }
     if (S.bust) { S.bust.classList.remove('flare', 'hov'); }
     viewport.classList.remove('opening');
