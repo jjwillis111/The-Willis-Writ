@@ -68,6 +68,10 @@ i { font-style: normal; display: block; }
 /* Keep the large photo on one composited layer during the paper entrance. */
 #viewport:not(.pt) #world.reading-paper { transition: transform 900ms cubic-bezier(.4,0,.2,1), opacity 850ms ease; }
 #viewport:not(.pt) #world.reading-paper.pushed { transform: scale(1.15); opacity: .34; filter: none; }
+/* Fade to the library backdrop while the page comes forward. */
+@media (min-width: 760px) {
+  #viewport:not(.pt) #world.reading-letter.pushed { transform: none; opacity: 0; }
+}
 .paperwrap, .letterwrap { will-change: transform, opacity; }
 .pt #world.pushed { transform: scale(1.15); opacity: .4; }
 
@@ -380,13 +384,18 @@ i { font-style: normal; display: block; }
 .letterwrap { position: absolute; left: 50%; top: calc(50% + 14px); width: min(780px, calc(100vw - 28px)); pointer-events: auto;
   transform: translate(-50%, calc(-50% + 42px)) rotate(-3.5deg) scale(.94); opacity: 0;
   transition: transform 740ms ease-in, opacity 580ms ease; }
+.letterwrap.preparing { opacity: .001; transition: none; }
 .letterwrap.on { transform: translate(-50%, -50%) rotate(-.7deg) scale(1); opacity: 1;
-  transition: transform 1520ms cubic-bezier(.32,.12,.18,1), opacity 920ms ease-in-out; }
+  transition: transform 1520ms cubic-bezier(.3,.16,.25,1), opacity 920ms cubic-bezier(.25,.1,.35,1); }
 .lt-source { display: inline-block; padding: 8px 2px; color: #5a361d; font-family: inherit; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.3; text-underline-offset: 3px; }
 .lt-source:focus-visible { outline: 2px solid currentColor; }
 .letter-shadow { position: absolute; left: 2%; right: 2%; top: 4%; bottom: -1%; box-shadow: 0 34px 80px 8px rgba(0, 0, 0, .7); pointer-events: none; }
 .letter { position: relative; box-sizing: border-box; color: #2a1b10;
   padding: clamp(26px, 5.2vw, 64px) clamp(24px, 5.6vw, 72px) clamp(22px, 4vw, 48px);
+  isolation: isolate; }
+/* The deckled edge belongs to the stationary sheet, outside the scrolling
+   text and signature. Keep the texture out of their repaint area. */
+.letter::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-color: #e9dcb8;
   background-image:
     radial-gradient(ellipse at 12% 18%, rgba(150, 100, 40, .20), rgba(150, 100, 40, 0) 38%),
@@ -547,6 +556,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .leaf > .face { transition: opacity var(--edge-time, 0ms) step-end; }
 .leaf:not(.flipped) > .back, .leaf.flipped > .front { opacity: 0; }
 .base { z-index: 0; }
+.hinge-lining { position: absolute; inset: 0 auto 0 0; width: 8%; pointer-events: none;
+  background: linear-gradient(to right, #21190f 74%, transparent); opacity: 0; }
 
 /* paper */
 .sheet { background-color: #efe9d9; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.55 .9' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .12  0 0 0 .20 0'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>"), linear-gradient(180deg, #f3eee0, #ebe4d0); }
@@ -2135,6 +2146,11 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
     wrap.appendChild(book); mount.appendChild(wrap);
 
+    // The raised bands in the WebP leave small transparent gaps. Back
+    // only the hinge on the first sheet, including single-spread volumes.
+    var lining = el('div', 'hinge-lining');
+    lining.setAttribute('aria-hidden', 'true');
+    $('.sheet.r', leaves[1] || base).appendChild(lining);
     S.stkL = kl; S.stkR = kr; S.stkT = clamp(P * 0.02, 5, 9);
     S.dual = d; S.leaves = leaves; S.book = book; S.wrap = wrap; S.hotL = hl; S.hotR = hr;
     S.total = d ? n / 2 : n;
@@ -2254,6 +2270,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         bk.classList.remove('closed');
         var first = S.leaves[1] || S.base;
         if (bk.animate && !reduce) {
+          // Keep the paper dark at the hinge until the cover is nearly edge-on.
+          $('.hinge-lining', first).animate(opening ? [{opacity:1}, {opacity:0}] : [{opacity:0}, {opacity:1}],
+            { duration: ms * .07, delay: ms * (opening ? CROSS - .09 : CROSS + .02),
+              fill: opening ? 'backwards' : 'forwards' });
           [$('.bd.br', bk), first].forEach(function (layer) {
             layer.animate(opening ? [{opacity:0}, {opacity:1}] : [{opacity:1}, {opacity:0}],
               { duration: ms * .18, delay: ms * (opening ? .04 : .72), fill: opening ? 'backwards' : 'forwards' });
@@ -2443,16 +2463,24 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       });
     } else {
       if (isNews && S.globe) { S.globe.classList.add('flare'); }
-      if (isLetter && S.bust) { S.bust.classList.add('flare'); }
+      if (isLetter) {
+        if (S.bust) S.bust.classList.add('flare');
+        // Paint the paper during the glow, before the library starts moving.
+        world.classList.add('reading-letter');
+        var letter = buildLetter();
+        letter.classList.add('preparing');
+        stage.classList.add('on');
+        stage.setAttribute('aria-hidden', 'false');
+      }
       later(isNews ? 420 : (isLetter ? 300 : 60), function () { world.classList.add('pushed'); });
-      tLand = isNews ? 1150 : (isLetter ? 900 : 800);
+      tLand = isNews ? 1150 : (isLetter ? 580 : 800);
     }
 
     if (!sp) later(tLand, land);
     function land() {
       if (sp && openingBook !== cancel) return;
       if (isNews) { openPaper(v); return; }
-      if (isLetter) { openLetter(v); return; }
+      if (isLetter) { openLetter(v, letter); return; }
       buildBook(v, 0, !!sp);
       stage.classList.add('on', 'dimmed');
       stage.setAttribute('aria-hidden', 'false');
@@ -2977,7 +3005,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     lt.setAttribute('aria-label', 'A passage from Thomas Jefferson');
     var n = 0, i;
     q.text.forEach(function (p) { n += p.split(/\s+/).length; });
-    var start = 1170, per = Math.min(120, 5600 / Math.max(1, n)), k = 0;
+    var start = 320, per = Math.min(120, 5600 / Math.max(1, n)), k = 0;
     var body = q.text.map(function (p) {
       return '<p>' + p.split(/\s+/).map(function (w) {
         var d = Math.round((start + k * per) * K); k += 1;
@@ -3008,14 +3036,15 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     return lw;
   }
 
-  function openLetter(v) {
+  function openLetter(v, lw) {
     S.vol = v; S.spread = 0; S.total = 0; S.leaves = []; S.book = null; S.wrap = null;
-    var lw = buildLetter();
-    stage.classList.add('on', 'dimmed');
-    stage.setAttribute('aria-hidden', 'false');
-    requestAnimationFrame(function () { requestAnimationFrame(function () {
-      if (S.pw === lw && !lw.classList.contains('closing')) lw.classList.add('on', 'writing');
-    }); });
+    stage.classList.add('dimmed');
+    lw.classList.remove('preparing');
+    lw.classList.add('on');
+    // Start the word and pen timelines once the background has settled.
+    later(850, function () {
+      if (S.pw === lw && !lw.classList.contains('closing')) lw.classList.add('writing');
+    });
     later(700, function () {
       S.busy = false;
       ui.top.classList.add('show');
@@ -3058,7 +3087,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var b = S.btn, nxt = S.next;
     S.open = false; S.busy = false; S.turning = false; S.leaves = []; S.book = null; S.wrap = null; S.dirty = false; S.sp = null;
     S.vol = S.pw = S.paper = S.scroller = S.flapFronts = null;
-    world.classList.remove('reading-paper');
+    world.classList.remove('reading-paper', 'reading-letter');
     if (S.globe) { S.globe.classList.remove('flare', 'hov'); }
     if (S.bust) { S.bust.classList.remove('flare', 'hov'); }
     viewport.classList.remove('opening');
