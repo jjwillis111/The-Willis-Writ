@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T06:38:01Z",
+ "updated": "2026-12-17T06:40:12Z",
  "items": [
   {
    "section": "congress",
@@ -171,7 +171,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-16T21:35:24Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -180,7 +181,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-16T21:34:07Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -317,7 +319,8 @@
    "date": "2026-12-16",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -326,7 +329,8 @@
    "date": "2026-12-16",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "regs",
@@ -441,7 +445,8 @@
    "source": "SEC Trading Suspension",
    "date": "2026-12-15T00:37:22Z",
    "feed": "sec-susp",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -450,7 +455,8 @@
    "date": "2026-12-15",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -459,7 +465,8 @@
    "date": "2026-12-15",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -468,7 +475,8 @@
    "date": "2026-12-15",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -477,7 +485,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-14T23:07:48Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -486,7 +495,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-14T18:27:17Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -495,7 +505,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-14T18:10:13Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -585,7 +596,8 @@
    "date": "2026-12-14",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -594,7 +606,8 @@
    "date": "2026-12-14",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -603,7 +616,8 @@
    "date": "2026-12-14",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "regs",
@@ -685,7 +699,8 @@
    "date": "2026-12-11",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -713,7 +728,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-10T19:21:57Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -777,7 +793,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-09T22:45:14Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -786,7 +803,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-09T22:38:53Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -849,7 +867,8 @@
    "date": "2026-12-09",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -858,7 +877,8 @@
    "date": "2026-12-09",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "regs",
@@ -877,7 +897,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-08T21:31:04Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -951,7 +972,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-08T13:13:10Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -960,7 +982,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-08T13:03:01Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -969,7 +992,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-08T12:56:55Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -978,7 +1002,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-08T12:52:04Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -987,7 +1012,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-08T12:47:39Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -996,7 +1022,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-08T12:34:27Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1005,7 +1032,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-08T12:28:28Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1014,7 +1042,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-08T12:17:34Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1051,7 +1080,8 @@
    "date": "2026-12-08",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1060,7 +1090,8 @@
    "date": "2026-12-08",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1069,7 +1100,8 @@
    "date": "2026-12-08",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1078,7 +1110,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-07T19:25:14Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1115,7 +1148,8 @@
    "date": "2026-12-07",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1124,7 +1158,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-04T20:04:11Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1133,7 +1168,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-04T19:41:44Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1142,7 +1178,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-04T18:21:24Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -1161,7 +1198,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-04T13:30:34Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1170,7 +1208,8 @@
    "date": "2026-12-04",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1179,7 +1218,8 @@
    "date": "2026-12-04",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "regs",
@@ -1282,12 +1322,23 @@
   },
   {
    "section": "sec",
+   "title": "SEC Institutes Settled Order as to R.R. Donnelley for FCPA Violations in Brazil",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNczBtN3ZfYXFkell0dEk0RUstZVdsVHVtTXR0bjBPdFZyRG5zUFk5VzV0Unp5RGRHMGNXREN6bzZrS3pObjVtajJ6WXloeWo0TmVucjhTOXRsNDZKVFoxcUFCdGY3MU5LX2ZaVnM4ZUhOYnpRajhvOEVzOVdMak94OEVOWFpmM0FE?oc=5",
+   "date": "2026-12-03T08:00:00Z",
+   "source": "SEC Administrative Proceeding via Google News",
+   "feed": "sec-admin",
+   "indexed": true,
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "sec",
    "title": "R.R. Donnelley & Sons Company (34-107057)",
    "url": "https://www.sec.gov/files/litigation/admin/2026/34-107057.pdf",
    "date": "2026-12-03",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1296,7 +1347,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-02T17:52:27Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1305,7 +1357,8 @@
    "source": "SEC Litigation Release",
    "date": "2026-12-02T16:32:37Z",
    "feed": "sec-lit",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1314,7 +1367,8 @@
    "date": "2026-12-02",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1323,7 +1377,8 @@
    "date": "2026-12-02",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1332,7 +1387,8 @@
    "date": "2026-12-01",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1341,7 +1397,8 @@
    "date": "2026-12-01",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1350,16 +1407,8 @@
    "date": "2026-12-01",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17"
-  },
-  {
-   "section": "sec",
-   "title": "Kathryn Jane Meredith, d/b/a KM Advisory Services and John Paul Harnish, d/b/a KM Advisory Services (34-107020)",
-   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107020.pdf",
-   "date": "2026-12-01",
-   "source": "SEC Administrative Proceeding",
-   "feed": "sec-admin",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -1579,7 +1628,8 @@
    "source": "SEC Trading Suspension",
    "date": "2026-10-15T00:09:16Z",
    "feed": "sec-susp",
-   "retrieved": "2026-12-17"
+   "retrieved": "2026-12-17",
+   "cached": true
   },
   {
    "section": "regs",
@@ -1767,9 +1817,9 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "ok (25)",
-  "sec-admin": "ok (100)",
-  "sec-susp": "ok (25)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 8)",
+  "sec-admin": "error: HTTP 403 (kept 24) (indexed 5)",
+  "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (7)",
   "privacy-insider": "ok (15)",
