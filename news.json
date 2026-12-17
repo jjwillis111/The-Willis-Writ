@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T06:40:12Z",
+ "updated": "2026-12-17T11:00:48Z",
  "items": [
   {
    "section": "congress",
@@ -162,6 +162,36 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-17T00:57:00Z",
    "feed": "gpo-laws",
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "regs",
+   "title": "Executive Compensation Disclosure Reform",
+   "url": "https://www.federalregister.gov/documents/2026/12/17/C1-2026-23555/executive-compensation-disclosure-reform",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-12-17",
+   "feed": "fr-sec",
+   "privacy": false,
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "regs",
+   "title": "Short Position and Short Activity Reporting",
+   "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25756/short-position-and-short-activity-reporting",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-12-17",
+   "feed": "fr-sec",
+   "privacy": false,
+   "retrieved": "2026-12-17"
+  },
+  {
+   "section": "regs",
+   "title": "Broker-Dealer Financial Responsibility Rules as Applied to Tokenized Securities and Non-Security Crypto Assets",
+   "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25711/broker-dealer-financial-responsibility-rules-as-applied-to-tokenized-securities-and-non-security",
+   "source": "Federal Register · Proposed Rule",
+   "date": "2026-12-17",
+   "feed": "fr-sec",
+   "privacy": false,
    "retrieved": "2026-12-17"
   },
   {
@@ -1681,36 +1711,6 @@
    "feed": "dataprotection",
    "retrieved": "2026-12-17",
    "privacy": true
-  },
-  {
-   "section": "regs",
-   "title": "Investment Adviser Performance-Based Compensation Modernization",
-   "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20474/investment-adviser-performance-based-compensation-modernization",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-10-06",
-   "feed": "fr-sec",
-   "privacy": false,
-   "retrieved": "2026-12-17"
-  },
-  {
-   "section": "regs",
-   "title": "Adviser and Regulated Fund Custody Rules; Crypto Custody Rules",
-   "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20466/adviser-and-regulated-fund-custody-rules-crypto-custody-rules",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-10-06",
-   "feed": "fr-sec",
-   "privacy": false,
-   "retrieved": "2026-12-17"
-  },
-  {
-   "section": "regs",
-   "title": "Adoption of Updated EDGAR Filer Manual",
-   "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20461/adoption-of-updated-edgar-filer-manual",
-   "source": "Federal Register · Rule",
-   "date": "2026-10-06",
-   "feed": "fr-sec",
-   "privacy": false,
-   "retrieved": "2026-12-17"
   },
   {
    "section": "regs",
