@@ -56,7 +56,7 @@ i { font-style: normal; display: block; }
 #world {
   position: absolute; left: 0; top: 0; overflow: visible;
   background-position: 0 0; background-size: 100% 100%; background-repeat: no-repeat;
-  transition: transform 1100ms cubic-bezier(.6, .02, .2, 1), filter 1100ms ease;
+  transition: transform 1100ms cubic-bezier(.6, .02, .2, 1), opacity 1000ms ease;
   will-change: transform;
 }
 .pt #world {
@@ -64,12 +64,12 @@ i { font-style: normal; display: block; }
   mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%), linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
-#world.pushed { transform: scale(1.5); filter: blur(7px) brightness(.42); }
+#world.pushed { transform: scale(1.25); opacity: 0; }
 /* Keep the large photo on one composited layer during the paper entrance. */
 #viewport:not(.pt) #world.reading-paper { transition: transform 900ms cubic-bezier(.4,0,.2,1), opacity 850ms ease; }
 #viewport:not(.pt) #world.reading-paper.pushed { transform: scale(1.15); opacity: .34; filter: none; }
 .paperwrap, .letterwrap { will-change: transform, opacity; }
-.pt #world.pushed { transform: scale(1.25); filter: blur(6px) brightness(.4); }
+.pt #world.pushed { transform: scale(1.15); opacity: .4; }
 
 /* the real cover art, used on the shelf, in flight, and on the opened book */
 .cv { position: relative; background-repeat: no-repeat; background-size: 100% 100%; background-position: 0 0; color: #dcc48c; }
@@ -166,12 +166,13 @@ i { font-style: normal; display: block; }
 .nv.on { color: #ffe6ae; }
 
 #fx {
+  will-change: opacity;
   position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 900; pointer-events: none;
   background-image: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, .38) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='1' seed='9'/><feColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>");
 }
 #fly { position: absolute; left: 0; top: 0; z-index: 25; pointer-events: none; }
 #fly .sp { position: absolute; left: 0; top: 0; border-radius: 3px; transform-origin: 50% 50%;
-  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .6)); will-change: transform; }
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .55); will-change: transform; }
 
 @media (max-width: 759px) {
   #fly .sp { filter: none; box-shadow: 0 12px 24px rgba(0, 0, 0, .5); }
@@ -179,7 +180,7 @@ i { font-style: normal; display: block; }
   #viewport { width: 100%; height: 100%; height: 100svh; bottom: auto; contain: layout paint; }
   #bgblur, .pt #bgblur { display: none; }
   .pt #world { transition: transform 950ms ease, opacity 700ms ease; }
-  .pt #world.pushed { transform: scale(1.06); opacity: .42; filter: none; }
+  #world.pushed, .pt #world.pushed { transform: scale(1.06); opacity: .42; filter: none; }
   @media (prefers-reduced-motion: reduce) {
     #room, .pt #world, #hud { transition: none; }
   }
@@ -438,8 +439,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 /* leaves nobody can see right now (see showLeaves in app.js) */
 .leaf.far, .base.far { visibility: hidden; }
 
-/* The WebP has transparent corners and gaps at the spine. Reveal only
-   the part behind the swinging cover, in both directions. */
+/* Keep transparent corners and spine gaps clear while the book is flat. */
 .book.closed > :is(.bd, .stk, .base, .leaf:not(.cover)) { visibility: hidden; }
 .leaf:not(.cover) .face.front, .base .face { clip-path: inset(2px 2px 2px 0); }
 .book.single .leaf:not(.cover) .face.front, .book.single .base .face { clip-path: inset(2px); }
@@ -1836,6 +1836,15 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     BLOBS = []; ARTJOBS = []; ARTLIVE = {}; ARTURL = {};
   }
   function bookFs(P) { if (!dual && H <= 500) return 13.5; return tight ? clamp(P / (rotBook ? 20 : 16), MINTXT, 14) : clamp(P / 28, 13.5, 19); }
+  // Warm the default artwork independently of the shelf and the click handler.
+  // The other art themes still use the live SVG renderer.
+  if (PEN === 1) {
+    var ornaments = new Image();
+    ornaments.decoding = 'async';
+    ornaments.fetchPriority = 'low';
+    ornaments.src = 'book-ornaments.webp';
+    if (ornaments.decode) ornaments.decode().catch(function () {});
+  }
   function prepBook(v) {
     var d = dual, dm = bookDims(), P = dm.P, Hh = dm.Hh, fs = bookFs(P);
     resetArt();
@@ -1978,13 +1987,27 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       var r = pageRoom(pg, 0), gap = r.room / r.em, box, k, sv, hh, str;
       if (gap < 5) return;
       k = oi++;
-      str = gap < 10 ? svgBand(k, false) : gap < 17 ? svgBand(k, true) : svgPlate(k);
-      box = el('div', 'fillr', str);
+      box = el('div', 'fillr');
       box.style.height = Math.floor(r.room - r.em * 1.35) + 'px';
       box.style.marginTop = (r.em * .35) + 'px';
       pg.appendChild(box);
-      sv = box.firstChild;
       hh = gap < 10 ? Math.min(gap - 2.5, 3.4) : gap < 17 ? Math.min(gap - 2.5, 8) : Math.min(gap - 2.2, 17.5);
+      if (PEN === 1) {
+        // Six rows of the original pen illustrations, each with a vine,
+        // medallion and full plate. Scale to the available page width.
+        var y = (k % 6) * 840 + (gap < 10 ? 0 : gap < 17 ? 116 : 320);
+        var h = gap < 10 ? 112 : gap < 17 ? 200 : 514;
+        var art = el('div', 'ornsvg');
+        art.setAttribute('aria-hidden', 'true');
+        art.style.width = (hh * 604 / h) + 'em';
+        art.style.aspectRatio = '604 / ' + h;
+        art.style.background = 'url(book-ornaments.webp) center ' + (100 * y / (5040 - h)) + '% / 100% auto no-repeat';
+        box.appendChild(art);
+        return;
+      }
+      str = gap < 10 ? svgBand(k, false) : gap < 17 ? svgBand(k, true) : svgPlate(k);
+      box.innerHTML = str;
+      sv = box.firstChild;
       sv.style.height = hh + 'em';
       if (PEN) bakeArt(box, sv, str);
     });
@@ -2117,7 +2140,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     S.total = d ? n / 2 : n;
     S.spread = Math.min(startSpread || 0, S.total);
     S.vol = v; S.base = base;
-    showLeaves(S.spread - 3, S.spread + 2);
+    showLeaves(S.spread - 1, Math.max(1, S.spread));
 
     book.classList.add('noanim');
     leaves.forEach(function (l, i) {
@@ -2174,7 +2197,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   function showLeaves(lo, hi) {
     if (!S.leaves) { return; }
     S.leaves.forEach(function (l, i) { if (i) { l.classList.toggle('far', i < lo || i > hi); } });
-    if (S.base) { S.base.classList.toggle('far', hi < S.leaves.length - 1); }
+    if (S.base) { S.base.classList.toggle('far', hi < S.leaves.length); }
   }
 
   function flipEl(j, fwd, dur, delay, onLand) {
@@ -2208,7 +2231,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var stagger = n > 1 ? Math.min(130, 700 / (n - 1)) : 0;
     var list = [], s;
     for (s = cur; s !== target; s += dir) list.push(dir > 0 ? s : s - 1);
-    showLeaves(Math.min(cur, target) - 3, Math.max(cur, target) + 2);
+    // Keep the turning leaves and the two exposed faces in the render tree.
+    showLeaves(Math.min(cur, target) - 1, Math.max(cur, target));
     list.forEach(function (j, i) { flipEl(j, dir > 0, dur, i * stagger, i === n - 1 ? completeTurn : null); });
     S.spread = target;
     S.turning = true;
@@ -2224,21 +2248,15 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       var bk = S.book;
       setTimeout(function () {
         if (S.book !== bk) return;
-        // Clip the stationary layers while the front is near the spine.
-        // Start the reveal under the cover so the moving edge never leaves a gap.
+        // Fade in just the first sheet and board under the moving cover.
+        // Opacity can be composited without repainting a clip on each page.
         var ms = dur * K, opening = target > 0;
         bk.classList.remove('closed');
+        var first = S.leaves[1] || S.base;
         if (bk.animate && !reduce) {
-          var frames = [];
-          for (var i = 0; i <= 32; i++) {
-            var t = i / 32, angle = leafCurve(t);
-            if (!opening) angle = 1 - angle;
-            var inset = Math.max(0, 1 - 2 * angle);
-            var clip = inset ? 'inset(-80px 0 -80px ' + (100 * inset) + '%)' : 'inset(-80px)';
-            frames.push({ offset: t, clipPath: clip });
-          }
-          $$('.bd.br, .base:not(.far), .leaf:not(.cover):not(.far):not(.flipped)', bk).forEach(function (layer) {
-            layer.animate(frames, { duration: ms, easing: 'linear', fill: opening ? 'none' : 'forwards' });
+          [$('.bd.br', bk), first].forEach(function (layer) {
+            layer.animate(opening ? [{opacity:0}, {opacity:1}] : [{opacity:1}, {opacity:0}],
+              { duration: ms * .18, delay: ms * (opening ? .04 : .72), fill: opening ? 'backwards' : 'forwards' });
           });
         }
         bk.style.transitionDuration = ms + 'ms';
@@ -2252,7 +2270,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       if (S.book !== turningBook) return;
       if (!target) turningBook.classList.add('closed');
       S.turning = false;
-      if (S.book === turningBook && turningBook) { showLeaves(S.spread - 3, S.spread + 2); }
+      if (S.book === turningBook && turningBook) { showLeaves(S.spread - 1, Math.max(1, S.spread)); }
       if (done) done();
       if (S.dirty && S.open && !S.busy) { S.dirty = false; rebuildOpen(); }
       if (S.closeAfterTurn) { S.closeAfterTurn = false; closeVol(); return; }
@@ -2404,7 +2422,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       stage.setAttribute('aria-hidden', 'false');
       ui.top.classList.add('show');
       ui.close.focus({ preventScroll: true });
-      later(60, function () {
+      later(180, function () {
         if (openingBook !== cancel || S.book) return;
         try { prepBook(v); } catch (e) { PRE = null; }
       });
