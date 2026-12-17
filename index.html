@@ -68,10 +68,6 @@ i { font-style: normal; display: block; }
 /* Keep the large photo on one composited layer during the paper entrance. */
 #viewport:not(.pt) #world.reading-paper { transition: transform 900ms cubic-bezier(.4,0,.2,1), opacity 850ms ease; }
 #viewport:not(.pt) #world.reading-paper.pushed { transform: scale(1.15); opacity: .34; filter: none; }
-/* Fade to the library backdrop while the page comes forward. */
-@media (min-width: 760px) {
-  #viewport:not(.pt) #world.reading-letter.pushed { transform: none; opacity: 0; }
-}
 .paperwrap, .letterwrap { will-change: transform, opacity; }
 .pt #world.pushed { transform: scale(1.15); opacity: .4; }
 
@@ -2247,8 +2243,17 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var stagger = n > 1 ? Math.min(130, 700 / (n - 1)) : 0;
     var list = [], s;
     for (s = cur; s !== target; s += dir) list.push(dir > 0 ? s : s - 1);
-    // Keep the turning leaves and the two exposed faces in the render tree.
-    showLeaves(Math.min(cur, target) - 1, Math.max(cur, target));
+    // When closing, turn the outer sheets of the stack together with
+    // the cover. Interior pages are occluded and need no new layers.
+    if (!target && cur > 3) {
+      list = [cur - 1, 1, 0];
+      n = list.length;
+      stagger = 130;
+      showLeaves(cur - 1, cur);
+      S.leaves[1].classList.remove('far');
+    } else {
+      showLeaves(Math.min(cur, target) - 1, Math.max(cur, target));
+    }
     list.forEach(function (j, i) { flipEl(j, dir > 0, dur, i * stagger, i === n - 1 ? completeTurn : null); });
     S.spread = target;
     S.turning = true;
@@ -2270,6 +2275,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         bk.classList.remove('closed');
         var first = S.leaves[1] || S.base;
         if (bk.animate && !reduce) {
+          // Once the stack is down, remove the sheets under the first
+          // one before its fade can expose their white edges at the spine.
+          if (!opening && cur > 1) {
+            [S.leaves[cur] || S.base, S.leaves[cur - 1]].forEach(function (sheet) {
+              if (sheet !== first) sheet.animate([{visibility:'visible'}, {visibility:'hidden'}],
+                { duration: ms * .66, easing: 'step-end', fill: 'forwards' });
+            });
+          }
           // Keep the paper dark at the hinge until the cover is nearly edge-on.
           $('.hinge-lining', first).animate(opening ? [{opacity:1}, {opacity:0}] : [{opacity:0}, {opacity:1}],
             { duration: ms * .07, delay: ms * (opening ? CROSS - .09 : CROSS + .02),
@@ -2373,6 +2386,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var sp = S.sp, book = S.book;
     S.book = null; S.leaves = [];
     if (S.turning && book && book.getAnimations && !reduce) {
+      // The short lining fade may have finished before the user cancels.
+      // Restore it when rewinding past vertical as well.
+      var lining = $('.hinge-lining', book);
+      if (lining) lining.style.opacity = '1';
       // Rewind the actual hinge, board and face transitions together.
       var turns = book.getAnimations({ subtree: true }).filter(function (a) {
         return a.playState === 'running' && a.effect.getComputedTiming().endTime <= 1300 * K;
@@ -2430,7 +2447,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     viewport.classList.add('opening');
 
     var dm = coverDims(), L = landRect(), sp = null, tLand, isNews = (id === 'news'), isLetter = (id === 'jefferson');
-    if (isNews || isLetter) world.classList.add('reading-paper');
+    if (isNews) world.classList.add('reading-paper');
     if (isNews) {
       loadNews();
       if (doc.fonts) doc.fonts.load('700 42px "Old Standard TT"').catch(function () {});
@@ -2466,7 +2483,6 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       if (isLetter) {
         if (S.bust) S.bust.classList.add('flare');
         // Paint the paper during the glow, before the library starts moving.
-        world.classList.add('reading-letter');
         var letter = buildLetter();
         letter.classList.add('preparing');
         stage.classList.add('on');
@@ -3069,11 +3085,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     } else leave();
     function leave() {
       if (pw) { pw.classList.remove('on'); }
-      later(800, function () {
+      // Bring the library back as the letter leaves, with the book's
+      // normal zoom and fade. Keep the newspaper's unfolding independent.
+      var letter = v.id === 'jefferson';
+      later(letter ? 80 : 800, function () {
         stage.classList.remove('dimmed');
         world.classList.remove('pushed');
         viewport.classList.remove('opening');
-        later(900, function () { finishClose(v); });
+        later(letter ? 1120 : 900, function () { finishClose(v); });
       });
     }
   }
@@ -3087,7 +3106,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var b = S.btn, nxt = S.next;
     S.open = false; S.busy = false; S.turning = false; S.leaves = []; S.book = null; S.wrap = null; S.dirty = false; S.sp = null;
     S.vol = S.pw = S.paper = S.scroller = S.flapFronts = null;
-    world.classList.remove('reading-paper', 'reading-letter');
+    world.classList.remove('reading-paper');
     if (S.globe) { S.globe.classList.remove('flare', 'hov'); }
     if (S.bust) { S.bust.classList.remove('flare', 'hov'); }
     viewport.classList.remove('opening');
