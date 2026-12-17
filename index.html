@@ -552,8 +552,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .leaf > .face { transition: opacity var(--edge-time, 0ms) step-end; }
 .leaf:not(.flipped) > .back, .leaf.flipped > .front { opacity: 0; }
 .base { z-index: 0; }
-.hinge-lining { position: absolute; inset: 0 auto 0 0; width: 8%; pointer-events: none;
-  background: linear-gradient(to right, #21190f 74%, transparent); opacity: 0; }
+.bd.br { transform-origin: 100% 50%; }
 
 /* paper */
 .sheet { background-color: #efe9d9; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.55 .9' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .12  0 0 0 .20 0'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>"), linear-gradient(180deg, #f3eee0, #ebe4d0); }
@@ -2142,11 +2141,6 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
     wrap.appendChild(book); mount.appendChild(wrap);
 
-    // The raised bands in the WebP leave small transparent gaps. Back
-    // only the hinge on the first sheet, including single-spread volumes.
-    var lining = el('div', 'hinge-lining');
-    lining.setAttribute('aria-hidden', 'true');
-    $('.sheet.r', leaves[1] || base).appendChild(lining);
     S.stkL = kl; S.stkR = kr; S.stkT = clamp(P * 0.02, 5, 9);
     S.dual = d; S.leaves = leaves; S.book = book; S.wrap = wrap; S.hotL = hl; S.hotR = hr;
     S.total = d ? n / 2 : n;
@@ -2283,13 +2277,38 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
                 { duration: ms * .66, easing: 'step-end', fill: 'forwards' });
             });
           }
-          // Keep the paper dark at the hinge until the cover is nearly edge-on.
-          $('.hinge-lining', first).animate(opening ? [{opacity:1}, {opacity:0}] : [{opacity:0}, {opacity:1}],
-            { duration: ms * .07, delay: ms * (opening ? CROSS - .09 : CROSS + .02),
-              fill: opening ? 'backwards' : 'forwards' });
-          [$('.bd.br', bk), first].forEach(function (layer) {
-            layer.animate(opening ? [{opacity:0}, {opacity:1}] : [{opacity:1}, {opacity:0}],
-              { duration: ms * .18, delay: ms * (opening ? .04 : .72), fill: opening ? 'backwards' : 'forwards' });
+          // Leave the gaps between the raised bands transparent. Switch
+          // the stationary paper inset only once, under the moving cover.
+          // Keeping these effects on the hinge timeline lets an interrupted
+          // opening rewind the whole stack even after the fade has ended.
+          var timing = { duration: ms, fill: opening ? 'none' : 'forwards' };
+          var crossing = opening ? CROSS - .045 : CROSS + .045;
+          var tucked = 'inset(2px 2px 2px 8%)';
+          var flat = S.dual ? 'inset(2px 2px 2px 0px)' : 'inset(2px)';
+          var sheets = [first];
+          if (!opening && cur > 1) {
+            sheets.push(S.leaves[cur] || S.base);
+            if (cur > 2) sheets.push(S.leaves[cur - 1]);
+          }
+          sheets.forEach(function (sheet) {
+            $('.sheet.r', sheet).animate([
+              {clipPath: opening ? tucked : flat, easing:'step-end'},
+              {clipPath: opening ? flat : tucked, offset:crossing},
+              {clipPath: opening ? flat : tucked}
+            ], timing);
+          });
+          var board = $('.bd.br', bk);
+          var reach = 'scale(.92, .98)';
+          board.animate([
+            {transform: opening ? reach : 'none'},
+            {transform: opening ? reach : 'none', offset: opening ? CROSS : CROSS - .16},
+            {transform: opening ? 'none' : reach, offset: opening ? CROSS + .16 : CROSS},
+            {transform: opening ? 'none' : reach}
+          ], timing);
+          [board, first].forEach(function (layer) {
+            var from = opening ? 0 : 1, to = 1 - from;
+            layer.animate([{opacity:from}, {opacity:from, offset:opening ? .04 : .72},
+              {opacity:to, offset:opening ? .22 : .90}, {opacity:to}], timing);
           });
         }
         bk.style.transitionDuration = ms + 'ms';
@@ -2386,17 +2405,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var sp = S.sp, book = S.book;
     S.book = null; S.leaves = [];
     if (S.turning && book && book.getAnimations && !reduce) {
-      // The short lining fade may have finished before the user cancels.
-      // Restore it when rewinding past vertical as well.
-      var lining = $('.hinge-lining', book);
-      if (lining) lining.style.opacity = '1';
       // Rewind the actual hinge, board and face transitions together.
       var turns = book.getAnimations({ subtree: true }).filter(function (a) {
         return a.playState === 'running' && a.effect.getComputedTiming().endTime <= 1300 * K;
       });
       turns.forEach(function (a) {
         if (a.effect.updateTiming) a.effect.updateTiming({ fill: 'both' });
-        a.playbackRate = -5;
+        a.playbackRate = -2.25;
       });
       Promise.allSettled(turns.map(function (a) { return a.finished; })).then(home);
     } else home();
@@ -2406,13 +2421,16 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         dm = coverDims();
         sp = makeSprite(v, landRect(), true);
       }
-      var target = tf(shelfRect(v), dm, 0, 1);
+      var slot = shelfRect(v), rect = sp.getBoundingClientRect();
+      var travel = clamp((rect.width - slot.w) / Math.max(1, dm.P - slot.w), 0, 1);
+      var glideMs = Math.round(480 + travel * 340);
+      var target = tf(slot, dm, 0, 1);
       var label = sp.firstChild;
       function glide(node, end) {
         if (!node || !node.animate) return;
         var start = getComputedStyle(node).transform;
         return node.animate([{ transform: start }, { transform: end }],
-          { duration: 360 * K, easing: 'cubic-bezier(.25,.1,.2,1)', fill: 'forwards' });
+          { duration: glideMs * K, easing: 'cubic-bezier(.37,.04,.22,1)', fill: 'forwards' });
       }
       var flight = glide(sp, target);
       glide(label, counter(target, parseFloat(sp.style.fontSize)));
@@ -2420,10 +2438,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       sp.classList.remove('lit');
       if (S.wrap) S.wrap.style.display = 'none';
       stage.classList.remove('dimmed');
-      world.style.transitionDuration = (360 * K) + 'ms';
+      world.style.transitionDuration = (glideMs * K) + 'ms';
       world.classList.remove('pushed');
       viewport.classList.remove('opening');
-      afterFlight(flight, 360, function () {
+      afterFlight(flight, glideMs, function () {
         world.style.removeProperty('transition-duration');
         v.hs.style.visibility = '';
         v.slot.classList.remove('on');
