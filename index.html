@@ -540,7 +540,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .book.single .base, .book.single .leaf { left: 0; width: 100%; }
 .leaf { transform-origin: 0 50%; transform-style: preserve-3d; transform: perspective(2600px) rotateY(0deg); }
 .leaf.flipped { transform: perspective(2600px) rotateY(-180deg); }
-.book.single .leaf.flipped { opacity: 0; }
+.book.single .leaf > .back { visibility: hidden; }
 .face { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 /* The front cover has the same outside dimensions as the leather back.
    Keep the inside sheet at page size and the hinge at the spine. */
@@ -549,7 +549,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 .face.back { transform: rotateY(180deg); }
 /* Some WebKit renderers paint both sides of a 3D leaf. Switch the painted
    face at the same edge-on instant in either direction. */
-.leaf > .face { transition: opacity var(--edge-time, 0ms) step-end; }
+
 .leaf:not(.flipped) > .back, .leaf.flipped > .front { opacity: 0; }
 .base { z-index: 0; }
 .bd.br { transform-origin: 100% 50%; }
@@ -2156,10 +2156,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     });
     book.classList.toggle('open', S.spread > 0);
     book.classList.toggle('closed', !S.spread);
-    S.queued = null;
+    if (!instant) S.queued = null;
     if (instant) wrap.classList.add('landed');
     void book.offsetWidth;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { book.classList.remove('noanim'); }); });
+    book.classList.remove('noanim');
     updateUI();
   }
 
@@ -2206,18 +2206,27 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     if (S.base) { S.base.classList.toggle('far', hi < S.leaves.length); }
   }
 
-  function flipEl(j, fwd, dur, delay, onLand) {
+  function flipEl(j, fwd, dur, delay, onLand, onStart) {
     var l = S.leaves[j], N = S.leaves.length;
-    setTimeout(function () {
-      if (!S.leaves[j] || S.leaves[j] !== l) return;
+    later(delay, function () {
+      if (S.leaves[j] !== l) return;
       var d = dur * K;
-      l.style.transition = 'transform ' + d + 'ms ' + LEAF_EASE + ', opacity ' + (fwd ? '160ms linear ' + Math.round(d * 0.62) + 'ms' : '100ms linear 0ms');
-      // Turning forward, later leaves land on top of earlier ones. Turning back, a leaf starts
-      // above the pile on the left, then drops beneath the leaves that follow it once it has
-      // swung past vertical, so the next leaf (and finally the cover) always lands on top.
-      l.style.zIndex = fwd ? 200 + j : 200 + j;
-      if (!fwd) { setTimeout(function () { l.style.zIndex = 200 + N - j; }, d * CROSS); }
-      l.style.setProperty('--edge-time', (d * CROSS) + 'ms');
+      if (onStart) onStart();
+      l.style.transition = 'transform ' + d + 'ms ' + LEAF_EASE;
+      l.style.zIndex = 200 + j;
+      // Keep both face changes on the entire hinge timeline. A short
+      // transition would be gone when a late tap reverses the opening.
+      if (l.animate) {
+        function swap(node, prop, from, to) {
+          node.animate([{[prop]:from, easing:'step-end'}, {[prop]:to, offset:CROSS}, {[prop]:to}], d);
+        }
+        swap(l.firstChild, 'opacity', fwd ? 1 : 0, fwd ? 0 : 1);
+        if (S.dual) swap(l.lastChild, 'opacity', fwd ? 0 : 1, fwd ? 1 : 0);
+        if (!fwd) {
+          l.style.zIndex = 200 + 2 * N - j;
+          swap(l, 'zIndex', 200 + j, 200 + 2 * N - j);
+        }
+      }
       l.classList.toggle('flipped', fwd);
       function landed() {
         l.style.zIndex = fwd ? j : N - j;
@@ -2226,7 +2235,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       var turn = l.getAnimations && l.getAnimations().find(function (a) { return a.transitionProperty === 'transform'; });
       if (turn && turn.finished) turn.finished.then(landed, landed);
       else setTimeout(landed, d + 30);
-    }, delay * K);
+    });
   }
 
   function turnTo(target, opts, done) {
@@ -2234,88 +2243,74 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     if (target === cur) { if (done) done(); return; }
     var dir = target > cur ? 1 : -1, n = Math.abs(target - cur);
     var dur = (opts && opts.dur) || (n > 1 ? 560 : 900);
-    var stagger = n > 1 ? Math.min(130, 700 / (n - 1)) : 0;
-    var list = [], s;
-    for (s = cur; s !== target; s += dir) list.push(dir > 0 ? s : s - 1);
-    // When closing, turn the outer sheets of the stack together with
-    // the cover. Interior pages are occluded and need no new layers.
-    if (!target && cur > 3) {
-      list = [cur - 1, 1, 0];
-      n = list.length;
-      stagger = 130;
-      showLeaves(cur - 1, cur);
-      S.leaves[1].classList.remove('far');
-    } else {
-      showLeaves(Math.min(cur, target) - 1, Math.max(cur, target));
-    }
-    list.forEach(function (j, i) { flipEl(j, dir > 0, dur, i * stagger, i === n - 1 ? completeTurn : null); });
+    var closing = target === 0, edge = cur === 0 || closing;
+    var bk = S.book;
     S.spread = target;
     S.turning = true;
-    var edge = (cur === 0 || target === 0), cdl = edge ? list.indexOf(0) * stagger : 0;
+    // Reveal the next left page just before it is uncovered. Retire the
+    // previous right page only after its replacement lands. This keeps
+    // the return continuous without painting the whole volume at once.
+    var count = closing ? cur - 1 : 0;
+    var stagger = Math.min(145, 1100 / Math.max(1, count - 1));
+    var cdl = count ? (count - 1) * stagger + 260 : 0;
+    if (closing) {
+      for (var j = cur - 1; j > 0; j--) returnSheet(j);
+      flipEl(0, false, dur, cdl, completeTurn, hinge);
+    } else {
+      showLeaves(Math.min(cur, target) - 1, Math.max(cur, target));
+      flipEl(dir > 0 ? cur : target, dir > 0, dur, 0, completeTurn, edge ? hinge : null);
+    }
+    function returnSheet(j) {
+      flipEl(j, false, 560, (cur - 1 - j) * stagger, function () {
+        if (S.book === bk) (S.leaves[j + 1] || S.base).classList.add('far');
+      }, function () {
+        if (j > 1) S.leaves[j - 1].classList.remove('far');
+      });
+    }
     [S.stkL, S.stkR].forEach(function (k, ki) {
       if (!k) { return; }
       if (ki === 0 && target === 0) { k.style.transition = 'transform ' + Math.round((cdl + dur * 0.16) * K) + 'ms ease-in'; return; }
       k.style.transition = edge ? ('transform ' + Math.round(dur * (target === 0 ? 0.36 : 0.4) * K) + 'ms ease ' + Math.round((cdl + dur * (target === 0 ? 0.04 : 0.6)) * K) + 'ms') : '';
     });
     updateUI();
-    if (cur === 0 || target === 0) {
-      var cd = list.indexOf(0) * stagger;
-      var bk = S.book;
-      setTimeout(function () {
-        if (S.book !== bk) return;
-        // Fade in just the first sheet and board under the moving cover.
-        // Opacity can be composited without repainting a clip on each page.
-        var ms = dur * K, opening = target > 0;
-        bk.classList.remove('closed');
-        var first = S.leaves[1] || S.base;
-        if (bk.animate && !reduce) {
-          // Once the stack is down, remove the sheets under the first
-          // one before its fade can expose their white edges at the spine.
-          if (!opening && cur > 1) {
-            [S.leaves[cur] || S.base, S.leaves[cur - 1]].forEach(function (sheet) {
-              if (sheet !== first) sheet.animate([{visibility:'visible'}, {visibility:'hidden'}],
-                { duration: ms * .66, easing: 'step-end', fill: 'forwards' });
-            });
-          }
-          // Leave the gaps between the raised bands transparent. Switch
-          // the stationary paper inset only once, under the moving cover.
-          // Keeping these effects on the hinge timeline lets an interrupted
-          // opening rewind the whole stack even after the fade has ended.
-          var timing = { duration: ms, fill: opening ? 'none' : 'forwards' };
-          var crossing = opening ? CROSS - .045 : CROSS + .045;
-          var tucked = 'inset(2px 2px 2px 8%)';
-          var flat = S.dual ? 'inset(2px 2px 2px 0px)' : 'inset(2px)';
-          var sheets = [first];
-          if (!opening && cur > 1) {
-            sheets.push(S.leaves[cur] || S.base);
-            if (cur > 2) sheets.push(S.leaves[cur - 1]);
-          }
-          sheets.forEach(function (sheet) {
-            $('.sheet.r', sheet).animate([
-              {clipPath: opening ? tucked : flat, easing:'step-end'},
-              {clipPath: opening ? flat : tucked, offset:crossing},
-              {clipPath: opening ? flat : tucked}
-            ], timing);
-          });
-          var board = $('.bd.br', bk);
-          var reach = 'scale(.92, .98)';
-          board.animate([
-            {transform: opening ? reach : 'none'},
-            {transform: opening ? reach : 'none', offset: opening ? CROSS : CROSS - .16},
-            {transform: opening ? 'none' : reach, offset: opening ? CROSS + .16 : CROSS},
-            {transform: opening ? 'none' : reach}
-          ], timing);
-          [board, first].forEach(function (layer) {
-            var from = opening ? 0 : 1, to = 1 - from;
-            layer.animate([{opacity:from}, {opacity:from, offset:opening ? .04 : .72},
-              {opacity:to, offset:opening ? .22 : .90}, {opacity:to}], timing);
-          });
-        }
-        bk.style.transitionDuration = ms + 'ms';
-        bk.style.transitionTimingFunction = LEAF_EASE;
-        $$('.bd.bl', bk).forEach(function (x) { trackBoard(x, target > 0, dur * K); });
-        bk.classList.toggle('open', target > 0);
-      }, cd * K);
+    function hinge() {
+      // Fade in just the first sheet and board under the moving cover.
+      // Opacity can be composited without repainting a clip on each page.
+      var ms = dur * K, opening = target > 0;
+      bk.classList.remove('closed');
+      var first = S.leaves[1] || S.base;
+      if (bk.animate && !reduce) {
+        // Leave the gaps between the raised bands transparent. Switch
+        // the stationary paper inset only once, under the moving cover.
+        // Keeping these effects on the hinge timeline lets an interrupted
+        // opening rewind the whole stack even after the fade has ended.
+        var timing = { duration: ms, fill: opening ? 'none' : 'forwards' };
+        var crossing = opening ? CROSS - .045 : CROSS + .045;
+        var tucked = 'inset(2px 2px 2px 8%)';
+        var flat = S.dual ? 'inset(2px 2px 2px 0px)' : 'inset(2px)';
+        $('.sheet.r', first).animate([
+          {clipPath: opening ? tucked : flat, easing:'step-end'},
+          {clipPath: opening ? flat : tucked, offset:crossing},
+          {clipPath: opening ? flat : tucked}
+        ], timing);
+        var board = $('.bd.br', bk);
+        var reach = 'scale(.92, .98)';
+        board.animate([
+          {transform: opening ? reach : 'none'},
+          {transform: opening ? reach : 'none', offset: opening ? CROSS : CROSS - .16},
+          {transform: opening ? 'none' : reach, offset: opening ? CROSS + .16 : CROSS},
+          {transform: opening ? 'none' : reach}
+        ], timing);
+        [board, first].forEach(function (layer) {
+          var from = opening ? 0 : 1, to = 1 - from;
+          layer.animate([{opacity:from}, {opacity:from, offset:opening ? .04 : .72},
+            {opacity:to, offset:opening ? .22 : .90}, {opacity:to}], timing);
+        });
+      }
+      bk.style.transitionDuration = ms + 'ms';
+      bk.style.transitionTimingFunction = LEAF_EASE;
+      $$('.bd.bl', bk).forEach(function (x) { trackBoard(x, target > 0, dur * K); });
+      bk.classList.toggle('open', target > 0);
     }
     var turningBook = S.book;
     function completeTurn() {
@@ -2411,7 +2406,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       });
       turns.forEach(function (a) {
         if (a.effect.updateTiming) a.effect.updateTiming({ fill: 'both' });
-        a.playbackRate = -2.25;
+        if (a.updatePlaybackRate) a.updatePlaybackRate(-1.15);
+        else a.playbackRate = -1.15;
       });
       Promise.allSettled(turns.map(function (a) { return a.finished; })).then(home);
     } else home();
@@ -3136,7 +3132,17 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   }
 
   function closeVol() {
-    if (openingBook) { openingBook(); return; }
+    if (openingBook) {
+      // Once nearly flat, finish settling and use the normal close.
+      var cover = S.turning && S.leaves[0];
+      var swing = cover && cover.getAnimations && cover.getAnimations().find(function (a) {
+        return a.transitionProperty === 'transform';
+      });
+      if (swing && swing.currentTime >= swing.effect.getTiming().duration * .72) {
+        S.closeAfterTurn = true; S.queued = S.modePending = null;
+      } else openingBook();
+      return;
+    }
     S.queued = null;
     if (S.open && S.busy && ui.top.classList.contains('show') && S.book) { S.closeAfterTurn = true; return; }
     if (S.turning && !S.busy) { S.closeAfterTurn = true; return; }
@@ -3216,11 +3222,16 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       rmode = m; syncModes();
       layout(); S.dirty = false;
       rebuildOpen();
-      S.busy = false;
+      var incoming;
       if (S.wrap && S.wrap.animate) {
-        S.wrap.animate(turnAnim ? [{ opacity: 0, transform: 'rotate(' + mid + 'deg)' }, { opacity: 1, transform: 'rotate(' + a1 + 'deg)' }] : [{ opacity: 0 }, { opacity: 1 }],
+        incoming = S.wrap.animate(turnAnim ? [{ opacity: 0, transform: 'rotate(' + mid + 'deg)' }, { opacity: 1, transform: 'rotate(' + a1 + 'deg)' }] : [{ opacity: 0 }, { opacity: 1 }],
           { duration: (turnAnim ? 240 : 160) * K, easing: 'ease-out' });
       }
+      afterFlight(incoming, turnAnim ? 240 : 160, ready);
+    }
+    function ready() {
+      S.busy = false;
+      if (S.dirty) { S.dirty = false; rebuildOpen(); }
       if (done) done();
       else if (S.closeAfterTurn) { S.closeAfterTurn = false; closeVol(); }
       else if (S.modePending) { var pending = S.modePending; S.modePending = null; setMode(pending); }
@@ -3230,7 +3241,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     if (old && old.animate) {
       var a = old.animate(turnAnim ? [{ opacity: 1, transform: 'rotate(' + a0 + 'deg)' }, { opacity: 0, transform: 'rotate(' + mid + 'deg)' }] : [{ opacity: 1 }, { opacity: 0 }],
         { duration: (turnAnim ? 240 : 120) * K, easing: 'ease-in', fill: 'forwards' });
-      a.onfinish = rebuild;
+      afterFlight(a, turnAnim ? 240 : 120, rebuild);
     } else { rebuild(); }
   }
   $$('button', ui.modes).forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
