@@ -1153,7 +1153,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   var ivy = el('button', 'hot-ivy'), timerGlass = el('button', 'hot-glass');
   ivy.type = timerGlass.type = 'button';
   ivy.setAttribute('aria-label', 'Rustle the ivy');
-  timerGlass.setAttribute('aria-label', 'Rewind the hourglass');
+  timerGlass.setAttribute('aria-label', 'Flip the hourglass');
   function layer(w, h) {
     var canvas = el('canvas');
     canvas.width = w; canvas.height = h;
@@ -1208,95 +1208,162 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   }
 
   function rustle(photo, rect, phone, ctx) {
-    var w = rect[2], h = rect[3], plate = cropPhoto(photo, rect);
-    var bg = plate.getImageData(0,0,w,h), leaves = plate.getImageData(0,0,w,h);
-    var pixels = bg.data, leaf = leaves.data, moving = new Uint8Array(w*h);
-    // Isolate olive and sunlit leaf pixels, excluding the warm terracotta and shelf.
-    for (var i=0; i<w*h; i++) {
-      var k=i*4, r=pixels[k], g=pixels[k+1], b=pixels[k+2];
-      moving[i] = g > 17 && g > r*.72 && g > b*1.45 && r-b > 9;
-    }
-    // Keep the leaf outlines and fine stems together at the moving edge.
-    var mask=moving.slice();
-    for (var m=2*w; m<w*(h-2); m++) {
-      if (m%w<3 || m%w>w-4) continue;
-      if (mask[m] || mask[m+1] || mask[m-1] || mask[m+w] || mask[m-w]) {
-        moving[m]=moving[m-1]=moving[m+1]=moving[m+w]=moving[m-w]=1;
-      }
-    }
-    for (var l=0; l<w*h; l++) {
-      if (!moving[l]) leaf[l*4+3]=0;
-    }
-    // Fill just the few pixels uncovered by the moving leaf edges.
-    var offsets=[-1,1,-w,w];
-    for (var pass=0; pass<10; pass++) {
-      var next = moving.slice();
-      for (var j=w; j<w*(h-1); j++) {
-        if (!moving[j] || j%w===0 || j%w===w-1) continue;
-        var count=0, rr=0, gg=0, bb=0;
-        for (var n=0; n<4; n++) {
-          var q=j+offsets[n];
-          if (!moving[q]) { count++; rr+=pixels[q*4]; gg+=pixels[q*4+1]; bb+=pixels[q*4+2]; }
-        }
-        if (count) {
-          pixels[j*4]=rr/count; pixels[j*4+1]=gg/count; pixels[j*4+2]=bb/count;
-          next[j]=0;
+    var w=rect[2], h=rect[3], plate=cropPhoto(photo,rect);
+    var source=plate.getImageData(0,0,w,h), out=plate.getImageData(0,0,w,h);
+    // Stem attachment, tip, radius of influence. Keep the pot and shelf fixed.
+    var stems=phone ? [
+      [54,70,22,102,21],[76,58,50,83,26],[96,51,96,86,24],
+      [125,51,144,84,26],[172,60,188,91,18],[145,94,164,130,22],
+      [49,133,24,161,20],[82,164,69,198,25],[44,201,27,229,19],
+      [166,191,157,230,18],[80,242,54,267,14],[101,137,101,172,17]
+    ] : [
+      [40,56,16,78,15],[67,55,45,90,23],[90,31,95,60,21],
+      [122,53,136,86,23],[145,46,168,66,18],[83,65,97,98,16],
+      [31,102,19,132,17],[87,128,76,158,16],[61,146,39,177,22],
+      [149,141,143,178,16],[64,189,47,207,15],[157,70,173,92,14]
+    ];
+    // Cache a tapered rotation field around each petiole. Sample the original
+    // every frame so fine veins stay intact and no cutout edge can appear.
+    var patches=stems.map(function (s) {
+      var points=[], radius=s[4];
+      for(var y=s[3]-radius;y<=s[3]+radius;y++) {
+        for(var x=s[2]-radius;x<=s[2]+radius;x++) {
+          var f=1-((x-s[2])**2+(y-s[3])**2)/(radius*radius);
+          if(f<=0 || x<3 || y<3 || x>=w-3 || y>=h-3) continue;
+          var weight=f*f*(3-2*f);
+          points.push(4*(y*w+x),(y-s[1])*weight,(s[0]-x)*weight);
         }
       }
-      moving=next;
-    }
-    plate.putImageData(bg,0,0);
-    var foliage=layer(w,h);
-    foliage.putImageData(leaves,0,0);
-    return function (t, direction) {
-      ctx.drawImage(plate.canvas,0,0);
-      var strength = direction * Math.sin(Math.PI*t) * Math.exp(-1.5*t);
-      for (var y=0; y<h; y++) {
-        var height=y/h, bend=Math.abs(height-.46)*2;
-        var wave=Math.sin(t*15-height*4) + .25*Math.sin(t*23+height*11);
-        var shift = (3+9*bend)*strength*wave*clamp((h-y)/18,0,1);
-        ctx.drawImage(foliage.canvas,0,y,w,1,shift,y,w,1);
-      }
+      return new Float32Array(points);
+    });
+    return function(t,direction) {
+      var src=source.data, dst=out.data;
+      patches.forEach(function(points,i) {
+        var delay=(direction>0?1-stems[i][2]/w:stems[i][2]/w)*.16+i*.006;
+        var u=clamp((t-delay)/(1-delay),0,1);
+        var angle=direction*.085*Math.sin((11+i%4)*u)*Math.exp(-3.6*u)*(1-u);
+        for(var j=0;j<points.length;j+=3) {
+          var p=points[j], dx=angle*points[j+1], dy=angle*points[j+2];
+          var a=Math.floor(dx), b=Math.floor(dy), q=p+4*(a+b*w);
+          dx-=a; dy-=b;
+          for(var c=0;c<3;c++,q++) {
+            dst[p+c]=(1-dy)*((1-dx)*src[q]+dx*src[q+4])+
+              dy*((1-dx)*src[q+4*w]+dx*src[q+4*w+4]);
+          }
+        }
+      });
+      ctx.putImageData(out,0,0);
     };
   }
 
-  function rewindSand(photo, rect, phone, ctx) {
-    var plate=cropPhoto(photo,rect), w=rect[2], h=rect[3];
-    var mid=h/2, x=w/2, radius=phone?28:24, floor=phone?65:53;
-    // Mirror the empty bulb behind the lower sand, retaining glass highlights.
-    var bulb=new Path2D('M0 0 C-6 12 -38 29 -18 53 Q0 55 18 53 C38 29 6 12 0 0Z');
-    function pour(level, upper) {
-      if (level<=0) return;
+  function flipGlass(photo, rect, phone, ctx) {
+    var plate=cropPhoto(photo,rect), cx=phone?221:150, cy=phone?170:150;
+    var rx=phone?30:26, ry=phone?66:54;
+    var bulb=new Path2D('M-2 0 C-9 13 -37 32 -18 53 Q0 55 18 53 C37 32 9 13 2 0Z');
+    // Trace the two photographed frames separately, including finials and feet.
+    var brass=layer(300,330);
+    var outline=new Path2D(phone ?
+      'M159 80V75Q160 71 180 70L178 63Q182 60 187 64L185 69H220L218 63Q223 60 226 64L224 69H254L252 63Q257 60 261 64L259 70Q287 72 281 80L275 82V94L260 97L265 106L261 110L265 122H261V224L265 230L261 234L265 245L261 247V250L280 255V272L293 277V295Q225 312 152 292V276L164 268V254L179 249L176 242L179 233L176 226L180 223V124L176 120L180 112L176 106L180 97L166 94V82Z M190 98V245L203 246L196 236H242L236 246H251V98Z' :
+      'M96 77V72L114 69L112 63Q117 60 121 64L119 68H148L146 63Q151 60 154 64L152 68H179L177 63Q182 60 187 64L185 69L203 73V78L197 80V88L184 90L189 98L185 104L188 111L185 113V194L189 199L185 203L189 211L185 217L204 222V239L215 244V261Q151 270 90 257V242L100 237V222L114 218L112 207L115 202L112 196L115 193V112L111 109L114 102L111 97L115 89L103 88V80Z M123 90V215L135 214L128 204H172L166 214H177V90Z');
+    brass.clip(outline,'evenodd');
+    brass.drawImage(plate.canvas,0,0);
+    var back=layer(300,330);
+    back.drawImage(plate.canvas,0,0);
+    // Copy matching rows from the neighbouring book spines and desk.
+    function patch(x,y,w,h,sx,sw) {
+      back.drawImage(photo,rect[0]+sx,rect[1]+y,sw,h,x,y,w,h);
+    }
+    if(phone) {
+      patch(157,60,126,39,94,61);
+      patch(175,99,92,149,120,53);
+      patch(162,248,120,7,120,41);
+    } else {
+      patch(94,60,111,30,-7,111);
+      patch(109,90,90,70,8,90);
+      patch(109,160,82,57,8,82);
+      patch(99,217,106,18,0,98);
+    }
+    // Blend the desk grain into both edges and fade into the reflection.
+    var desk=phone?255:235, left=phone?149:87, right=phone?296:219;
+    var rows=phone?63:42, grain=back.getImageData(0,desk,300,rows);
+    var data=grain.data, original=data.slice();
+    for(var y=0;y<rows;y++) {
+      var row=y*300, fade=clamp((rows-y)/11,0,1);
+      for(var x=left;x<right;x++) {
+        var f=(x-left)/(right-left);
+        for(var c=0;c<3;c++) {
+          var i=(row+x)*4+c;
+          var shade=(1-f)*original[4*(row+left)+c]+f*original[4*(row+right)+c];
+          var noise=original[4*(row+left-1-x%12)+c]-original[4*(row+left)+c];
+          data[i]=original[i]*(1-fade)+fade*(shade+.16*noise);
+        }
+      }
+    }
+    back.putImageData(grain,0,desk);
+    function chamber(side,level,tilt) {
       ctx.save();
-      ctx.scale(radius/24,(upper?-1:1)*floor/53);
+      ctx.scale(rx/26,side*ry/54);
       ctx.clip(bulb);
-      var top=upper ? 31*Math.sqrt(level) : 54-18*level;
-      var gold=ctx.createLinearGradient(-24,0,23,12);
-      gold.addColorStop(0,'#fff0cf'); gold.addColorStop(.48,'#efbe8e'); gold.addColorStop(1,'#985632');
-      ctx.fillStyle=gold;
-      if (upper) {
-        ctx.fillRect(-26,0,52,top);
-        ctx.fillStyle='#ffe0af'; ctx.beginPath(); ctx.ellipse(0,top,24,1.5,0,0,Math.PI*2); ctx.fill();
-      } else {
-        ctx.fillRect(-26,top,52,24);
-        ctx.fillStyle='#ffe2ba'; ctx.beginPath(); ctx.moveTo(-26,top+1);
-        ctx.lineTo(0,top-7*level); ctx.lineTo(26,top+1); ctx.quadraticCurveTo(0,top+6,-26,top+1); ctx.fill();
+      ctx.save();
+      ctx.scale(26/rx,-54/ry);
+      ctx.globalAlpha=1;
+      ctx.drawImage(plate.canvas,-cx,-cy);
+      ctx.restore();
+      if(level>0) {
+        // Keep the free surface level as gravity shifts the pile.
+        ctx.rotate(-tilt);
+        var edge=tilt===0?54-18*level:
+          34*Math.cos(tilt)+5*Math.abs(Math.sin(tilt))+32*(1-Math.cbrt(level));
+        var gold=ctx.createLinearGradient(-25,0,25,0);
+        gold.addColorStop(0,'#ffedcc'); gold.addColorStop(.5,'#edbb89'); gold.addColorStop(1,'#985632');
+        ctx.fillStyle=gold;
+        ctx.fillRect(-70,edge,140,130);
+        ctx.fillStyle='#ffe1b9';
+        ctx.beginPath(); ctx.moveTo(-70,edge);
+        ctx.lineTo(0,edge-9*level*Math.max(0,Math.cos(tilt))); ctx.lineTo(70,edge);
+        ctx.quadraticCurveTo(0,edge+4,-70,edge); ctx.fill();
       }
       ctx.restore();
     }
-    return function (t) {
-      var turn=.22, rising=t<turn, u=rising?t/turn:(t-turn)/(1-turn);
-      var amount=rising?u*u*(3-2*u):1-u;
-      ctx.save(); ctx.translate(x,mid);
-      ctx.save(); ctx.scale(radius/24,floor/53); ctx.clip(bulb);
-      ctx.scale(24/radius,-53/floor); ctx.drawImage(plate.canvas,-x,-mid); ctx.restore();
-      pour(amount,true); pour(1-amount,false);
-      var length=floor*(.54+.46*amount);
-      ctx.fillStyle='rgba(255,222,170,.7)'; ctx.fillRect(-.45,0,.9,length);
-      for(var i=0;i<32;i++) {
-        var y=((i*.618 + (rising?-1:1)*t*22 + 23)%1)*length;
-        ctx.fillStyle=i%2?'#ffeac4':'#e3a967';
-        ctx.fillRect(Math.sin(i*7+y*.2)*.8-.45,y,1,1.6);
+    return function(t,direction) {
+      var u=Math.min(t/.21,1), lift=Math.sin(Math.PI*u)**2;
+      var v=clamp((u-.12)/.76,0,1), ease=v*v*(3-2*v);
+      var angle=direction*Math.PI*ease, drained=clamp((t-.21)/.79,0,1);
+      ctx.save();
+      ctx.translate(cx,cy);
+      if(u<1) {
+        ctx.drawImage(back.canvas,-cx,-cy);
+        ctx.fillStyle='rgba(16,5,0,'+(.62-.45*lift)+')';
+        ctx.beginPath(); ctx.ellipse(0,phone?127:110,phone?71:62,6,0,0,Math.PI*2); ctx.fill();
+        ctx.translate(phone?-99*lift:0,-(phone?18:43)*lift);
+        ctx.rotate(angle);
+        // Match the cap and pedestal silhouettes through the turn. Draw
+        // the rails once, with the two end pieces meeting them at the collars.
+        var reversed=ease>.5, mix=reversed?1-ease:ease;
+        if(reversed) ctx.rotate(Math.PI);
+        var collar=phone?74:61, top=cy-60-collar;
+        var bottom=(phone?305:266)-cy-collar;
+        var delta=(bottom-top)*mix;
+        var width=phone?1.16:1.14;
+        var capWidth=1+(width-1)*mix, footWidth=1-(1-1/width)*mix;
+        ctx.drawImage(brass.canvas,0,cy-collar,300,2*collar,-cx,-collar,300,2*collar);
+        ctx.drawImage(brass.canvas,0,60,300,top,-cx*capWidth,-collar-top-delta,300*capWidth,top+delta+.5);
+        ctx.drawImage(brass.canvas,0,cy+collar,300,bottom,-cx*footWidth,collar-.5,300*footWidth,bottom-delta+.5);
+        if(reversed) ctx.rotate(-Math.PI);
+      } else {
+        ctx.rotate(angle);
+      }
+      chamber(-1,drained,0);
+      chamber(1,1-drained,angle);
+      if(drained>0) {
+        var length=(ry-ry*.48*drained)*Math.min(1,drained*35);
+        ctx.fillStyle='rgba(255,222,170,.65)';
+        ctx.fillRect(-.45,-length,.9,length);
+        for(var i=0;i<32;i++) {
+          var y=((i*.618+t*22)%1)*length;
+          ctx.fillStyle=i%2?'#ffeac4':'#e3a967';
+          ctx.fillRect(Math.sin(i*7+y*.2)*.65-.45,-y,1,1.4);
+        }
       }
       ctx.restore();
     };
@@ -1304,9 +1371,19 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   function fitOrnaments(photo, phone) {
     function attach(button, rect, make, duration) {
-      pos(button,rect);
+      var hit=button===timerGlass?(phone?[802,1066,120,140]:[1369,530,120,120]):rect;
+      pos(button,hit);
       if (button.stopMotion) button.stopMotion();
-      var ctx=layer(rect[2],rect[3]), draw, frame, start, direction=1;
+      var pad=button===timerGlass?48:0;
+      var ctx=layer(rect[2]+2*pad,rect[3]+2*pad), draw, frame, start, direction=1;
+      if (hit!==rect) {
+        var style=ctx.canvas.style;
+        ctx.translate(pad,pad);
+        style.left=(rect[0]-pad-hit[0])*100/hit[2]+'%';
+        style.top=(rect[1]-pad-hit[1])*100/hit[3]+'%';
+        style.width=ctx.canvas.width*100/hit[2]+'%';
+        style.height=ctx.canvas.height*100/hit[3]+'%';
+      }
       button.replaceChildren(ctx.canvas);
       button.stopMotion=function () {
         cancelAnimationFrame(frame);
@@ -1315,7 +1392,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       function step(now) {
         var t=clamp((now-start)/duration,0,1);
         if (t>=1 || S.open) return button.stopMotion();
-        ctx.clearRect(0,0,rect[2],rect[3]);
+        ctx.clearRect(-pad,-pad,ctx.canvas.width,ctx.canvas.height);
         draw(t,direction);
         ctx.canvas.style.opacity=Math.min(1,t*duration/100,(1-t)*duration/180);
         frame=requestAnimationFrame(step);
@@ -1323,18 +1400,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       button.onclick=function (event) {
         if (S.open) return;
         if (reduce || !photo.naturalWidth) return glint(button);
-        if (frame) {
-          if (button===timerGlass) {
-            // Rewind from the current sand level without resetting either pile.
-            var now=performance.now(), progress=(now-start)/duration;
-            if (progress>.22) {
-              var remaining=clamp((1-progress)/.78,0,1);
-              var inverse=.5-Math.sin(Math.asin(1-2*remaining)/3);
-              start=now-duration*.22*inverse;
-            }
-          }
-          return;
-        }
+        if (frame) return;
         if (!draw) draw=make(photo,rect,phone,ctx);
         var box=button.getBoundingClientRect();
         direction=event.detail && event.clientX<box.left+box.width/2 ? -1 : 1;
@@ -1342,7 +1408,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       };
     }
     attach(ivy,phone?[53,260,207,284]:[404,44,188,225],rustle,1900);
-    attach(timerGlass,phone?[802,1066,120,140]:[1369,530,120,120],rewindSand,6500);
+    attach(timerGlass,phone?[641,966,300,330]:[1279,440,300,300],flipGlass,6500);
   }
 
   // The two photos have different pivots. Trace the original brass in crop
