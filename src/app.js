@@ -90,6 +90,85 @@
   }
   function coverImg(v) { return 'url(cover-' + v.id + '.webp)'; }
 
+  // The two photos have different pivots. Trace the original brass in crop
+  // coordinates at 3x resolution, with each pan hinged to the moving beam.
+  var balance = el('button', 'hot-scale'), balanceFrame, nextSide = 1;
+  balance.type = 'button';
+  balance.setAttribute('aria-label', 'Tip the scales of justice');
+
+  function fitScale(p, phone) {
+    cancelAnimationFrame(balanceFrame);
+    balanceFrame = 0;
+    balance.classList.remove('moving');
+    var crop = phone ? [450, 330, 200, 180] : [920, 90, 200, 170];
+    pos(balance, crop);
+    var center = phone ? 305 : 298, pivot = 95;
+    var left = phone ? 148 : 151, right = phone ? 464 : 446;
+    var hinge = phone ? 109 : 106, rim = phone ? 346 : 331;
+    var height = crop[3] * 3;
+    function piece(id, path) {
+      return '<clipPath id="scale-' + id + '"><path d="' + path + '"/></clipPath>' +
+        '<use href="#scale-photo" clip-path="url(#scale-' + id + ')"/>';
+    }
+    function pan(id, x) {
+      return '<g class="pan">' + piece(id, 'M' + (x - 9) + ' 117 h18 v26 l79 ' + (rim - 147) +
+        ' l10 21 q-12 47 -97 43 q-82 0 -97 -43 l10 -21 L' + (x - 9) + ' 143Z') + '</g>';
+    }
+    var arm = phone ?
+      'M132 109 Q138 82 160 100 C208 111 234 44 292 78 H324 C373 46 408 115 450 99 Q477 78 480 111 L470 124 H450 C404 133 367 81 346 111 H264 C243 86 208 133 158 120 L141 125Z' :
+      'M135 109 Q139 80 164 99 C203 113 230 49 286 80 H315 C361 46 399 116 433 99 Q456 79 461 109 L454 123 H431 C389 128 350 80 334 111 H261 C238 90 213 133 160 119 L144 124Z';
+    var post = phone ? 'M287 65 H325 V125 H287Z' : 'M284 65 H320 V125 H284Z';
+    balance.innerHTML = '<svg aria-hidden="true" viewBox="0 0 600 ' + height + '" preserveAspectRatio="none">' +
+      '<defs><image id="scale-photo" href="' + p.img + '" x="-' + crop[0]*3 + '" y="-' + crop[1]*3 +
+      '" width="' + p.w*3 + '" height="' + p.h*3 + '"/>' +
+      '<linearGradient id="scale-wood" x2="0" y2="1"><stop stop-color="#0b0402"/><stop offset="1" stop-color="#361403"/></linearGradient></defs>' +
+      '<path fill="url(#scale-wood)" d="M' + (left-20) + ' 68 H' + (center-11) + ' V124 H' + (left+19) +
+      ' L' + (left+100) + ' ' + (rim+22) + ' q-100 80 -200 0Z M' + (right+20) + ' 68 H' + (center+11) +
+      ' V124 H' + (right-19) + ' L' + (right-100) + ' ' + (rim+22) + ' q100 80 200 0Z"/>' +
+      '<g class="beam">' + pan('left', left) + pan('right', right) + piece('arm', arm) + '</g>' + piece('post', post) + '</svg>';
+
+    var beam = balance.querySelector('.beam'), pans = balance.querySelectorAll('.pan');
+    var angle = 0, speed = 0, last = 0;
+    function tick(now) {
+      var dt = Math.min(.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      // Exact damped spring step so the motion stays consistent across refresh rates.
+      var decay = Math.exp(-2.35 * dt), c = Math.cos(9 * dt), s = Math.sin(9 * dt);
+      var v = (speed + 2.35 * angle) / 9;
+      var a = decay * (angle * c + v * s);
+      speed = decay * 9 * (v * c - angle * s) - 2.35 * a;
+      angle = a;
+      if (Math.abs(angle) + Math.abs(speed) / 9 < .09) {
+        angle = speed = balanceFrame = 0;
+        balance.classList.remove('moving');
+        return;
+      }
+      beam.setAttribute('transform', 'rotate(' + a + ' ' + center + ' ' + pivot + ')');
+      pans.forEach(function (pan, i) {
+        pan.setAttribute('transform', 'rotate(' + (-a * .96) + ' ' + (i ? right : left) + ' ' + hinge + ')');
+      });
+      balanceFrame = requestAnimationFrame(tick);
+    }
+    balance.onclick = function (e) {
+      if (S.open) return;
+      if (reduce) {
+        balance.animate([{backgroundColor:'rgba(255,196,90,.22)'},{backgroundColor:'transparent'}], 380);
+        return;
+      }
+      var box = balance.getBoundingClientRect(), x = (e.clientX - box.left) / box.width;
+      var side = !e.detail || Math.abs(x - .5) < .1 ? nextSide : x < .5 ? -1 : 1;
+      nextSide = -side;
+      // Bound the swing even when the visitor taps several times in a row.
+      var amplitude = 16;
+      speed = side * 9 * Math.sqrt(Math.max(0, amplitude * amplitude - angle * angle)) - 2.35 * angle;
+      if (!balanceFrame) {
+        last = performance.now();
+        balance.classList.add('moving');
+        balanceFrame = requestAnimationFrame(tick);
+      }
+    };
+  }
+
   function buildScene() {
     VOLS.forEach(function (v) {
       var nb = el('button', 'nv', esc(v.label));
@@ -123,6 +202,7 @@
     rl.href = 'resume.pdf'; rl.target = '_blank'; rl.rel = 'noopener';
     nav.appendChild(rl);
 
+    world.appendChild(balance);
     var gb = el('button', 'hot-globe', '<span class="vh">Open The Willis Writ newspaper</span>');
     gb.type = 'button'; gb.setAttribute('data-id', 'news');
     var gc = el('div', 'globe-cap', '<span>The Willis Writ</span>');
@@ -154,6 +234,7 @@
       v.rect = p.rect[v.id];
       pos(v.slot, v.rect); pos(v.hs, v.rect); pos(v.hot, v.rect);
     });
+    fitScale(p, key === 'p');
     if (S.globe && p.globe) {
       var g = p.globe;
       pos(S.globe, g);
