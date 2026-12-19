@@ -1272,14 +1272,6 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   function flipGlass(photo, rect, phone, ctx) {
     var plate=cropPhoto(photo,rect), cx=phone?221:150, cy=phone?170:150;
     var rx=phone?30:26, ry=phone?66:54;
-    var bulb=new Path2D('M-2 0 C-9 13 -37 32 -18 53 Q0 55 18 53 C37 32 9 13 2 0Z');
-    // Trace the two photographed frames separately, including finials and feet.
-    var brass=layer(300,330);
-    var outline=new Path2D(phone ?
-      'M159 80V75Q160 71 180 70L178 63Q182 60 187 64L185 69H220L218 63Q223 60 226 64L224 69H254L252 63Q257 60 261 64L259 70Q287 72 281 80L275 82V94L260 97L265 106L261 110L265 122H261V224L265 230L261 234L265 245L261 247V250L280 255V272L293 277V295Q225 312 152 292V276L164 268V254L179 249L176 242L179 233L176 226L180 223V124L176 120L180 112L176 106L180 97L166 94V82Z M190 98V245L203 246L196 236H242L236 246H251V98Z' :
-      'M96 77V72L114 69L112 63Q117 60 121 64L119 68H148L146 63Q151 60 154 64L152 68H179L177 63Q182 60 187 64L185 69L203 73V78L197 80V88L184 90L189 98L185 104L188 111L185 113V194L189 199L185 203L189 211L185 217L204 222V239L215 244V261Q151 270 90 257V242L100 237V222L114 218L112 207L115 202L112 196L115 193V112L111 109L114 102L111 97L115 89L103 88V80Z M123 90V215L135 214L128 204H172L166 214H177V90Z');
-    brass.clip(outline,'evenodd');
-    brass.drawImage(plate.canvas,0,0);
     var back=layer(300,330);
     back.drawImage(plate.canvas,0,0);
     // Copy matching rows from the neighbouring book spines and desk.
@@ -1313,85 +1305,167 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       }
     }
     back.putImageData(grain,0,desk);
-    function chamber(side,level,tilt) {
-      ctx.save();
-      ctx.scale(rx/26,side*ry/54);
-      ctx.clip(bulb);
-      ctx.save();
-      ctx.scale(26/rx,-54/ry);
-      ctx.globalAlpha=1;
-      ctx.drawImage(plate.canvas,-cx,-cy);
-      ctx.restore();
-      if(level>0) {
-        // Keep the free surface level as gravity shifts the pile.
-        ctx.rotate(-tilt);
-        var edge=tilt===0?54-18*level:
-          34*Math.cos(tilt)+5*Math.abs(Math.sin(tilt))+32*(1-Math.cbrt(level));
-        var gold=ctx.createLinearGradient(-25,0,25,0);
-        gold.addColorStop(0,'#ffedcc'); gold.addColorStop(.5,'#edbb89'); gold.addColorStop(1,'#985632');
-        ctx.fillStyle=gold;
-        ctx.fillRect(-70,edge,140,130);
-        ctx.fillStyle='#ffe1b9';
-        ctx.beginPath(); ctx.moveTo(-70,edge);
-        ctx.lineTo(0,edge-9*level*Math.max(0,Math.cos(tilt))); ctx.lineTo(70,edge);
-        ctx.quadraticCurveTo(0,edge+4,-70,edge); ctx.fill();
+    // Rotate a rigid frame about its waist. Its axis has a small sideways
+    // component so both ends remain legible when the glass faces the viewer.
+    var height=phone?101:85, post=phone?37:32, rim=phone?62:54;
+    var profile=[[0,.045],[.17,.29],[.39,.69],[.56,.93],[.68,1],
+      [.8,.96],[.91,.83],[.99,.68],[1,0]];
+    var rings=[], grains=[];
+    for(var i=1;i<profile.length;i++) {
+      var a=profile[i-1], b=profile[i];
+      for(var j=0;j<6;j++) {
+        var y=ry*(a[0]+(b[0]-a[0])*j/6);
+        var r=rx*(a[1]+(b[1]-a[1])*j/6);
+        rings.push([y,r]);
+        // Equal-volume samples for the free surface at different inclinations.
+        for(var k=0;k<Math.round(r*r*(b[0]-a[0])*.65);k++) {
+          grains.push([y,r*Math.sqrt((k*.618034)%1)*Math.cos(k*2.4)]);
+        }
       }
-      ctx.restore();
     }
-    // A horizontal axle keeps the waist fixed. The near brass end hides
-    // the rails and bulbs as they pass through the edge-on position.
-    var radius=phone?67:59, height=phone?115:99;
-    var metal=ctx.createRadialGradient(-radius*.32,-radius*.38,1,0,0,radius);
-    ['#cd8952','#8d4822','#52220d','#2f1107','#92401a','#241005'].forEach(function(color,i){
-      metal.addColorStop(i/5,color);
-    });
-    function endFace(y,depth,near) {
-      ctx.save();
-      ctx.translate(0,y);
-      ctx.scale(near?1+.06*depth:1-.08*depth,depth);
-      ctx.globalAlpha=Math.min(1,depth*3);
-      ctx.fillStyle=near?metal:"#3b190c";
-      ctx.beginPath(); ctx.arc(0,0,radius,0,2*Math.PI); ctx.fill();
-      [1,.96,.89,.86,.83].forEach(function(r,i) {
-        ctx.strokeStyle=i%2?'#ffca8199':'#321206cc';
-        ctx.lineWidth=i%2?1:2;
-        ctx.beginPath(); ctx.arc(0,0,radius*r,0,2*Math.PI); ctx.stroke();
-      });
-      ctx.restore();
+    var bulb=new Path2D('M-2 0 C-9 13 -37 32 -18 53 Q0 55 18 53 C37 32 9 13 2 0Z');
+    var surfaces=[];
+    function sandHeight(angle,amount) {
+      var key=Math.floor(angle*60/Math.PI);
+      if(!surfaces[key]) {
+        var tilt=key*Math.PI/60;
+        surfaces[key]=grains.map(function(g){
+          return g[0]*Math.cos(tilt)+g[1]*Math.sin(tilt);
+        }).sort(function(a,b){return b-a;});
+      }
+      var levels=surfaces[key];
+      return levels[Math.floor(amount*.43*levels.length)];
     }
+    function gradient(x,r,colors) {
+      var g=ctx.createLinearGradient(x-r,0,x+r,0);
+      colors.forEach(function(c,i){g.addColorStop(i/(colors.length-1),c);});
+      return g;
+    }
+    var metal=['#2a0c03','#823812','#d58c46','#fff2b9','#9b4819','#4c1a07','#220d04','#a65d24','#391709','#160802','#451b0d','#e9b67d','#281107'];
     return function(t) {
-      var u=Math.min(t/.18,1), ease=u*u*(3-2*u);
-      var angle=Math.PI*ease, depth=Math.sin(angle), axis=Math.cos(angle);
+      var u=Math.min(t/.18,1), angle=Math.PI*u*u*u*(10-15*u+6*u*u);
+      var sin=Math.sin(angle), cos=Math.cos(angle);
+      var lateral=phone ? .46 : .64, depth=sin*Math.sqrt(1-lateral*lateral);
+      var span=Math.hypot(cos,sin*lateral), roll=Math.atan2(sin*lateral,cos);
       var drained=clamp((t-.18)/.82,0,1);
       ctx.save();
       ctx.translate(cx,cy);
       if(u<1) {
-        // Limit background replacement to the footprint of the original frame.
         ctx.save();
         ctx.beginPath();
         ctx.rect(phone?-73:-64,60-cy,phone?149:134,phone?258:217);
         ctx.clip();
         ctx.drawImage(back.canvas,-cx,-cy);
         ctx.restore();
-        ctx.fillStyle='rgba(16,5,0,'+(.62-.44*depth)+')';
+        ctx.fillStyle='rgba(16,5,0,'+(.62-.47*sin)+')';
         ctx.beginPath(); ctx.ellipse(0,phone?127:110,phone?71:62,6,0,0,Math.PI*2); ctx.fill();
-        // The far cap shows its inner face between the supports.
-        endFace(-(height-14)*axis,depth,false);
-        if(Math.abs(axis)>.015) {
+      }
+      ctx.rotate(roll);
+      function cap(side) {
+        var y=side*height*span, thick=span*10;
+        var radius=rim*(1+side*.045*depth);
+        var minor=radius*depth+3*span;
+        ctx.fillStyle=gradient(0,radius,metal);
+        ctx.beginPath();
+        ctx.ellipse(0,y-thick,radius,minor,0,Math.PI,2*Math.PI);
+        ctx.ellipse(0,y+thick,radius,minor,0,0,Math.PI);
+        ctx.closePath(); ctx.fill();
+        // Beaded brass trim catches narrow highlights around the rim.
+        [-1,-.72,.68,1].forEach(function(f,i){
+          ctx.strokeStyle=i%2?'#3f1808':'#ffd599';
+          ctx.lineWidth=i%2?2:1;
+          ctx.beginPath(); ctx.ellipse(0,y+f*thick,radius,minor,0,Math.PI,2*Math.PI); ctx.stroke();
+        });
+        var face=y+thick;
+        ctx.save(); ctx.translate(0,face); ctx.scale(1,minor/radius);
+        var sheen=ctx.createRadialGradient(-radius*.32,-radius*.45,0,0,0,radius);
+        sheen.addColorStop(0,'#bd7139'); sheen.addColorStop(.64,'#53200b'); sheen.addColorStop(1,'#200b04');
+        ctx.fillStyle=sheen; ctx.beginPath(); ctx.arc(0,0,radius,0,2*Math.PI); ctx.fill();
+        [.99,.94,.86,.82].forEach(function(f,i){
+          ctx.strokeStyle=i%2?'#401808':'#edb574'; ctx.lineWidth=i%2?2:1;
+          ctx.beginPath(); ctx.arc(0,0,radius*f,0,2*Math.PI); ctx.stroke();
+        });
+        ctx.restore();
+      }
+      function rail(x,z) {
+        var half=(height-8)*span, offset=-depth*z;
+        ctx.fillStyle=gradient(x,4,metal);
+        ctx.fillRect(x-3,offset-half,6,2*half);
+        [-1,1].forEach(function(side){
+          [6,11,22].forEach(function(d,i){
+            ctx.beginPath(); ctx.ellipse(x,offset+side*(half-d*span),i===1?4:6,i===1?6:2,0,0,Math.PI*2); ctx.fill();
+          });
+        });
+      }
+      function chamber(side,amount,tilt,atRest) {
+        ctx.save();
+        ctx.scale(1,side);
+        var shape=new Path2D();
+        rings.forEach(function(ring) {
+          var y=ring[0]*span, r=ring[1];
+          shape.moveTo(r,y); shape.ellipse(0,y,r,Math.max(1.4,r*depth),0,0,Math.PI*2);
+        });
+        if(atRest || depth<.08) {
+          ctx.scale(rx/26,ry/54);
+          ctx.clip(bulb);
+          ctx.scale(26/rx,54/ry);
+        } else ctx.clip(shape);
+        if(!atRest) {
+          ctx.fillStyle=gradient(0,rx,['#ffd7aecc','#8c492766','#edd7c329','#602b1b66','#ffc28ebf']);
+          ctx.fillRect(-rx,-ry,2*rx,3*ry);
+        } else {
+          ctx.scale(-1,-1);
+          ctx.drawImage(plate.canvas,-cx,-cy);
+          ctx.scale(-1,-1);
+        }
+        if(amount>0) {
           ctx.save();
-          ctx.scale(1,Math.abs(axis)*(1-.08*depth));
-          ctx.drawImage(brass.canvas,-cx,-cy);
-          chamber(axis>0?-1:1,0,0);
-          chamber(axis>0?1:-1,1,axis>0?0:Math.PI);
+          ctx.rotate(atRest ? -tilt : -roll);
+          var edge=sandHeight(tilt,amount);
+          var peak=8*amount*Math.max(0,Math.cos(tilt));
+          ctx.fillStyle=gradient(0,rx,['#ffedcd','#edbd8c','#9d5934']);
+          ctx.beginPath(); ctx.moveTo(-100,100); ctx.lineTo(-100,edge);
+          ctx.lineTo(-rx,edge); ctx.lineTo(0,edge-peak); ctx.lineTo(rx,edge);
+          ctx.lineTo(100,edge); ctx.lineTo(100,100); ctx.fill();
+          ctx.fillStyle='#ffe2b9'; ctx.beginPath(); ctx.moveTo(-rx,edge);
+          ctx.lineTo(0,edge-peak); ctx.lineTo(rx,edge);
+          ctx.quadraticCurveTo(0,edge+3,-rx,edge); ctx.fill();
           ctx.restore();
         }
-        endFace((height+8)*axis*(1-.08*depth),depth,true);
+        if(!atRest) {
+          ctx.fillStyle='#fff3d3ab';
+          ctx.beginPath(); ctx.ellipse(-rx*.65,ry*.72*span,1.6,5,-.4,0,Math.PI*2); ctx.fill();
+        }
         ctx.restore();
-        return;
       }
-      ctx.scale(1,-1);
-      chamber(-1,drained,0);
-      chamber(1,1-drained,Math.PI);
+      if(u<1) {
+        cap(-1); rail(0,-post);
+        rail(-post,0); rail(post,0);
+        [-1,1].forEach(function(side){
+          ctx.save(); ctx.scale(1,side);
+          ctx.fillStyle=gradient(0,rx*.77,metal);
+          ctx.beginPath(); ctx.moveTo(-rx*.77,ry*span-2);
+          ctx.lineTo(-rx*.4,(height-6)*span); ctx.lineTo(rx*.4,(height-6)*span);
+          ctx.lineTo(rx*.77,ry*span-2); ctx.fill();
+          ctx.restore();
+        });
+      }
+      chamber(-1,drained,0,u===1);
+      chamber(1,1-drained,angle,u===1);
+      if(u<1) cap(1);
+      // Blend into the original hardware only when nearly upright. Keep
+      // the inverted sand visible during the handoff to the pouring phase.
+      if(u<1 && u>.89) {
+        ctx.save();
+        ctx.rotate(Math.PI-roll);
+        var fade=clamp((u-.89)/.11,0,1);
+        ctx.globalAlpha=fade*fade*(3-2*fade);
+        ctx.scale(-1,-1);
+        ctx.drawImage(plate.canvas,-cx,-cy);
+        ctx.scale(-1,-1);
+        chamber(-1,0,0,true); chamber(1,1,Math.PI,true);
+        ctx.restore();
+      }
       if(drained>0) {
         var length=(ry-ry*.48*drained)*Math.min(1,drained*35);
         ctx.fillStyle='rgba(255,222,170,.65)';
@@ -1431,7 +1505,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         if (t>=1 || S.open) return button.stopMotion();
         ctx.clearRect(-pad,-pad,ctx.canvas.width,ctx.canvas.height);
         draw(t,direction);
-        ctx.canvas.style.opacity=Math.min(1,t*duration/100,(1-t)*duration/180);
+        ctx.canvas.style.opacity=Math.min(1,t*duration/(button===timerGlass?155:100),(1-t)*duration/180);
         frame=requestAnimationFrame(step);
       }
       button.onclick=function (event) {
