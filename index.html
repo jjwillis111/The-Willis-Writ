@@ -1224,34 +1224,47 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     ];
     // Cache a tapered rotation field around each petiole. Sample the original
     // every frame so fine veins stay intact and no cutout edge can appear.
+    var dx=new Float32Array(w*h), dy=new Float32Array(w*h);
+    var weights=new Float32Array(w*h), active=[];
     var patches=stems.map(function (s) {
-      var points=[], radius=s[4];
+      var points=[], radius=Math.round(s[4]*1.55);
       for(var y=s[3]-radius;y<=s[3]+radius;y++) {
         for(var x=s[2]-radius;x<=s[2]+radius;x++) {
           var f=1-((x-s[2])**2+(y-s[3])**2)/(radius*radius);
-          if(f<=0 || x<3 || y<3 || x>=w-3 || y>=h-3) continue;
-          var weight=f*f*(3-2*f);
-          points.push(4*(y*w+x),(y-s[1])*weight,(s[0]-x)*weight);
+          if(f<=0 || x<1 || y<1 || x>=w-1 || y>=h-1) continue;
+          var k=y*w+x, weight=f*f*(3-2*f);
+          if(!weights[k]) active.push(k);
+          weights[k]+=weight;
+          points.push(k,(y-s[1])*weight,(s[0]-x)*weight);
         }
       }
       return new Float32Array(points);
     });
     return function(t,direction) {
       var src=source.data, dst=out.data;
+      dx.fill(0); dy.fill(0);
       patches.forEach(function(points,i) {
-        var delay=(direction>0?1-stems[i][2]/w:stems[i][2]/w)*.16+i*.006;
+        var delay=(direction>0?1-stems[i][2]/w:stems[i][2]/w)*.14+i*.004;
         var u=clamp((t-delay)/(1-delay),0,1);
-        var angle=direction*.085*Math.sin((11+i%4)*u)*Math.exp(-3.6*u)*(1-u);
+        var angle=direction*(phone ? .265 : .18)*Math.sin((13+i%3)*u)*Math.exp(-1.65*u)*(1-u*u);
         for(var j=0;j<points.length;j+=3) {
-          var p=points[j], dx=angle*points[j+1], dy=angle*points[j+2];
-          var a=Math.floor(dx), b=Math.floor(dy), q=p+4*(a+b*w);
-          dx-=a; dy-=b;
-          for(var c=0;c<3;c++,q++) {
-            dst[p+c]=(1-dy)*((1-dx)*src[q]+dx*src[q+4])+
-              dy*((1-dx)*src[q+4*w]+dx*src[q+4*w+4]);
-          }
+          var k=points[j];
+          dx[k]+=angle*points[j+1];
+          dy[k]+=angle*points[j+2];
         }
       });
+      // Blend overlapping stems before sampling so adjacent leaves move together.
+      for(var n=0;n<active.length;n++) {
+        var k=active[n], x=k%w, y=(k-x)/w;
+        var scale=Math.min(1,x/12,y/12,(w-1-x)/12,(h-1-y)/12)/Math.max(1,weights[k]);
+        var sx=clamp(x+dx[k]*scale,0,w-1.001), sy=clamp(y+dy[k]*scale,0,h-1.001);
+        var a=Math.floor(sx), b=Math.floor(sy), q=4*(a+b*w);
+        sx-=a; sy-=b;
+        for(var c=0;c<3;c++,q++) {
+          dst[4*k+c]=(1-sy)*((1-sx)*src[q]+sx*src[q+4])+
+              sy*((1-sx)*src[q+4*w]+sx*src[q+4*w+4]);
+        }
+      }
       ctx.putImageData(out,0,0);
     };
   }
@@ -1325,36 +1338,60 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       }
       ctx.restore();
     }
-    return function(t,direction) {
-      var u=Math.min(t/.21,1), lift=Math.sin(Math.PI*u)**2;
-      var v=clamp((u-.12)/.76,0,1), ease=v*v*(3-2*v);
-      var angle=direction*Math.PI*ease, drained=clamp((t-.21)/.79,0,1);
+    // A horizontal axle keeps the waist fixed. The near brass end hides
+    // the rails and bulbs as they pass through the edge-on position.
+    var radius=phone?67:59, height=phone?115:99;
+    var metal=ctx.createRadialGradient(-radius*.32,-radius*.38,1,0,0,radius);
+    ['#cd8952','#8d4822','#52220d','#2f1107','#92401a','#241005'].forEach(function(color,i){
+      metal.addColorStop(i/5,color);
+    });
+    function endFace(y,depth,near) {
+      ctx.save();
+      ctx.translate(0,y);
+      ctx.scale(near?1+.06*depth:1-.08*depth,depth);
+      ctx.globalAlpha=Math.min(1,depth*3);
+      ctx.fillStyle=near?metal:"#3b190c";
+      ctx.beginPath(); ctx.arc(0,0,radius,0,2*Math.PI); ctx.fill();
+      [1,.96,.89,.86,.83].forEach(function(r,i) {
+        ctx.strokeStyle=i%2?'#ffca8199':'#321206cc';
+        ctx.lineWidth=i%2?1:2;
+        ctx.beginPath(); ctx.arc(0,0,radius*r,0,2*Math.PI); ctx.stroke();
+      });
+      ctx.restore();
+    }
+    return function(t) {
+      var u=Math.min(t/.18,1), ease=u*u*(3-2*u);
+      var angle=Math.PI*ease, depth=Math.sin(angle), axis=Math.cos(angle);
+      var drained=clamp((t-.18)/.82,0,1);
       ctx.save();
       ctx.translate(cx,cy);
       if(u<1) {
+        // Limit background replacement to the footprint of the original frame.
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(phone?-73:-64,60-cy,phone?149:134,phone?258:217);
+        ctx.clip();
         ctx.drawImage(back.canvas,-cx,-cy);
-        ctx.fillStyle='rgba(16,5,0,'+(.62-.45*lift)+')';
+        ctx.restore();
+        ctx.fillStyle='rgba(16,5,0,'+(.62-.44*depth)+')';
         ctx.beginPath(); ctx.ellipse(0,phone?127:110,phone?71:62,6,0,0,Math.PI*2); ctx.fill();
-        ctx.translate(phone?-99*lift:0,-(phone?18:43)*lift);
-        ctx.rotate(angle);
-        // Match the cap and pedestal silhouettes through the turn. Draw
-        // the rails once, with the two end pieces meeting them at the collars.
-        var reversed=ease>.5, mix=reversed?1-ease:ease;
-        if(reversed) ctx.rotate(Math.PI);
-        var collar=phone?74:61, top=cy-60-collar;
-        var bottom=(phone?305:266)-cy-collar;
-        var delta=(bottom-top)*mix;
-        var width=phone?1.16:1.14;
-        var capWidth=1+(width-1)*mix, footWidth=1-(1-1/width)*mix;
-        ctx.drawImage(brass.canvas,0,cy-collar,300,2*collar,-cx,-collar,300,2*collar);
-        ctx.drawImage(brass.canvas,0,60,300,top,-cx*capWidth,-collar-top-delta,300*capWidth,top+delta+.5);
-        ctx.drawImage(brass.canvas,0,cy+collar,300,bottom,-cx*footWidth,collar-.5,300*footWidth,bottom-delta+.5);
-        if(reversed) ctx.rotate(-Math.PI);
-      } else {
-        ctx.rotate(angle);
+        // The far cap shows its inner face between the supports.
+        endFace(-(height-14)*axis,depth,false);
+        if(Math.abs(axis)>.015) {
+          ctx.save();
+          ctx.scale(1,Math.abs(axis)*(1-.08*depth));
+          ctx.drawImage(brass.canvas,-cx,-cy);
+          chamber(axis>0?-1:1,0,0);
+          chamber(axis>0?1:-1,1,axis>0?0:Math.PI);
+          ctx.restore();
+        }
+        endFace((height+8)*axis*(1-.08*depth),depth,true);
+        ctx.restore();
+        return;
       }
+      ctx.scale(1,-1);
       chamber(-1,drained,0);
-      chamber(1,1-drained,angle);
+      chamber(1,1-drained,Math.PI);
       if(drained>0) {
         var length=(ry-ry*.48*drained)*Math.min(1,drained*35);
         ctx.fillStyle='rgba(255,222,170,.65)';
@@ -1407,7 +1444,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         start=performance.now(); button.classList.add('moving'); step(start);
       };
     }
-    attach(ivy,phone?[53,260,207,284]:[404,44,188,225],rustle,1900);
+    attach(ivy,phone?[53,260,207,284]:[404,44,188,225],rustle,1750);
     attach(timerGlass,phone?[641,966,300,330]:[1279,440,300,300],flipGlass,6500);
   }
 
