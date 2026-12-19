@@ -1,6 +1,123 @@
 {
- "updated": "2026-12-19T01:23:26Z",
+ "updated": "2026-12-19T10:07:01Z",
  "items": [
+  {
+   "section": "congress",
+   "title": "H.R. 11270 (ENR) - Farm, Food, and National Security Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11270enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:47:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 1744 (ENR) - Providing Our Regional Companions Upgraded Protection in Nefarious Environments Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s1744enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:44:05Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 1939 (ENR) - Bring Animals Relief and Kibble Act of 2025",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s1939enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:44:05Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 2273 (ENR) - Wyoming Education Trust Modernization Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s2273enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:44:05Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 1135 (ENR) - An Act To amend the National Trails System Act to direct the Secretary of Agriculture to conduct a study on the feasibility of designating the Bonneville Shoreline Trail.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s1135enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:44:05Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 2437 (ENR) - Snow Water Supply Forecasting Program Reauthorization Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s2437enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:43:09Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 432 (ENR) - Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s432enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:43:09Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 3798 (ENR) - Safe Access to Cash Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s3798enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:43:09Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 3219 (ENR) - Albuquerque Indian School Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s3219enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:43:09Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 4009 (ENR) - Falun Gong and Victims of Forced Organ Harvesting Protection Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s4009enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:43:09Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 2933 (ENR) - An Act To redesignate a playground in the New River Gorge National Park and Preserve in the State of West Virginia as the \"Hearts of Gold Playground: In Honor of West Virginia Children and Families Impacted by Childhood Cancer\".",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s2933enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:43:09Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 5910 (IS) - Preventing Elected Leaders from Owning Securities and Investments (PELOSI) Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s5910is",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-19T06:43:08Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "section": "congress",
+   "title": "S. 6019 (ENR) - James T. Woods Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s6019enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-19T06:33:05Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-19"
+  },
   {
    "section": "sec",
    "title": "Statement on Rescinding Regulation NMS Rules 611 and 610(e)",
@@ -296,15 +413,6 @@
   },
   {
    "section": "congress",
-   "title": "H.R. 9327 (ENR) - Providing Emotional Assistance with Relief and Love Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr9327enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:54:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
    "title": "H.R. 2385 (RFS) - Creating Resources for Every American To Experiment with Artificial Intelligence Act of 2026",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr2385rfs",
    "source": "GovInfo · Bill or resolution",
@@ -314,110 +422,11 @@
   },
   {
    "section": "congress",
-   "title": "H.R. 4382 (ENR) - America’s Olympic and Paralympic Games Commemorative Coins Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr4382enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:53:01Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
    "title": "H.R. 5584 (RFS) - Literacy in Future Technologies Artificial Intelligence Act",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr5584rfs",
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-17T05:53:01Z",
    "feed": "gpo-bills",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2247 (ENR) - Airmen Certificate Accessibility Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2247enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:53:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2785 (ENR) - New Mexico Land Grant-Mercedes Historical or Traditional Use Cooperation and Coordination Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2785enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:53:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "S. 1759 (ENR) - Supersonic Aviation Modernization Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s1759enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:51:05Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "S. 2666 (ENR) - Foreign Robocall Elimination Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s2666enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:51:05Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "S. 1510 (ENR) - Civil Rights Cold Case Records Collection Reauthorization Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s1510enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:51:05Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "H. Con. Res. 128 (ENR) - Providing for corrections in the enrollment of H.R. 1520.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hconres128enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:51:05Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "S. 1092 (ENR) - Wastewater Infrastructure Pollution Prevention and Environmental Safety Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s1092enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:51:05Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "S. 252 (ENR) - Guidance Out Of Darkness Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s252enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:51:04Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "S. 3321 (ENR) - FAIR Leave Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s3321enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:51:04Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "S. 5948 (ENR) - An Act To amend the Toxic Substances Control Act to extend the fee authority, and for other purposes.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s5948enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-17T05:50:06Z",
-   "feed": "gpo-enrolled",
    "retrieved": "2026-12-19"
   },
   {
@@ -558,7 +567,7 @@
   },
   {
    "section": "scotus",
-   "title": "Court agrees to decide whether federal government may take President Trump’s place in E. Jean Carroll suit",
+   "title": "Court agrees to hear Trump administration's appeal in E. Jean Carroll suit",
    "url": "https://www.scotusblog.com/2026/12/court-agrees-to-decide-whether-federal-government-may-take-president-trumps-place-in-and-dispose/",
    "source": "SCOTUSblog",
    "date": "2026-12-16T15:44:45Z",
@@ -1340,7 +1349,8 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-19"
+   "retrieved": "2026-12-19",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -1430,7 +1440,8 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-19"
+   "retrieved": "2026-12-19",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1820,7 +1831,7 @@
  "status": {
   "sec-press": "ok (25)",
   "sec-lit": "error: HTTP 403 (kept 24) (indexed 15)",
-  "sec-admin": "error: HTTP 403 (kept 24) (indexed 6)",
+  "sec-admin": "error: HTTP 403 (kept 24)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (8)",
@@ -1841,7 +1852,7 @@
   "dataprotection": "ok (10)",
   "gpo-enrolled": "ok (100)",
   "gpo-laws": "ok (100)",
-  "gpo-bills": "ok (3)",
+  "gpo-bills": "ok (1)",
   "scotusblog": "ok (25)"
  }
 }
