@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:29:56Z",
+ "updated": "2026-12-19T19:52:07Z",
  "items": [
   {
    "section": "congress",
@@ -342,7 +342,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-19"
+   "retrieved": "2026-12-19",
+   "cached": true
   },
   {
    "section": "sec",
@@ -373,7 +374,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-19"
+   "retrieved": "2026-12-19",
+   "cached": true
   },
   {
    "section": "scotus",
@@ -1828,7 +1830,7 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24) (indexed 16)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 14)",
   "sec-admin": "error: HTTP 403 (kept 24) (indexed 6)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
