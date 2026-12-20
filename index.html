@@ -1261,19 +1261,64 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       }
       return new Float32Array(points);
     });
+    // Olive and yellow leaf pixels only. Keep the reddish wall, pot and
+    // gilt book spines in the fixed layer, including gaps between vines.
+    var fixed=source.data.slice(), moving=new Uint8Array(w*h);
+    var foreground=new Float32Array(fixed.length), offsets=[-1,1,-w,w];
+    active.forEach(function(k) {
+      var i=k*4, r=fixed[i], g=fixed[i+1], b=fixed[i+2];
+      if(g>13 && g>.68*r && g>1.3*b && r-b>8) moving[k]=1;
+    });
+    // Fill just the exposed margins from stationary neighbours. Store the
+    // leaf colours premultiplied so sampling never drags wood into a gap.
+    // Close tiny gaps in the colour key along veins and sunlit edges.
+    var seeds=moving.slice();
+    active.forEach(function(k) {
+      if(seeds[k]) return;
+      var near=seeds[k-1]+seeds[k+1]+seeds[k-w]+seeds[k+w];
+      var i=k*4;
+      if(near>=2 || (near && fixed[i+1]>.54*fixed[i])) moving[k]=1;
+    });
+    var mask=moving.slice();
+    var edge=active.filter(function(k) {
+      return moving[k] && offsets.some(function(d){return !moving[k+d];});
+    });
+    for(var pass=0;pass<12 && edge.length;pass++) {
+      var next=[];
+      edge.forEach(function(k) {
+        var i=k*4, count=0, r=0, g=0, b=0;
+        offsets.forEach(function(d) {
+          var n=k+d, j=n*4;
+          if(!moving[n]) { count++; r+=fixed[j]; g+=fixed[j+1]; b+=fixed[j+2]; }
+          else if(moving[n]===1 && !offsets.some(function(o){return !moving[n+o];})) {
+            moving[n]=2; next.push(n);
+          }
+        });
+        fixed[i]=r/count; fixed[i+1]=g/count; fixed[i+2]=b/count;
+      });
+      edge.forEach(function(k){moving[k]=0;});
+      edge=next;
+    }
+    active.forEach(function(k) {
+      var i=k*4;
+      if(mask[k]) {
+        for(var c=0;c<3;c++) foreground[i+c]=source.data[i+c];
+        foreground[i+3]=1;
+      }
+    });
     var bends=new Float32Array(stems.length), speeds=new Float32Array(stems.length);
     function draw(t,direction,dt) {
-      var src=source.data, dst=out.data;
+      var src=foreground, dst=out.data;
       dx.fill(0); dy.fill(0);
       patches.forEach(function(points,i) {
         var delay=(direction>0?1-stems[i][2]/w:stems[i][2]/w)*.14+i*.004;
         var u=clamp((t-delay)/(1-delay),0,1);
-        var angle=direction*(phone ? .265 : .18)*Math.sin((13+i%3)*u)*Math.exp(-1.65*u)*(1-u*u);
+        var angle=direction*(phone ? .20 : .14)*Math.sin((10+i%2)*u)*Math.exp(-1.65*u)*(1-u*u);
         // Damped stem motion continues after the finger changes direction.
-        var speed=speeds[i], bend=bends[i], frequency=15+i%5;
+        var speed=speeds[i], bend=bends[i], frequency=12+i%3;
         speed-=frequency*frequency*bend*dt;
-        speed*=Math.exp(-10*dt);
-        bends[i]=clamp(bend+speed*dt,-.31,.31);
+        speed*=Math.exp(-15*dt);
+        bends[i]=clamp(bend+speed*dt,-.21,.21);
         speeds[i]=speed;
         angle+=bends[i];
         for(var j=0;j<points.length;j+=3) {
@@ -1289,8 +1334,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         var sx=clamp(x+dx[k]*scale,0,w-1.001), sy=clamp(y+dy[k]*scale,0,h-1.001);
         var a=Math.floor(sx), b=Math.floor(sy), q=4*(a+b*w);
         sx-=a; sy-=b;
+        var alpha=(1-sy)*((1-sx)*src[q+3]+sx*src[q+7])+
+          sy*((1-sx)*src[q+4*w+3]+sx*src[q+4*w+7]);
         for(var c=0;c<3;c++,q++) {
-          dst[4*k+c]=(1-sy)*((1-sx)*src[q]+sx*src[q+4])+
+          dst[4*k+c]=(1-alpha)*fixed[4*k+c]+(1-sy)*((1-sx)*src[q]+sx*src[q+4])+
               sy*((1-sx)*src[q+4*w]+sx*src[q+4*w+4]);
         }
       }
@@ -1302,7 +1349,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         var distance=((x-s[2])/65)**2+((y-s[3])/78)**2;
         // Inverse sampling moves the photograph opposite the sample offset.
         var gain=.16+.84*Math.exp(-distance);
-        speeds[i]=clamp(speeds[i]-travel*gain*.24,-8,8);
+        speeds[i]=clamp(speeds[i]-travel*gain*.18,-5,5);
       });
     };
     return draw;
@@ -1424,6 +1471,19 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     }
     // Composite the desk, shadow and frame together before fading to the
     // photograph. The sand remains independent throughout the handoff.
+    // Pre-blur the photographed silhouette once, then project it onto the
+    // desk each frame. This avoids a live blur on the phone's render path.
+    var silhouette=layer(340,340), soft=layer(340,340);
+    silhouette.drawImage(brass.canvas,170-cx,170-cy);
+    silhouette.globalAlpha=.48;
+    silhouette.drawImage(glass.canvas,170-cx,170-cy);
+    silhouette.globalAlpha=1;
+    silhouette.globalCompositeOperation='source-in';
+    silhouette.fillStyle='#0c0401';
+    silhouette.fillRect(0,0,340,340);
+    soft.filter='blur(7px)';
+    soft.drawImage(silhouette.canvas,0,0);
+    var lit=layer(300,330);
     var scene=layer(ctx.canvas.width,ctx.canvas.height);
     var pad=(scene.canvas.width-rect[2])/2;
     function smooth(x) { x=clamp(x,0,1); return x*x*(3-2*x); }
@@ -1440,25 +1500,53 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         scene.translate(cx+pad,cy+pad);
         scene.drawImage(back.canvas,left,60,right-left,desk+rows-60,
           left-cx,60-cy,right-left,desk+rows-60);
-        // A soft, broad shadow in flight contracts under the foot at rest.
+        var rise=lift*(15+6*Math.sin(angle)**2);
+        // Contact darkens as the foot approaches the desk. The cast
+        // shadow extends away from the warm light at upper left.
         scene.save();
-        scene.translate(0,contact);
-        scene.scale((phone?80:69)*(1+.12*lift),7+11*lift);
+        scene.beginPath();
+        scene.rect(-cx,desk-cy,300,rows);
+        scene.clip();
+        scene.save();
+        scene.translate(14+10*lift,contact-7);
+        scene.transform(.78,0,-.12,.15,0,0);
+        scene.rotate(angle);
+        scene.globalAlpha=.83*lift;
+        scene.drawImage(soft.canvas,-170,-170);
+        scene.restore();
+        scene.translate(6*lift,contact-4*lift);
+        scene.scale((phone?82:71)*(1+.24*lift),8+12*lift);
         var shadow=scene.createRadialGradient(0,0,0,0,0,1);
-        shadow.addColorStop(0,'rgba(17,5,0,'+(.88-.56*lift)+')');
-        shadow.addColorStop(.68,'rgba(17,5,0,'+(.69-.55*lift)+')');
+        shadow.addColorStop(0,'rgba(9,2,0,'+(.96-.28*lift)+')');
+        shadow.addColorStop(.58,'rgba(12,3,0,'+(.81-.34*lift)+')');
         shadow.addColorStop(1,'rgba(17,5,0,0)');
         scene.fillStyle=shadow;
         scene.fillRect(-1,-1,2,2);
         scene.restore();
-        scene.translate(0,-13*lift);
+        scene.translate(0,-rise);
         scene.rotate(angle);
-        scene.drawImage(brass.canvas,-cx,-cy);
+        // Keep the photographic trim. Move the light across the brass in
+        // room coordinates so the brighter side continues to face the lamp.
+        lit.globalCompositeOperation='source-over';
+        lit.clearRect(0,0,300,330);
+        lit.drawImage(brass.canvas,0,0);
+        lit.globalCompositeOperation='source-atop';
+        var lx=80*Math.cos(angle)+55*Math.sin(angle);
+        var ly=55*Math.cos(angle)-80*Math.sin(angle);
+        var light=lit.createLinearGradient(cx-lx,cy-ly,cx+lx,cy+ly);
+        light.addColorStop(0,'rgba(255,202,121,.19)');
+        light.addColorStop(.48,'rgba(255,195,100,0)');
+        light.addColorStop(1,'rgba(29,9,1,.28)');
+        lit.fillStyle=light;
+        lit.globalAlpha=lift;
+        lit.fillRect(0,0,300,330);
+        lit.globalAlpha=1;
+        scene.drawImage(lit.canvas,-cx,-cy);
         scene.restore();
         ctx.globalAlpha=smooth(Math.min(u,1-u)/.078);
         ctx.drawImage(scene.canvas,-cx-pad,-cy-pad);
         ctx.globalAlpha=1;
-        ctx.translate(0,-13*lift);
+        ctx.translate(0,-rise);
         ctx.rotate(angle);
       }
       ctx.drawImage(glass.canvas,-cx,-cy);
@@ -1614,18 +1702,63 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         balance.classList.remove('moving');
         return;
       }
-      beam.setAttribute('transform', 'rotate(' + a + ' ' + center + ' ' + pivot + ')');
-      pans.forEach(function (pan, i) {
-        pan.setAttribute('transform', 'rotate(' + (-a * .96) + ' ' + (i ? right : left) + ' ' + hinge + ')');
-      });
+      pose(angle);
       balanceFrame = requestAnimationFrame(tick);
     }
-    balance.onclick = function (e) {
-      if (S.open) return;
-      if (reduce || !photo.naturalWidth) return glint(balance);
+    var drag=null, dragged=false;
+    function showBalance() {
       if (!balance.querySelector('canvas')) {
         balance.prepend(woodBehindScale(photo,crop,left,right,rim));
       }
+      balance.classList.add('moving');
+    }
+    function pose(a) {
+      beam.setAttribute('transform', 'rotate(' + a + ' ' + center + ' ' + pivot + ')');
+      pans.forEach(function (pan, i) {
+        pan.setAttribute('transform', 'rotate(' + (-a) + ' ' + (i ? right : left) + ' ' + hinge + ')');
+      });
+    }
+    balance.style.touchAction='pinch-zoom';
+    balance.setAttribute('aria-label','Drag either pan to tip the scales, or press to swing');
+    balance.onpointerdown=function(e) {
+      dragged=false;
+      if(!e.isPrimary || e.button!==0 || S.open || !photo.naturalWidth) return;
+      var box=balance.getBoundingClientRect();
+      drag={id:e.pointerId, y:e.clientY, side:e.clientX<box.left+box.width/2?-1:1,
+        radius:box.width*(right-left)/1200};
+      balance.setPointerCapture(e.pointerId);
+    };
+    balance.onpointermove=function(e) {
+      if(!drag || drag.id!==e.pointerId) return;
+      var dy=e.clientY-drag.y;
+      if(!dragged) {
+        if(Math.abs(dy)<3) return;
+        dragged=true;
+        drag.initial=angle;
+        cancelAnimationFrame(balanceFrame);
+        balanceFrame=speed=0;
+        showBalance();
+      }
+      var shift=Math.sin(drag.initial*Math.PI/180)+drag.side*dy/drag.radius;
+      angle=Math.asin(clamp(shift,-.32,.32))*180/Math.PI;
+      balance.style.setProperty('--swing',Math.min(1,Math.abs(angle)*2));
+      pose(angle);
+    };
+    balance.onpointerup=balance.onpointercancel=balance.onlostpointercapture=function(e) {
+      if(!drag || e.pointerId!==drag.id) return;
+      drag=null;
+      if(!dragged) return;
+      if(reduce || S.open) {
+        angle=speed=0; pose(0); balance.classList.remove('moving');
+      } else {
+        last=performance.now();
+        balanceFrame=requestAnimationFrame(tick);
+      }
+    };
+    balance.onclick = function (e) {
+      if (S.open || (dragged && e.detail)) return;
+      if (reduce || !photo.naturalWidth) return glint(balance);
+      showBalance();
       var box = balance.getBoundingClientRect(), x = (e.clientX - box.left) / box.width;
       var side = !e.detail || Math.abs(x - .5) < .1 ? nextSide : x < .5 ? -1 : 1;
       nextSide = -side;
