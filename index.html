@@ -1623,22 +1623,40 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     reflected.drawImage(glass.canvas,-cx,-cy);
     var lit=layer(300,330);
     var scene=layer(ctx.canvas.width,ctx.canvas.height);
+    // Recover the photographed reflection independently of the brass.
+    // Follow the curved footprint so the original base never shows through.
+    var reflection=layer(300,rows);
+    var stripPixels=plate.getImageData(0,desk,300,rows);
+    for(var y=0;y<rows;y++) {
+      for(var x=0;x<300;x++) {
+        var radial=(x-cx-2)/(phone?71:63);
+        var foot=(phone?304:266)-desk-6*radial*radial;
+        var fade=smooth((y-foot+1)/5)*smooth((1.2-Math.abs(radial))/.22);
+        stripPixels.data[(300*y+x)*4+3]=255*fade;
+      }
+    }
+    reflection.putImageData(stripPixels,0,0);
     var pad=(scene.canvas.width-rect[2])/2;
     function smooth(x) { x=clamp(x,0,1); return x*x*(3-2*x); }
     return function(t) {
-      var u=Math.min(t/.24,1), phase=u*u*u*(10-15*u+6*u*u);
+      var u=Math.min(t/.24,1);
+      // Level the foot before the last few pixels of vertical travel.
+      var turn=clamp((u-.055)/.89,0,1);
+      var phase=turn*turn*turn*(10-15*turn+6*turn*turn);
       var angle=2*Math.PI*phase, drained=clamp((t-.24)/.76,0,1);
       ctx.save();
       ctx.translate(cx,cy);
       if(u<1) {
-        var lift=smooth(Math.min(u,1-u)/.26)**2;
+        var approach=Math.min(u,1-u);
+        var lift=smooth(approach/.255);
         var contact=phone?130:112;
         scene.clearRect(0,0,scene.canvas.width,scene.canvas.height);
         scene.save();
         scene.translate(cx+pad,cy+pad);
         scene.drawImage(back.canvas,left,60,right-left,desk+rows-60,
           left-cx,60-cy,right-left,desk+rows-60);
-        var rise=lift*(15+6*Math.sin(angle)**2);
+        var rise=lift*(17+6*Math.sin(angle)**2);
+        var settle=1-smooth(rise/16);
         // Contact darkens as the foot approaches the desk. The cast
         // shadow extends away from the warm light at upper left.
         scene.save();
@@ -1668,10 +1686,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         scene.translate(0,contact+.21*(contact+rise));
         scene.scale(1,-.21);
         scene.rotate(angle);
-        scene.globalAlpha=.24-.12*lift;
+        scene.globalAlpha=.14*(1-settle);
         scene.drawImage(brass.canvas,-cx,-cy);
         scene.restore();
         scene.restore();
+        scene.globalAlpha=settle;
+        scene.drawImage(reflection.canvas,-cx,desk-cy);
+        scene.globalAlpha=1;
         scene.translate(0,-rise);
         scene.rotate(angle);
         // Keep the photographic trim. Move the light across the brass in
@@ -1695,7 +1716,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         lit.globalAlpha=1;
         scene.drawImage(lit.canvas,-cx,-cy);
         scene.restore();
-        ctx.globalAlpha=smooth(Math.min(u,1-u)/.078);
+        // Only dissolve the silhouette within a subpixel of its resting pose.
+        ctx.globalAlpha=smooth(rise/.85);
         ctx.drawImage(scene.canvas,-cx-pad,-cy-pad);
         ctx.globalAlpha=1;
         ctx.translate(0,-rise);
