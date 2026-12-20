@@ -1300,25 +1300,55 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       }
       if(group.length<24) group.forEach(function(n){moving[n]=0;});
     });
-    var mask=moving.slice();
-    var edge=active.filter(function(k) {
-      return moving[k] && offsets.some(function(d){return !moving[k+d];});
+    // Carry shaded edges with their leaves. The wider exclusion band is
+    // only for background sampling, never for moving the shelf or books.
+    var mask=moving.slice(), fringe=new Uint8Array(w*h);
+    for(var pass=1;pass<=4;pass++) {
+      var prior=moving.slice();
+      active.forEach(function(k) {
+        if(prior[k] || !offsets.some(function(d){return prior[k+d];})) return;
+        moving[k]=1;
+        var i=k*4;
+        if(pass===1 && region[i+3] && fixed[i+1]>.57*fixed[i] && fixed[i+1]>fixed[i+2]*1.12)
+          mask[k]=1;
+        else if(pass<=2 && region[i+3] && fixed[i+1]>.57*fixed[i]) fringe[k]=1;
+      });
+    }
+    // Close isolated pinholes between shaded pixels without expanding
+    // the colour key across a straight book or moulding edge.
+    var leaves=mask.slice();
+    active.forEach(function(k) {
+      if(!fringe[k]) return;
+      if((leaves[k-1] && leaves[k+1]) || (leaves[k-w] && leaves[k+w])) {
+        mask[k]=1; fringe[k]=0;
+      }
     });
-    for(var pass=0;pass<12 && edge.length;pass++) {
+    // Fill each ring from the completed outer ring, then diffuse across
+    // the fill to remove streaks. Cache this plate for both swipe directions.
+    var holes=active.filter(function(k){return moving[k];});
+    var edge=holes.filter(function(k){
+      return offsets.some(function(d){return !moving[k+d];});
+    });
+    edge.forEach(function(k){moving[k]=2;});
+    while(edge.length) {
       var next=[];
-      edge.forEach(function(k) {
-        var i=k*4, count=0, r=0, g=0, b=0;
-        offsets.forEach(function(d) {
-          var n=k+d, j=n*4;
-          if(!moving[n]) { count++; r+=fixed[j]; g+=fixed[j+1]; b+=fixed[j+2]; }
-          else if(moving[n]===1 && !offsets.some(function(o){return !moving[n+o];})) {
-            moving[n]=2; next.push(n);
-          }
+      edge.forEach(function(k){
+        var count=0,r=0,g=0,b=0;
+        offsets.forEach(function(d){
+          var n=k+d,j=n*4;
+          if(!moving[n]) {count++;r+=fixed[j];g+=fixed[j+1];b+=fixed[j+2];}
+          else if(moving[n]===1) {moving[n]=2;next.push(n);}
         });
-        fixed[i]=r/count; fixed[i+1]=g/count; fixed[i+2]=b/count;
+        fixed[k*4]=r/count;fixed[k*4+1]=g/count;fixed[k*4+2]=b/count;
       });
       edge.forEach(function(k){moving[k]=0;});
-      edge=next;
+      edge=next.filter(function(k){return moving[k];});
+    }
+    for(var pass=0;pass<10;pass++) {
+      for(var j=0;j<holes.length;j++) {
+        var i=holes[j]*4;
+        for(var c=i;c<i+3;c++) fixed[c]=(fixed[c-4]+fixed[c+4]+fixed[c-w*4]+fixed[c+w*4])/4;
+      }
     }
     active.forEach(function(k) {
       var i=k*4;
@@ -1327,6 +1357,25 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         foreground[i+3]=1;
       }
     });
+    // Where vines cross the phone's vertical moulding, reconstruct each
+    // column from bare wood above and below, keeping the seam perfectly straight.
+    if(phone) {
+      for(var x=0;x<32;x++) {
+        var rows=[32,54,84,124,136,173,202,246,270];
+        for(var y=33;y<270;y++) {
+          var k=y*w+x;
+          if(!mask[k] && !fringe[k]) continue;
+          var lo=32,hi=270;
+          rows.forEach(function(row){
+            if(mask[row*w+x] || fringe[row*w+x]) return;
+            if(row<=y) lo=row;
+            else if(row<hi) hi=row;
+          });
+          var t=(y-lo)/(hi-lo);
+          for(var c=0;c<3;c++) fixed[4*k+c]=(1-t)*source.data[4*(lo*w+x)+c]+t*source.data[4*(hi*w+x)+c];
+        }
+      }
+    }
     // Leave the original photo visible through every stationary gap.
     out.data.fill(0);
     var bends=new Float32Array(stems.length), speeds=new Float32Array(stems.length);
@@ -1354,14 +1403,18 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       for(var n=0;n<active.length;n++) {
         var k=active[n], x=k%w, y=(k-x)/w;
         var scale=Math.min(1,x/12,y/12,(w-1-x)/12,(h-1-y)/12)/Math.max(1,weights[k]);
+        // Soften only extreme pulls where adjacent leaves separate.
+        var reach=Math.max(Math.abs(dx[k]),Math.abs(dy[k]))*scale;
+        if(reach>5) scale*=(5+2*(1-Math.exp((5-reach)/2)))/reach;
         var sx=clamp(x+dx[k]*scale,0,w-1.001), sy=clamp(y+dy[k]*scale,0,h-1.001);
         var a=Math.floor(sx), b=Math.floor(sy), q=4*(a+b*w);
         sx-=a; sy-=b;
         var alpha=(1-sy)*((1-sx)*src[q+3]+sx*src[q+7])+
           sy*((1-sx)*src[q+4*w+3]+sx*src[q+4*w+7]);
-        dst[4*k+3]=mask[k] || alpha>0 ? 255 : 0;
+        var clear=fringe[k]?Math.min(1,Math.hypot(dx[k],dy[k])*scale*.65):0;
+        dst[4*k+3]=mask[k] || alpha>0 || clear ? 255 : 0;
         for(var c=0;c<3;c++,q++) {
-          dst[4*k+c]=(1-alpha)*fixed[4*k+c]+(1-sy)*((1-sx)*src[q]+sx*src[q+4])+
+          dst[4*k+c]=(1-alpha)*(mask[k]?fixed[4*k+c]:source.data[4*k+c]*(1-clear)+fixed[4*k+c]*clear)+(1-sy)*((1-sx)*src[q]+sx*src[q+4])+
               sy*((1-sx)*src[q+4*w]+sx*src[q+4*w+4]);
         }
       }
@@ -1481,6 +1534,41 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       }
       glass.restore();
     });
+    // Remove the original vertical stream from the moving glass only.
+    // Interpolate between adjacent glass pixels so there is one continuous
+    // stream, even while the new pile is still below the old apex.
+    var strip=glass.getImageData(cx-4,cy+9,9,phone?30:23);
+    for(var row=0;row<strip.height;row++) {
+      for(var x=1;x<8;x++) {
+        for(var c=0;c<3;c++) {
+          var i=36*row+c;
+          strip.data[i+4*x]=strip.data[i]*(1-x/8)+strip.data[i+32]*x/8;
+        }
+      }
+    }
+    glass.putImageData(strip,cx-4,cy+9);
+    // Use the photographed dune itself for the upright fill. Register
+    // its apex and shoulder separately for the two desk photographs.
+    var apex=phone?37:29, shoulder=phone?48:38;
+    var pile=layer(300,330);
+    pile.translate(cx,cy);
+    pile.beginPath();
+    pile.moveTo(-rx,shoulder);
+    pile.quadraticCurveTo(-rx*.45,shoulder-3,0,apex);
+    pile.quadraticCurveTo(rx*.5,shoulder-3,rx,shoulder);
+    pile.lineTo(rx,ry+2); pile.lineTo(-rx,ry+2); pile.closePath();
+    pile.clip();
+    pile.drawImage(plate.canvas,-cx,-cy);
+    function fillPile(amount) {
+      var drop=(ry-apex)*(1-amount);
+      ctx.save();
+      ctx.scale(rx/26,ry/54);
+      ctx.clip(bulb);
+      ctx.scale(26/rx,54/ry);
+      ctx.drawImage(pile.canvas,-cx,drop-cy);
+      ctx.restore();
+      return apex+drop;
+    }
     function sand(side,amount,angle) {
       if(amount<=0) return;
       ctx.save();
@@ -1490,7 +1578,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       ctx.rotate(-angle);
       var edge=sandHeight(Math.abs(angle),amount);
       var peak=9*amount*Math.max(0,Math.cos(angle));
-      ctx.fillStyle=gradient(0,rx,['#ffedcd','#edbd8c','#9d5934']);
+      // Centre the lamp gradient on this bulb in gravity coordinates.
+      var middle=-ry*.64*Math.sin(angle);
+      ctx.fillStyle=gradient(middle,rx*side,['#ffe5b9','#e5b47e','#985630']);
       ctx.beginPath(); ctx.moveTo(-100,100); ctx.lineTo(-100,edge);
       ctx.lineTo(-rx,edge); ctx.lineTo(0,edge-peak); ctx.lineTo(rx,edge);
       ctx.lineTo(100,edge); ctx.lineTo(100,100); ctx.fill();
@@ -1513,6 +1603,24 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     silhouette.fillRect(0,0,340,340);
     soft.filter='blur(7px)';
     soft.drawImage(silhouette.canvas,0,0);
+    // Reverse the baked-in specular band as the frame turns away
+    // from the lamp. Retain the original silhouette and surface detail.
+    var reverse=layer(300,330), metal=brass.getImageData(0,0,300,330);
+    var base=metal.data.slice();
+    for(var y=0;y<330;y++) {
+      for(var x=0;x<300;x++) {
+        var i=(300*y+x)*4, j=(300*y+2*cx-x)*4;
+        if(!base[i+3] || !base[j+3]) continue;
+        for(var c=0;c<3;c++) metal.data[i+c]=.16*base[i+c]+.84*base[j+c];
+      }
+    }
+    reverse.putImageData(metal,0,0);
+    // The two bulbs share a silhouette. Cross-fade to the opposing
+    // glass highlights near inversion so the lamp stays on the left.
+    var reflected=layer(300,330);
+    reflected.translate(cx,cy);
+    reflected.rotate(Math.PI);
+    reflected.drawImage(glass.canvas,-cx,-cy);
     var lit=layer(300,330);
     var scene=layer(ctx.canvas.width,ctx.canvas.height);
     var pad=(scene.canvas.width-rect[2])/2;
@@ -1542,17 +1650,27 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         scene.translate(14+10*lift,contact-7);
         scene.transform(.78,0,-.12,.15,0,0);
         scene.rotate(angle);
-        scene.globalAlpha=.83*lift;
+        scene.globalAlpha=.54*lift;
         scene.drawImage(soft.canvas,-170,-170);
         scene.restore();
+        scene.save();
         scene.translate(6*lift,contact-4*lift);
         scene.scale((phone?82:71)*(1+.24*lift),8+12*lift);
         var shadow=scene.createRadialGradient(0,0,0,0,0,1);
-        shadow.addColorStop(0,'rgba(9,2,0,'+(.96-.28*lift)+')');
-        shadow.addColorStop(.58,'rgba(12,3,0,'+(.81-.34*lift)+')');
+        shadow.addColorStop(0,'rgba(9,2,0,'+(.93-.59*lift)+')');
+        shadow.addColorStop(.58,'rgba(12,3,0,'+(.78-.55*lift)+')');
         shadow.addColorStop(1,'rgba(17,5,0,0)');
         scene.fillStyle=shadow;
         scene.fillRect(-1,-1,2,2);
+        scene.restore();
+        // A shallow reflection follows the lowest brass edge across the desk.
+        scene.save();
+        scene.translate(0,contact+.21*(contact+rise));
+        scene.scale(1,-.21);
+        scene.rotate(angle);
+        scene.globalAlpha=.24-.12*lift;
+        scene.drawImage(brass.canvas,-cx,-cy);
+        scene.restore();
         scene.restore();
         scene.translate(0,-rise);
         scene.rotate(angle);
@@ -1562,12 +1680,15 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         lit.clearRect(0,0,300,330);
         lit.drawImage(brass.canvas,0,0);
         lit.globalCompositeOperation='source-atop';
+        lit.globalAlpha=(1-Math.cos(angle))*.5;
+        lit.drawImage(reverse.canvas,0,0);
+        lit.globalAlpha=1;
         var lx=80*Math.cos(angle)+55*Math.sin(angle);
         var ly=55*Math.cos(angle)-80*Math.sin(angle);
         var light=lit.createLinearGradient(cx-lx,cy-ly,cx+lx,cy+ly);
-        light.addColorStop(0,'rgba(255,202,121,.19)');
+        light.addColorStop(0,'rgba(255,202,121,.065)');
         light.addColorStop(.48,'rgba(255,195,100,0)');
-        light.addColorStop(1,'rgba(29,9,1,.28)');
+        light.addColorStop(1,'rgba(29,9,1,.38)');
         lit.fillStyle=light;
         lit.globalAlpha=lift;
         lit.fillRect(0,0,300,330);
@@ -1580,17 +1701,36 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         ctx.translate(0,-rise);
         ctx.rotate(angle);
       }
+      // At completion the photograph supplies the entire resting glass.
+      if(drained===1) { ctx.restore(); return; }
       ctx.drawImage(glass.canvas,-cx,-cy);
+      if(u<1) {
+        ctx.globalAlpha=(1-Math.cos(angle))*.5;
+        ctx.drawImage(reflected.canvas,-cx,-cy);
+        ctx.globalAlpha=1;
+      }
       // Let the sand collect at the neck as the frame passes through inversion.
       var transfer=clamp((phase-.42)/.16,0,1);
-      sand(1,1-transfer+drained,angle);
+      var tip=ry;
+      if(u>=1) tip=fillPile(drained);
+      else if(u<.08) {
+        var blend=smooth(u/.08);
+        ctx.globalAlpha=1-blend;
+        fillPile(1);
+        ctx.globalAlpha=blend;
+        sand(1,1,angle);
+        ctx.globalAlpha=1;
+      } else sand(1,1-transfer,angle);
       sand(-1,transfer-drained,Math.PI-angle);
-      if(drained>0) {
-        var length=(ry-ry*.48*drained)*Math.min(1,drained*35);
+      if(drained>0 && drained<1) {
+        // Stop the feed just before the last grains reach the apex.
+        var length=tip+.7;
+        var tail=length*smooth((drained-.984)/.016);
         ctx.fillStyle='rgba(255,222,170,.65)';
-        ctx.fillRect(-.45,0,.9,length);
+        ctx.fillRect(-.45,tail,.9,length-tail);
         for(var i=0;i<32;i++) {
           var y=((i*.618+t*22)%1)*length;
+          if(y<tail) continue;
           ctx.fillStyle=i%2?'#ffeac4':'#e3a967';
           ctx.fillRect(Math.sin(i*7+y*.2)*.65-.45,y,1,1.4);
         }
@@ -1631,7 +1771,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         previous=now;
         ctx.canvas.style.opacity=now-lastWind<1350 ?
           Math.max(0,Math.min(1,(1350-now+lastWind)/200)) :
-          Math.min(1,t*duration/100,(1-t)*duration/180);
+          Math.min(1,t*duration/100,(1-t)*duration/(button===timerGlass?95:180));
         frame=requestAnimationFrame(step);
       }
       if(button===ivy) {
