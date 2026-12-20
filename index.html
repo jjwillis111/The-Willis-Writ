@@ -1929,15 +1929,16 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       '<g class="beam">' + pan('left', left) + pan('right', right) + piece('arm', arm) + '</g>' + piece('post', post) + '</svg>';
 
     var beam = balance.querySelector('.beam'), pans = balance.querySelectorAll('.pan');
+    var balanceDamping = 1.95;
     var angle = 0, speed = 0, last = 0;
     function tick(now) {
       var dt = Math.min(.05, Math.max(0, (now - last) / 1000));
       last = now;
       // Exact damped spring step so the motion stays consistent across refresh rates.
-      var decay = Math.exp(-2.35 * dt), c = Math.cos(9 * dt), s = Math.sin(9 * dt);
-      var v = (speed + 2.35 * angle) / 9;
+      var decay = Math.exp(-balanceDamping * dt), c = Math.cos(9 * dt), s = Math.sin(9 * dt);
+      var v = (speed + balanceDamping * angle) / 9;
       var a = decay * (angle * c + v * s);
-      speed = decay * 9 * (v * c - angle * s) - 2.35 * a;
+      speed = decay * 9 * (v * c - angle * s) - balanceDamping * a;
       angle = a;
       balance.style.setProperty('--swing', Math.min(1,(Math.abs(angle)+Math.abs(speed)/9)*2));
       if (Math.abs(angle) + Math.abs(speed) / 9 < .09) {
@@ -2007,7 +2008,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       nextSide = -side;
       // Bound the swing even when the visitor taps several times in a row.
       var amplitude = 16;
-      speed = side * 9 * Math.sqrt(Math.max(0, amplitude * amplitude - angle * angle)) - 2.35 * angle;
+      speed = side * 9 * Math.sqrt(Math.max(0, amplitude * amplitude - angle * angle)) - balanceDamping * angle;
       if (!balanceFrame) {
         last = performance.now();
         balance.classList.add('moving');
