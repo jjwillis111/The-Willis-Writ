@@ -1457,6 +1457,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     return draw;
   }
 
+  var glassFlight=.29;
   function flipGlass(photo, rect, phone, ctx) {
     var plate=cropPhoto(photo,rect), cx=phone?221:150, cy=phone?170:150;
     var rx=phone?30:26, ry=phone?66:54;
@@ -1480,20 +1481,21 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       patch(162,248,120,7,120,41);
     } else {
       patch(94,60,111,30,-7,111);
-      patch(109,90,90,70,8,90);
-      patch(109,160,82,57,8,82);
+      patch(109,90,90,70,12,90);
+      patch(109,160,82,57,12,82);
       patch(99,217,106,18,0,98);
     }
     // Extend grain from the same depth on the tabletop. Preserve the
     // foreground brass ring and feather into the original reflected light.
     var desk=phone?255:235, left=phone?145:84, right=phone?300:224;
-    var rows=phone?65:52, grain=back.getImageData(0,desk,300,rows);
+    var rows=phone?75:52, grain=back.getImageData(0,desk,300,rows);
     var data=grain.data, original=data.slice();
     for(var y=0;y<rows;y++) {
-      var row=y*300, fade=smooth((rows-y)/(phone?17:21));
+      var row=y*300, fade=smooth((rows-y)/(phone?11:21));
       for(var x=left;x<right;x++) {
         var side=smooth((x-left)/6)*(phone?1:smooth((right-x)/8));
-        var ring=phone?0:smooth((y-24)/4)*smooth((119-x)/3);
+        var ring=phone ? smooth((y-61)/4)*smooth((x-197)/8) :
+          smooth((y-24)/4)*smooth((119-x)/3);
         var mix=fade*side*(1-ring);
         var f=(x-left)/(right-left);
         var lx=Math.round(phone?144-f*clamp(80-y,28,64):83-f*64);
@@ -1522,17 +1524,24 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       }
     }
     var bulb=new Path2D('M-2 0 C-9 13 -37 32 -18 53 Q0 55 18 53 C37 32 9 13 2 0Z');
+    // Interpolate between adjacent inclinations and grain levels. The two
+    // bulbs are symmetric, so both halves of the turn share the same table.
     var surfaces=[];
-    function sandHeight(angle,amount) {
-      var key=Math.floor(angle*60/Math.PI);
+    function level(key,amount) {
       if(!surfaces[key]) {
-        var tilt=key*Math.PI/60;
-        surfaces[key]=grains.map(function(g){
-          return g[0]*Math.cos(tilt)+g[1]*Math.sin(tilt);
-        }).sort(function(a,b){return b-a;});
+        var tilt=key*Math.PI/60, c=Math.cos(tilt), s=Math.sin(tilt);
+        var heights=new Float32Array(grains.length);
+        for(var i=0;i<grains.length;i++) heights[i]=grains[i][0]*c+grains[i][1]*s;
+        surfaces[key]=heights.sort();
       }
-      var levels=surfaces[key];
-      return levels[Math.floor(amount*.43*levels.length)];
+      var levels=surfaces[key], index=(1-amount*.43)*(levels.length-1);
+      var lo=Math.floor(index), hi=Math.ceil(index);
+      return levels[lo]+(levels[hi]-levels[lo])*(index-lo);
+    }
+    function sandHeight(angle,amount) {
+      var key=clamp(Math.acos(Math.cos(angle))*60/Math.PI,0,60);
+      var lo=Math.floor(key), h=level(lo,amount);
+      return h+(level(Math.ceil(key),amount)-h)*(key-lo);
     }
     function gradient(x,r,colors) {
       var g=ctx.createLinearGradient(x-r,0,x+r,0);
@@ -1602,7 +1611,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       ctx.scale(26/rx,54/ry);
       ctx.rotate(-angle);
       var edge=sandHeight(Math.abs(angle),amount);
-      var peak=9*amount*Math.max(0,Math.cos(angle));
+      var peak=6*amount*Math.max(0,Math.cos(angle));
       // Centre the lamp gradient on this bulb in gravity coordinates.
       var middle=-ry*.64*Math.sin(angle);
       ctx.fillStyle=gradient(middle,rx*side,['#ffe5b9','#e5b47e','#985630']);
@@ -1647,6 +1656,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     reflected.rotate(Math.PI);
     reflected.drawImage(glass.canvas,-cx,-cy);
     var lit=layer(300,330);
+    var metalLeft=phone?150:88, metalWidth=phone?146:130;
     var scene=layer(ctx.canvas.width,ctx.canvas.height);
     // Only erase the photographed object. The gaps between its uprights
     // stay transparent so the actual books and panelling never switch layers.
@@ -1683,28 +1693,27 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var pad=(scene.canvas.width-rect[2])/2;
     function smooth(x) { x=clamp(x,0,1); return x*x*(3-2*x); }
     return function(t) {
-      var u=Math.min(t/.24,1);
+      var flight=glassFlight, u=Math.min(t/flight,1);
       // Level the foot before the last few pixels of vertical travel.
-      var turn=clamp((u-.055)/.89,0,1);
-      var phase=turn*turn*turn*(10-15*turn+6*turn*turn);
-      var angle=2*Math.PI*phase, drained=clamp((t-.24)/.76,0,1);
+      var turn=clamp((u-.04)/.92,0,1);
+      var phase=turn*turn*(3-2*turn);
+      var angle=2*Math.PI*phase, drained=clamp((t-flight)/(1-flight),0,1);
       ctx.save();
       ctx.translate(cx,cy);
       if(u<1) {
-        var approach=Math.min(u,1-u);
-        var lift=smooth(approach/.285);
-        lift*=.28+.72*lift;
+        // One continuous arc with zero vertical speed at both ends.
+        // Lift early enough for the wide foot to clear the desk on both sides.
+        var lift=1-Math.pow(Math.cos(Math.PI*u),4);
+        var rise=phone ? 30*(1-Math.pow(1-lift,1.6)) : 37*lift;
+        // The mobile photograph is wider than its viewport. Carry the
+        // spinning foot inward, returning to the exact original anchor.
+        var drift=phone ? -116*smooth(lift/.88) : 0;
         var contact=phone?132:114;
         scene.clearRect(0,0,scene.canvas.width,scene.canvas.height);
         scene.save();
         scene.translate(cx+pad,cy+pad);
 
-        var rise=lift*(17+6*Math.sin(angle)**2);
-        // Keep the descending corner clear until the foot is level.
-        var corner=(phone?125:110)*Math.cos(angle)+(phone?72:65)*Math.abs(Math.sin(angle));
-        var gap=corner-contact+5*lift-rise;
-        rise+=.5*(gap+Math.sqrt(gap*gap+4*lift));
-        var airborne=smooth(rise/15);
+        var airborne=smooth(rise/8);
         scene.globalAlpha=airborne;
         scene.drawImage(liftedBack.canvas,left,60,right-left,desk-60,left-cx,60-cy,right-left,desk-60);
         scene.drawImage(tabletop.canvas,left,desk,right-left,rows,left-cx,desk-cy,right-left,rows);
@@ -1714,42 +1723,42 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         // shadow extends away from the warm light at upper left.
         scene.save();
         scene.beginPath();
-        scene.rect(-cx,desk-cy,300,rows);
+        scene.rect(-cx-pad,desk-cy,300+2*pad,rows);
         if(!phone) scene.rect(-cx,261-cy,117,35);
         scene.clip("evenodd");
         scene.save();
-        scene.translate(14+10*lift,contact-7);
+        scene.translate(drift+14+10*lift,contact-7);
         scene.transform(.78,0,-.12,.15,0,0);
         scene.rotate(angle);
-        scene.globalAlpha=.54*lift;
+        scene.globalAlpha=.44*lift;
         scene.drawImage(soft.canvas,-170,-170);
         scene.restore();
         scene.save();
-        scene.translate(6*lift,contact-4*lift);
+        scene.translate(drift+10*lift,contact-3*lift);
         scene.scale((phone?82:71)*(1+.24*lift),8+12*lift);
         var shadow=scene.createRadialGradient(0,0,0,0,0,1);
-        shadow.addColorStop(0,'rgba(9,2,0,'+(.93-.59*lift)+')');
-        shadow.addColorStop(.58,'rgba(12,3,0,'+(.78-.55*lift)+')');
+        shadow.addColorStop(0,'rgba(9,2,0,'+(.88-.42*lift)+')');
+        shadow.addColorStop(.58,'rgba(12,3,0,'+(.68-.39*lift)+')');
         shadow.addColorStop(1,'rgba(17,5,0,0)');
-        scene.globalAlpha=smooth(rise/5);
+        scene.globalAlpha=smooth(rise/9);
         scene.fillStyle=shadow;
         scene.fillRect(-1,-1,2,2);
         scene.restore();
         // A shallow reflection follows the lowest brass edge across the desk.
         scene.save();
-        scene.translate(0,contact+.21*(contact+rise));
+        scene.translate(drift,contact+.21*(contact+rise));
         scene.scale(1,-.21);
         scene.rotate(angle);
-        scene.globalAlpha=.14*airborne;
+        scene.globalAlpha=.13*airborne*(1-.65*lift);
         scene.drawImage(brass.canvas,-cx,-cy);
         scene.restore();
         scene.restore();
-        scene.translate(0,-rise);
+        scene.translate(drift,-rise);
         scene.rotate(angle);
         // Keep the photographic trim. Move the light across the brass in
         // room coordinates so the brighter side continues to face the lamp.
         lit.globalCompositeOperation='source-over';
-        lit.clearRect(0,0,300,330);
+        lit.clearRect(metalLeft,60,metalWidth,248);
         lit.drawImage(brass.canvas,0,0);
         lit.globalCompositeOperation='source-atop';
         lit.globalAlpha=(1-Math.cos(angle))*.5;
@@ -1762,16 +1771,16 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         light.addColorStop(.48,'rgba(255,195,100,0)');
         light.addColorStop(1,'rgba(29,9,1,.38)');
         lit.fillStyle=light;
-        lit.globalAlpha=lift;
-        lit.fillRect(0,0,300,330);
+        lit.globalAlpha=.68*lift;
+        lit.fillRect(metalLeft,60,metalWidth,248);
         lit.globalAlpha=1;
-        scene.drawImage(lit.canvas,-cx,-cy);
+        scene.drawImage(lit.canvas,metalLeft,60,metalWidth,248,metalLeft-cx,60-cy,metalWidth,248);
         scene.restore();
         // Blend the frame and its backing together as the foot meets the photo.
-        ctx.globalAlpha=smooth(rise/3.5);
+        ctx.globalAlpha=smooth(rise/3);
         ctx.drawImage(scene.canvas,-cx-pad,-cy-pad);
         ctx.globalAlpha=1;
-        ctx.translate(0,-rise);
+        ctx.translate(drift,-rise);
         ctx.rotate(angle);
       }
       // At completion the photograph supplies the entire resting glass.
@@ -1783,7 +1792,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         ctx.globalAlpha=1;
       }
       // Let the sand collect at the neck as the frame passes through inversion.
-      var transfer=clamp((phase-.42)/.16,0,1);
+      var transfer=smooth((phase-.395)/.21);
       var tip=ry;
       if(u>=1) tip=fillPile(drained);
       else if(u<.08) {
@@ -1799,6 +1808,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         // Stop the feed just before the last grains reach the apex.
         var length=tip+.7;
         var tail=length*smooth((drained-.984)/.016);
+        ctx.globalAlpha=smooth(drained/.018);
         ctx.fillStyle='rgba(255,222,170,.65)';
         ctx.fillRect(-.45,tail,.9,length-tail);
         for(var i=0;i<32;i++) {
@@ -1828,6 +1838,19 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         style.height=ctx.canvas.height*100/hit[3]+'%';
       }
       button.replaceChildren(ctx.canvas);
+      if(button===timerGlass) {
+        // Build masks and photographic layers off the first input path.
+        function prepare() {
+          if(draw || ctx.canvas.parentNode!==button || !photo.naturalWidth) return;
+          draw=make(photo,rect,phone,ctx);
+        }
+        function queuePreparation() {
+          if(window.requestIdleCallback) window.requestIdleCallback(prepare,{timeout:900});
+          else setTimeout(prepare,80);
+        }
+        if(photo.complete) queuePreparation();
+        else photo.addEventListener('load',queuePreparation,{once:true});
+      }
       var pointer=null, swiped=false, previous=0, lastWind=-Infinity;
       button.stopMotion=function () {
         if(S.open) pointer=null;
@@ -1841,6 +1864,11 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         return f*f*(3-2*f);
       }
       function step(now) {
+        // Don't convert a delayed paint into a large jump in the spin.
+        // Keep sand drainage on wall time once the frame is on the desk.
+        if(button===timerGlass && previous-start<duration*glassFlight) {
+          start+=Math.max(0,now-previous-24);
+        }
         var t=clamp((now-start)/duration,0,1);
         if ((t>=1 && now-lastWind>1350) || S.open) return button.stopMotion();
         ctx.clearRect(-pad,-pad,ctx.canvas.width,ctx.canvas.height);
@@ -1890,7 +1918,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         if (!draw) draw=make(photo,rect,phone,ctx);
         var box=button.getBoundingClientRect();
         direction=event.detail && event.clientX<box.left+box.width/2 ? -1 : 1;
-        start=previous=performance.now(); button.classList.add('moving'); step(start);
+        start=previous=performance.now(); button.classList.add('moving');
+        if(button===timerGlass) {
+          ctx.canvas.style.opacity=0;
+          frame=requestAnimationFrame(function(now) {
+            start=previous=now;
+            step(now);
+          });
+        } else step(start);
       };
     }
     attach(ivy,phone?[53,260,207,284]:[404,44,188,225],rustle,1750);
