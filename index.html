@@ -13,7 +13,7 @@ function studyImage(vertical, w, h) {
   var base = vertical ? 'library-m' : 'library-v2';
   var density = (window.devicePixelRatio || 1) * (vertical ?
     Math.min(w / 860, h / (w < 760 && h > w ? 1450 : 1672)) : Math.max(w / 1910, h / 823));
-  if (density <= 1 || (navigator.connection && navigator.connection.saveData)) return base + '.jpg';
+  if (navigator.connection && navigator.connection.saveData) return base + '.jpg';
   return base + (density > 2.15 && !(navigator.deviceMemory <= 4) ? '-4x.webp' : '-2x.webp');
 }
 (function(w,h) {
