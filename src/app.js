@@ -1016,6 +1016,24 @@
       style.boxShadow = 'inset 0 0 6px #100502';
     }
     var chairEdge = "6.6% 100%,4.3% 46%,4.7% 36%,6% 26%,8% 19%,11% 15%,17% 11%,27% 6.3%,39% 3.5%,49% 3.1%,59% 4.6%,70% 8.6%,81% 14%,88% 19%,92% 24%,94.5% 31%,96.5% 44%,96.6% 57%,95% 100%";
+    // Feather junctions between independently photographed panels.
+    function panel(name, rect, fade, clip) {
+      var style = art(name, rect, clip);
+      if (fade) {
+        style.maskImage = 'linear-gradient(90deg, transparent, black '+fade+'%, black '+(100-fade)+'%, transparent),linear-gradient(transparent, black '+fade+'%, black '+(100-fade)+'%, transparent)';
+        style.maskComposite = 'intersect';
+      }
+      return detailLayer.lastChild;
+    }
+    if (phone) {
+      art('cornice',[0,0,941,170]);
+      art('pedestal',[0,1172,941,500],'0 0,26% 0,26% 11%,83% 11%,83% 21%,100% 21%,100% 100%,0 100%');
+      panel('reading-light',[-3,810,301,426],0,'0 9%,12% 5%,16% 0,25% 0,29% 5%,49% 8%,86% 21%,86% 32%,43% 34%,43% 42%,89% 46%,88% 100%,0 100%');
+    } else {
+      art('window-side',[0,0,610,823],'0 0,66% 0,66% 35%,100% 35%,100% 100%,0 100%');
+      art('paneling',[1488,0,422,823]);
+      panel('walnut',[602,737,890,86],5);
+    }
     if (phone) {
       row(114,168,788,126,29,1,'0 0,100% 0,100% 100%,17% 100%,13% 87%,4% 83%,0 95%');
       row(385,367,78,139,3,2);
@@ -1030,7 +1048,7 @@
       row(809,137,97,116,4,6);
       row(1130,123,113,130,5,3);
       row(1412,126,72,127,3,1);
-      row(527,290,71,159,3,3);
+      row(539,290,59,159,3,3);
       row(1433,295,52,155,2,6);
       row(548,476,825,125,29,2);
       art('bust',[610,93,170,160],'12% 0,98% 0,98% 100%,12% 100%');
@@ -1038,6 +1056,18 @@
       art('chair',[730,494,478,181],chairEdge);
       art('blotter',[605,673,700,70],'10% 3%,88% 3%,98% 88%,97% 98%,2% 98%,2% 88%');
     }
+    // The underlying plate supplies the moving pixels. Fade detail back
+    // only after its corresponding animation has returned to rest.
+    function still(src,rect,kind,clip) {
+      var tile=panel(src,rect,0,clip);
+      tile.className='still-'+kind;
+    }
+    still('trailing-ivy',phone?[54,264,210,296]:[403,44,190,254],'ivy',
+      '2% 28%,18% 13%,44% 0,72% 0,99% 24%,99% 55%,82% 62%,78% 79%,53% 88%,48% 100%,26% 100%,21% 81%,1% 65%');
+    still('brass-balance',phone?[449,329,201,179]:[920,92,200,161],'scale',
+      '7% 0,93% 0,93% 84%,72% 87%,72% 99%,29% 99%,29% 86%,7% 86%');
+    still('sand-clock',phone?[789,1008,147,259]:[1365,484,130,228],'glass',
+      '0 4%,100% 4%,100% 21%,88% 23%,88% 71%,100% 77%,100% 96%,89% 99%,10% 99%,0 96%,0 78%,12% 70%,12% 23%,0 21%');
   }
   function applyPlate(key) {
     var url = studyImage(key === 'p', W, H);
@@ -1627,7 +1657,7 @@
   function bakeArt(box, sv, str) {
     var r = sv.getBoundingClientRect();
     if (!(r.width > 4 && r.height > 4)) return;
-    var sc = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1)),
+    var sc = Math.min(4, Math.max(3, window.devicePixelRatio || 1)),
       W = Math.round(r.width * sc), Hp = Math.round(r.height * sc), im = new Image(), uri;
     uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       str.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + Hp + '" '));
