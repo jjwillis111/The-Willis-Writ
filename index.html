@@ -1647,19 +1647,38 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     reflected.drawImage(glass.canvas,-cx,-cy);
     var lit=layer(300,330);
     var scene=layer(ctx.canvas.width,ctx.canvas.height);
-    // Recover the photographed reflection independently of the brass.
-    // Follow the curved footprint so the original base never shows through.
-    var reflection=layer(300,rows);
-    var stripPixels=plate.getImageData(0,desk,300,rows);
-    for(var y=0;y<rows;y++) {
-      for(var x=0;x<300;x++) {
-        var radial=(x-cx-2)/(phone?71:63);
-        var foot=(phone?304:266)-desk-6*radial*radial;
-        var fade=smooth((y-foot+1)/5)*smooth((1.2-Math.abs(radial))/.22);
-        stripPixels.data[(300*y+x)*4+3]=255*fade;
-      }
+    // Only erase the photographed object. The gaps between its uprights
+    // stay transparent so the actual books and panelling never switch layers.
+    var liftedBack=layer(300,330);
+    liftedBack.drawImage(back.canvas,0,0);
+    var footprint=layer(300,330);
+    footprint.fill(outline,'evenodd');
+    footprint.lineWidth=2;
+    footprint.stroke(outline);
+    for(var side=-1;side<=1;side+=2) {
+      footprint.save();
+      footprint.translate(cx,cy);
+      footprint.scale(rx/26,side*ry/54);
+      footprint.fill(bulb);
+      footprint.stroke(bulb);
+      footprint.restore();
     }
-    reflection.putImageData(stripPixels,0,0);
+    // Hide the fine outer glass rim during flight. Release this wider
+    // mask before touchdown, while the narrow one still covers the foot.
+    var rim=layer(300,330);
+    for(var x=-4;x<=4;x+=2) {
+      for(var y=-4;y<=4;y+=2) rim.drawImage(footprint.canvas,x,y);
+    }
+    liftedBack.globalCompositeOperation='destination-in';
+    liftedBack.drawImage(rim.canvas,0,0);
+    // Keep the extra reflected light separate. Fade the replacement wood
+    // away to reveal the original desk directly, without resampling it.
+    var tabletop=layer(300,330);
+    tabletop.drawImage(back.canvas,0,desk,300,rows,0,desk,300,rows);
+    tabletop.globalCompositeOperation='destination-out';
+    tabletop.drawImage(footprint.canvas,0,0);
+    back.globalCompositeOperation='destination-in';
+    back.drawImage(footprint.canvas,0,0);
     var pad=(scene.canvas.width-rect[2])/2;
     function smooth(x) { x=clamp(x,0,1); return x*x*(3-2*x); }
     return function(t) {
@@ -1672,15 +1691,24 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       ctx.translate(cx,cy);
       if(u<1) {
         var approach=Math.min(u,1-u);
-        var lift=smooth(approach/.255);
-        var contact=phone?130:112;
+        var lift=smooth(approach/.285);
+        lift*=.28+.72*lift;
+        var contact=phone?132:114;
         scene.clearRect(0,0,scene.canvas.width,scene.canvas.height);
         scene.save();
         scene.translate(cx+pad,cy+pad);
-        scene.drawImage(back.canvas,left,60,right-left,desk+rows-60,
-          left-cx,60-cy,right-left,desk+rows-60);
+
         var rise=lift*(17+6*Math.sin(angle)**2);
-        var settle=1-smooth(rise/16);
+        // Keep the descending corner clear until the foot is level.
+        var corner=(phone?125:110)*Math.cos(angle)+(phone?72:65)*Math.abs(Math.sin(angle));
+        var gap=corner-contact+5*lift-rise;
+        rise+=.5*(gap+Math.sqrt(gap*gap+4*lift));
+        var airborne=smooth(rise/15);
+        scene.globalAlpha=airborne;
+        scene.drawImage(liftedBack.canvas,left,60,right-left,desk-60,left-cx,60-cy,right-left,desk-60);
+        scene.drawImage(tabletop.canvas,left,desk,right-left,rows,left-cx,desk-cy,right-left,rows);
+        scene.globalAlpha=1;
+        scene.drawImage(back.canvas,-cx,-cy);
         // Contact darkens as the foot approaches the desk. The cast
         // shadow extends away from the warm light at upper left.
         scene.save();
@@ -1702,6 +1730,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         shadow.addColorStop(0,'rgba(9,2,0,'+(.93-.59*lift)+')');
         shadow.addColorStop(.58,'rgba(12,3,0,'+(.78-.55*lift)+')');
         shadow.addColorStop(1,'rgba(17,5,0,0)');
+        scene.globalAlpha=smooth(rise/5);
         scene.fillStyle=shadow;
         scene.fillRect(-1,-1,2,2);
         scene.restore();
@@ -1710,13 +1739,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         scene.translate(0,contact+.21*(contact+rise));
         scene.scale(1,-.21);
         scene.rotate(angle);
-        scene.globalAlpha=.14*(1-settle);
+        scene.globalAlpha=.14*airborne;
         scene.drawImage(brass.canvas,-cx,-cy);
         scene.restore();
         scene.restore();
-        scene.globalAlpha=settle;
-        scene.drawImage(reflection.canvas,-cx,desk-cy);
-        scene.globalAlpha=1;
         scene.translate(0,-rise);
         scene.rotate(angle);
         // Keep the photographic trim. Move the light across the brass in
@@ -1741,7 +1767,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         scene.drawImage(lit.canvas,-cx,-cy);
         scene.restore();
         // Only dissolve the silhouette within a subpixel of its resting pose.
-        ctx.globalAlpha=smooth(rise/.85);
+        ctx.globalAlpha=smooth(approach/.085);
         ctx.drawImage(scene.canvas,-cx-pad,-cy-pad);
         ctx.globalAlpha=1;
         ctx.translate(0,-rise);
