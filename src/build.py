@@ -120,8 +120,22 @@ html = '''<!DOCTYPE html>
 <meta name="description" content="Portfolio of Jackson Willis, law student at Boston University School of Law: experience, writing, research, and contact.">
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-italic.woff2" crossorigin>
-<link rel="preload" as="image" href="library-v2.jpg" media="(min-aspect-ratio: 23/20)">
-<link rel="preload" as="image" href="library-m.jpg" media="(max-aspect-ratio: 23/20)">
+<script>
+// Preload only the selected room. Keep the original JPEG for small displays and data saver.
+function studyImage(vertical, w, h) {
+  var base = vertical ? 'library-m' : 'library-v2';
+  var density = (window.devicePixelRatio || 1) * (vertical ?
+    Math.min(w / 860, h / (w < 760 && h > w ? 1450 : 1672)) : Math.max(w / 1910, h / 823));
+  if (density <= 1 || (navigator.connection && navigator.connection.saveData)) return base + '.jpg';
+  return base + (density > 2.15 && !(navigator.deviceMemory <= 4) ? '-4x.webp' : '-2x.webp');
+}
+(function(w,h) {
+  var link = document.createElement('link');
+  link.rel = 'preload'; link.as = 'image';
+  link.href = studyImage(w / h < 1.15 || w < 520, w, h);
+  document.head.appendChild(link);
+})(innerWidth,innerHeight);
+</script>
 <style>
 ''' + css + '''</style>
 <noscript>

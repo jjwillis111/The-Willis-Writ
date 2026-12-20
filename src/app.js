@@ -103,7 +103,8 @@
   }
   function cropPhoto(photo, rect) {
     var ctx = layer(rect[2], rect[3]);
-    ctx.drawImage(photo, -rect[0], -rect[1]);
+    // Masks and pivots use the original room coordinates at every density.
+    ctx.drawImage(photo, -rect[0], -rect[1], photo.logicalWidth, photo.logicalHeight);
     return ctx;
   }
   function glint(button) {
@@ -389,7 +390,8 @@
     back.drawImage(plate.canvas,0,0);
     // Copy matching rows from the neighbouring book spines and desk.
     function patch(x,y,w,h,sx,sw) {
-      back.drawImage(photo,rect[0]+sx,rect[1]+y,sw,h,x,y,w,h);
+      var k = photo.naturalWidth / photo.logicalWidth;
+      back.drawImage(photo,(rect[0]+sx)*k,(rect[1]+y)*k,sw*k,h*k,x,y,w,h);
     }
     if(phone) {
       patch(157,60,126,39,94,61);
@@ -822,6 +824,8 @@
     var crop = phone ? [450, 330, 200, 180] : [920, 90, 200, 170];
     pos(balance, crop);
     var photo = new Image();
+    photo.logicalWidth = p.w;
+    photo.logicalHeight = p.h;
     photo.src = p.img;
     fitOrnaments(photo, phone);
     var center = phone ? 305 : 298, pivot = 95;
@@ -988,7 +992,9 @@
   }
   var bgblur = $('#bgblur');
   function applyPlate(key) {
-    if (S.plateKey === key) return;
+    var url = studyImage(key === 'p', W, H);
+    if (S.plateKey === key && PLATES[key].img === url) return;
+    PLATES[key].img = url;
     S.plateKey = key;
     var p = PLATES[key];
     IW = p.w; IH = p.h;

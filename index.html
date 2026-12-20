@@ -7,8 +7,22 @@
 <title>The Willis Writ | Jackson Willis</title>
 <meta name="description" content="Portfolio of Jackson Willis, law student at Boston University School of Law: experience, writing, research, and contact.">
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-italic.woff2" crossorigin>
-<link rel="preload" as="image" href="library-v2.jpg" media="(min-aspect-ratio: 23/20)">
-<link rel="preload" as="image" href="library-m.jpg" media="(max-aspect-ratio: 23/20)">
+<script>
+// Preload only the selected room. Keep the original JPEG for small displays and data saver.
+function studyImage(vertical, w, h) {
+  var base = vertical ? 'library-m' : 'library-v2';
+  var density = (window.devicePixelRatio || 1) * (vertical ?
+    Math.min(w / 860, h / (w < 760 && h > w ? 1450 : 1672)) : Math.max(w / 1910, h / 823));
+  if (density <= 1 || (navigator.connection && navigator.connection.saveData)) return base + '.jpg';
+  return base + (density > 2.15 && !(navigator.deviceMemory <= 4) ? '-4x.webp' : '-2x.webp');
+}
+(function(w,h) {
+  var link = document.createElement('link');
+  link.rel = 'preload'; link.as = 'image';
+  link.href = studyImage(w / h < 1.15 || w < 520, w, h);
+  document.head.appendChild(link);
+})(innerWidth,innerHeight);
+</script>
 <style>
 /* ==========================================================================
    SCENE (the photographic library plate, header, headline, nav)
@@ -1186,7 +1200,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   }
   function cropPhoto(photo, rect) {
     var ctx = layer(rect[2], rect[3]);
-    ctx.drawImage(photo, -rect[0], -rect[1]);
+    // Masks and pivots use the original room coordinates at every density.
+    ctx.drawImage(photo, -rect[0], -rect[1], photo.logicalWidth, photo.logicalHeight);
     return ctx;
   }
   function glint(button) {
@@ -1473,7 +1488,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     back.drawImage(plate.canvas,0,0);
     // Copy matching rows from the neighbouring book spines and desk.
     function patch(x,y,w,h,sx,sw) {
-      back.drawImage(photo,rect[0]+sx,rect[1]+y,sw,h,x,y,w,h);
+      var k = photo.naturalWidth / photo.logicalWidth;
+      back.drawImage(photo,(rect[0]+sx)*k,(rect[1]+y)*k,sw*k,h*k,x,y,w,h);
     }
     if(phone) {
       patch(157,60,126,39,94,61);
@@ -2062,6 +2078,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var crop = phone ? [450, 330, 200, 180] : [920, 90, 200, 170];
     pos(balance, crop);
     var photo = new Image();
+    photo.logicalWidth = p.w;
+    photo.logicalHeight = p.h;
     photo.src = p.img;
     fitOrnaments(photo, phone);
     var center = phone ? 305 : 298, pivot = 95;
@@ -2235,7 +2253,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   }
   var bgblur = $('#bgblur');
   function applyPlate(key) {
-    if (S.plateKey === key) return;
+    var url = studyImage(key === 'p', W, H);
+    if (S.plateKey === key && PLATES[key].img === url) return;
+    PLATES[key].img = url;
     S.plateKey = key;
     var p = PLATES[key];
     IW = p.w; IH = p.h;
