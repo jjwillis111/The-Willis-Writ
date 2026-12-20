@@ -164,6 +164,27 @@
       [31,102,19,132,17],[87,128,76,158,16],[61,146,39,177,22],
       [149,141,143,178,16],[64,189,47,207,15],[157,70,173,92,14]
     ];
+    // Include the crown, shaded side shoots and the ends of the vines.
+    stems=stems.concat(phone ? [
+      [94,42,80,18,17],[109,58,109,35,22],[133,52,151,25,20],
+      [72,33,48,49,19],[143,37,177,54,18],[53,49,29,69,17],
+      [89,29,78,54,22],[134,42,118,66,24],[104,70,87,105,21],
+      [143,67,121,101,21],[71,83,54,117,19],[47,98,36,138,14],
+      [51,124,68,152,14],[49,145,33,182,16],[82,171,47,206,18],
+      [120,128,121,150,12],[113,166,104,198,14],[103,196,90,227,16],
+      [86,229,81,257,15],[83,209,60,240,16],[60,216,44,248,15],
+      [148,120,173,152,15],[158,143,160,176,14],[152,167,172,195,12],
+      [164,186,150,212,13],[90,248,70,277,11]
+    ] : [
+      [91,31,74,13,15],[111,41,106,17,19],[128,44,143,25,16],
+      [61,45,47,27,14],[50,26,41,50,17],[92,27,71,45,20],
+      [136,26,124,51,21],[150,38,165,49,15],[49,62,25,94,16],
+      [66,72,49,106,17],[91,65,78,101,17],[115,64,112,94,17],
+      [151,79,156,108,15],[148,101,159,130,13],[159,117,152,148,14],
+      [53,100,40,127,14],[47,122,32,153,13],[55,112,68,135,12],
+      [84,130,63,164,15],[108,157,93,187,14],[80,170,70,201,14],
+      [104,175,103,205,12],[77,182,59,214,13]
+    ]);
     // Cache a tapered rotation field around each petiole. Sample the original
     // every frame so fine veins stay intact and no cutout edge can appear.
     var dx=new Float32Array(w*h), dy=new Float32Array(w*h);
@@ -182,13 +203,21 @@
       }
       return new Float32Array(points);
     });
-    return function(t,direction) {
+    var bends=new Float32Array(stems.length), speeds=new Float32Array(stems.length);
+    function draw(t,direction,dt) {
       var src=source.data, dst=out.data;
       dx.fill(0); dy.fill(0);
       patches.forEach(function(points,i) {
         var delay=(direction>0?1-stems[i][2]/w:stems[i][2]/w)*.14+i*.004;
         var u=clamp((t-delay)/(1-delay),0,1);
         var angle=direction*(phone ? .265 : .18)*Math.sin((13+i%3)*u)*Math.exp(-1.65*u)*(1-u*u);
+        // Damped stem motion continues after the finger changes direction.
+        var speed=speeds[i], bend=bends[i], frequency=15+i%5;
+        speed-=frequency*frequency*bend*dt;
+        speed*=Math.exp(-10*dt);
+        bends[i]=clamp(bend+speed*dt,-.31,.31);
+        speeds[i]=speed;
+        angle+=bends[i];
         for(var j=0;j<points.length;j+=3) {
           var k=points[j];
           dx[k]+=angle*points[j+1];
@@ -208,7 +237,17 @@
         }
       }
       ctx.putImageData(out,0,0);
+    }
+    draw.reset=function() { bends.fill(0); speeds.fill(0); };
+    draw.wind=function(x,y,travel) {
+      stems.forEach(function(s,i) {
+        var distance=((x-s[2])/65)**2+((y-s[3])/78)**2;
+        // Inverse sampling moves the photograph opposite the sample offset.
+        var gain=.16+.84*Math.exp(-distance);
+        speeds[i]=clamp(speeds[i]-travel*gain*.24,-8,8);
+      });
     };
+    return draw;
   }
 
   function flipGlass(photo, rect, phone, ctx) {
@@ -325,22 +364,44 @@
       ctx.quadraticCurveTo(0,edge+3,-rx,edge); ctx.fill();
       ctx.restore();
     }
+    // Composite the desk, shadow and frame together before fading to the
+    // photograph. The sand remains independent throughout the handoff.
+    var scene=layer(ctx.canvas.width,ctx.canvas.height);
+    var pad=(scene.canvas.width-rect[2])/2;
+    function smooth(x) { x=clamp(x,0,1); return x*x*(3-2*x); }
     return function(t) {
-      var u=Math.min(t/.24,1), phase=u*u*(3-2*u);
+      var u=Math.min(t/.24,1), phase=u*u*u*(10-15*u+6*u*u);
       var angle=2*Math.PI*phase, drained=clamp((t-.24)/.76,0,1);
       ctx.save();
       ctx.translate(cx,cy);
       if(u<1) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(phone?-73:-64,60-cy,phone?149:134,phone?258:217);
-        ctx.clip();
-        ctx.drawImage(back.canvas,-cx,-cy);
-        ctx.restore();
-        ctx.fillStyle='rgba(16,5,0,'+(.6-.42*Math.sin(Math.PI*phase))+')';
-        ctx.beginPath(); ctx.ellipse(0,phone?127:110,phone?71:62,6,0,0,Math.PI*2); ctx.fill();
+        var lift=smooth(Math.min(u,1-u)/.26)**2;
+        var contact=phone?130:112;
+        scene.clearRect(0,0,scene.canvas.width,scene.canvas.height);
+        scene.save();
+        scene.translate(cx+pad,cy+pad);
+        scene.drawImage(back.canvas,left,60,right-left,desk+rows-60,
+          left-cx,60-cy,right-left,desk+rows-60);
+        // A soft, broad shadow in flight contracts under the foot at rest.
+        scene.save();
+        scene.translate(0,contact);
+        scene.scale((phone?80:69)*(1+.12*lift),7+11*lift);
+        var shadow=scene.createRadialGradient(0,0,0,0,0,1);
+        shadow.addColorStop(0,'rgba(17,5,0,'+(.88-.56*lift)+')');
+        shadow.addColorStop(.68,'rgba(17,5,0,'+(.69-.55*lift)+')');
+        shadow.addColorStop(1,'rgba(17,5,0,0)');
+        scene.fillStyle=shadow;
+        scene.fillRect(-1,-1,2,2);
+        scene.restore();
+        scene.translate(0,-13*lift);
+        scene.rotate(angle);
+        scene.drawImage(brass.canvas,-cx,-cy);
+        scene.restore();
+        ctx.globalAlpha=smooth(Math.min(u,1-u)/.078);
+        ctx.drawImage(scene.canvas,-cx-pad,-cy-pad);
+        ctx.globalAlpha=1;
+        ctx.translate(0,-13*lift);
         ctx.rotate(angle);
-        ctx.drawImage(brass.canvas,-cx,-cy);
       }
       ctx.drawImage(glass.canvas,-cx,-cy);
       // Let the sand collect at the neck as the frame passes through inversion.
@@ -377,26 +438,64 @@
         style.height=ctx.canvas.height*100/hit[3]+'%';
       }
       button.replaceChildren(ctx.canvas);
+      var pointer=null, swiped=false, previous=0, lastWind=-Infinity;
       button.stopMotion=function () {
+        if(S.open) pointer=null;
+        lastWind=-Infinity;
+        if(draw && draw.reset) draw.reset();
         cancelAnimationFrame(frame);
         frame=0; button.classList.remove('moving');
       };
       function step(now) {
         var t=clamp((now-start)/duration,0,1);
-        if (t>=1 || S.open) return button.stopMotion();
+        if ((t>=1 && now-lastWind>1350) || S.open) return button.stopMotion();
         ctx.clearRect(-pad,-pad,ctx.canvas.width,ctx.canvas.height);
-        draw(t,direction);
-        ctx.canvas.style.opacity=Math.min(1,t*duration/(button===timerGlass?155:100),(1-t)*duration/180);
+        draw(t,direction,clamp((now-previous)/1000,0,.032));
+        previous=now;
+        ctx.canvas.style.opacity=now-lastWind<1350 ?
+          Math.max(0,Math.min(1,(1350-now+lastWind)/200)) :
+          Math.min(1,t*duration/100,(1-t)*duration/180);
         frame=requestAnimationFrame(step);
       }
+      if(button===ivy) {
+        button.style.touchAction='pan-y pinch-zoom';
+        button.onpointerdown=function(e) {
+          if(!e.isPrimary || e.button!==0 || S.open || reduce || !photo.naturalWidth) return;
+          swiped=false;
+          pointer={id:e.pointerId,x:e.clientX};
+          button.setPointerCapture(e.pointerId);
+        };
+        button.onpointermove=function(e) {
+          if(!pointer || pointer.id!==e.pointerId || S.open) return;
+          var delta=e.clientX-pointer.x;
+          if(!delta || (!swiped && Math.abs(delta)<3)) return;
+          var box=button.getBoundingClientRect(), scale=rect[2]/box.width;
+          if(!draw) draw=make(photo,rect,phone,ctx);
+          swiped=true;
+          draw.wind(((e.clientX+pointer.x)/2-box.left)*scale,
+            (e.clientY-box.top)*rect[3]/box.height,delta*scale);
+          pointer.x=e.clientX;
+          lastWind=performance.now();
+          if(!frame) {
+            previous=lastWind;
+            start=lastWind-duration;
+            button.classList.add('moving');
+            frame=requestAnimationFrame(step);
+          }
+        };
+        button.onpointerup=button.onpointercancel=button.onlostpointercapture=function(e) {
+          if(pointer && pointer.id===e.pointerId) pointer=null;
+        };
+      }
       button.onclick=function (event) {
-        if (S.open) return;
+        if (S.open || (swiped && event.detail)) return;
         if (reduce || !photo.naturalWidth) return glint(button);
-        if (frame) return;
+        if (frame && button!==ivy) return;
+        if (frame) { cancelAnimationFrame(frame); lastWind=-Infinity; }
         if (!draw) draw=make(photo,rect,phone,ctx);
         var box=button.getBoundingClientRect();
         direction=event.detail && event.clientX<box.left+box.width/2 ? -1 : 1;
-        start=performance.now(); button.classList.add('moving'); step(start);
+        start=previous=performance.now(); button.classList.add('moving'); step(start);
       };
     }
     attach(ivy,phone?[53,260,207,284]:[404,44,188,225],rustle,1750);
