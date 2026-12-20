@@ -1593,7 +1593,32 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     pile.lineTo(rx,ry+2); pile.lineTo(-rx,ry+2); pile.closePath();
     pile.clip();
     pile.drawImage(plate.canvas,-cx,-cy);
-    function fillPile(amount) {
+    // Keep the photographed highlights on the front surface of the bulb.
+    // The sand travels behind this layer, including during the last grains.
+    var glints=layer(300,330);
+    var shine=glass.getImageData(cx-rx,cy-ry,rx*2,ry);
+    for(var i=0;i<shine.data.length;i+=4) {
+      var intensity=shine.data[i+1];
+      shine.data[i+3]*=.68*smooth((intensity-85)/140);
+    }
+    glints.putImageData(shine,cx-rx,cy-ry);
+    // Stable, fine grain in bulb coordinates so the texture never flickers.
+    var texture=layer(2*rx,2*ry);
+    var dust=texture.createImageData(2*rx,2*ry), seed=723;
+    for(var i=0;i<dust.data.length;i+=4) {
+      seed=(1664525*seed+1013904223)>>>0;
+      var bright=seed>2147483647;
+      dust.data[i]=bright?255:87;
+      dust.data[i+1]=bright?242:44;
+      dust.data[i+2]=bright?205:12;
+      dust.data[i+3]=Math.abs(seed/2147483648-1)*24;
+    }
+    texture.putImageData(dust,0,0);
+    // Composite before fading so the empty donor glass can never show
+    // through the filling pile. Keep this buffer local to the lower bulb.
+    var lower=layer(2*rx,ry);
+    lower.translate(rx,0);
+    function fillPile(ctx,amount) {
       var drop=(ry-apex)*(1-amount);
       ctx.save();
       ctx.scale(rx/26,ry/54);
@@ -1617,7 +1642,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       var edge=shoulder+(sandHeight(tilt,amount)-shoulder)*slip;
       var peak=(shoulder-apex)*(1-slip)+6*amount*Math.max(0,Math.cos(tilt))*slip;
       var middle=-ry*.64*Math.sin(tilt);
-      ctx.fillStyle=gradient(middle,rx*side,['#ffe5b9','#e5b47e','#985630']);
+      ctx.fillStyle=gradient(middle,rx*side,['#a76a3d','#f0c794','#e9bc88','#c18953','#824324']);
       ctx.beginPath(); ctx.moveTo(-100,100); ctx.lineTo(-100,edge);
       ctx.lineTo(-rx,edge);
       ctx.quadraticCurveTo(-rx*.45,edge-3*(1-slip)-peak*.55*slip,0,edge-peak);
@@ -1629,9 +1654,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       ctx.beginPath(); ctx.moveTo(-rx,edge);
       ctx.quadraticCurveTo(0,edge+3,rx,edge);
       ctx.lineTo(rx,-100); ctx.lineTo(-rx,-100); ctx.fill();
+      ctx.rotate(tilt);
+      ctx.drawImage(texture.canvas,-rx,0);
       if(slip<1) {
         // Reveal the matching texture over solid sand, never over bare glass.
-        ctx.rotate(tilt);
         ctx.globalAlpha=1-smooth(angle/.22);
         ctx.drawImage(pile.canvas,-cx,-cy);
       }
@@ -1671,7 +1697,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     reflected.drawImage(glass.canvas,-cx,-cy);
     var lit=layer(300,330);
     var metalLeft=phone?150:88, metalWidth=phone?146:130;
+    var resolution=ctx.getTransform().a;
     var scene=layer(ctx.canvas.width,ctx.canvas.height);
+    scene.scale(resolution,resolution);
     // Only erase the photographed object. The gaps between its uprights
     // stay transparent so the actual books and panelling never switch layers.
     var liftedBack=layer(300,330);
@@ -1702,23 +1730,36 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     tabletop.drawImage(back.canvas,0,desk,300,rows,0,desk,300,rows);
     tabletop.globalCompositeOperation='destination-out';
     tabletop.drawImage(footprint.canvas,0,0);
+    // Keep the original dark contact line covered while the foot is up,
+    // without masking the longer reflection below it.
+    var seam=layer(300,330);
+    var baseY=phone?301:265;
+    seam.drawImage(tabletop.canvas,0,0);
+    seam.globalCompositeOperation='destination-in';
+    var band=seam.createLinearGradient(0,baseY-10,0,baseY+6);
+    band.addColorStop(0,'transparent');
+    band.addColorStop(.48,'black');
+    band.addColorStop(.76,'black');
+    band.addColorStop(1,'transparent');
+    seam.fillStyle=band;
+    seam.fillRect(0,0,300,330);
     back.globalCompositeOperation='destination-in';
     back.drawImage(footprint.canvas,0,0);
-    var pad=(scene.canvas.width-rect[2])/2;
+    var pad=(scene.canvas.width/resolution-rect[2])/2;
     function smooth(x) { x=clamp(x,0,1); return x*x*(3-2*x); }
     return function(t) {
       var flight=glassFlight, u=Math.min(t/flight,1);
       // Level the foot before the last few pixels of vertical travel.
-      var turn=clamp((u-.04)/.92,0,1);
+      var turn=clamp((u-.045)/.89,0,1);
       var phase=turn*turn*(3-2*turn);
       var angle=2*Math.PI*phase, drained=clamp((t-flight)/(1-flight),0,1);
       ctx.save();
       ctx.translate(cx,cy);
       if(u<1) {
-        // One continuous arc with zero vertical speed at both ends.
-        // Lift early enough for the wide foot to clear the desk on both sides.
-        var lift=1-Math.pow(Math.cos(Math.PI*u),4);
-        var rise=phone ? 30*(1-Math.pow(1-lift,1.6)) : 37*lift;
+        // The foot levels before impact. Keep downward velocity through
+        // the last pixels instead of easing to a hover above the desk.
+        var lift=4*u*(1-u);
+        var rise=(phone?32:37)*lift*(.72+.28*lift);
         var contact=phone?132:114;
         scene.clearRect(0,0,scene.canvas.width,scene.canvas.height);
         scene.save();
@@ -1727,7 +1768,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         var airborne=smooth(rise/8);
         scene.globalAlpha=airborne;
         scene.drawImage(liftedBack.canvas,left,60,right-left,desk-60,left-cx,60-cy,right-left,desk-60);
+        // Reveal the actual polished wood throughout the approach.
+        // The narrow object mask can stay opaque independently of the desk.
+        scene.globalAlpha=smooth(lift/.91);
         scene.drawImage(tabletop.canvas,left,desk,right-left,rows,left-cx,desk-cy,right-left,rows);
+        scene.globalAlpha=smooth(rise/4);
+        scene.drawImage(seam.canvas,-cx,-cy);
         scene.globalAlpha=1;
         scene.drawImage(back.canvas,-cx,-cy);
         // Contact darkens as the foot approaches the desk. The cast
@@ -1751,7 +1797,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         shadow.addColorStop(0,'rgba(9,2,0,'+(.88-.42*lift)+')');
         shadow.addColorStop(.58,'rgba(12,3,0,'+(.68-.39*lift)+')');
         shadow.addColorStop(1,'rgba(17,5,0,0)');
-        scene.globalAlpha=smooth(rise/9);
+        scene.globalAlpha=.8*smooth(rise/19);
         scene.fillStyle=shadow;
         scene.fillRect(-1,-1,2,2);
         scene.restore();
@@ -1760,7 +1806,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         scene.translate(0,contact+.21*(contact+rise));
         scene.scale(1,-.21);
         scene.rotate(angle);
-        scene.globalAlpha=.13*airborne*(1-.65*lift);
+        scene.globalAlpha=.19*Math.sin(Math.PI*lift);
         scene.drawImage(brass.canvas,-cx,-cy);
         scene.restore();
         scene.restore();
@@ -1782,37 +1828,54 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         light.addColorStop(.48,'rgba(255,195,100,0)');
         light.addColorStop(1,'rgba(29,9,1,.38)');
         lit.fillStyle=light;
-        lit.globalAlpha=.68*lift;
+        lit.globalAlpha=.52*lift*lift;
         lit.fillRect(metalLeft,60,metalWidth,248);
         lit.globalAlpha=1;
         scene.drawImage(lit.canvas,metalLeft,60,metalWidth,248,metalLeft-cx,60-cy,metalWidth,248);
         scene.restore();
         // Blend the frame and its backing together as the foot meets the photo.
-        ctx.globalAlpha=smooth(rise/3);
-        ctx.drawImage(scene.canvas,-cx-pad,-cy-pad);
+        ctx.globalAlpha=smooth(rise/2.4);
+        ctx.drawImage(scene.canvas,-cx-pad,-cy-pad,scene.canvas.width/resolution,scene.canvas.height/resolution);
         ctx.globalAlpha=1;
         ctx.translate(0,-rise);
         ctx.rotate(angle);
       }
       // At completion the photograph supplies the entire resting glass.
       if(drained===1) { ctx.restore(); return; }
-      ctx.drawImage(glass.canvas,-cx,-cy);
+      // Once grounded, expose the original upper glass immediately under
+      // the sand. Only the lower pile and stream need a temporary backing.
+      var remaining=1-drained;
+      var lowerOpacity=smooth(remaining/.16);
       if(u<1) {
+        ctx.drawImage(glass.canvas,-cx,-cy);
         ctx.globalAlpha=(1-Math.cos(angle))*.5;
         ctx.drawImage(reflected.canvas,-cx,-cy);
         ctx.globalAlpha=1;
+      } else {
+        lower.clearRect(-rx,0,2*rx,ry);
+        lower.drawImage(glass.canvas,cx-rx,cy,2*rx,ry,-rx,0,2*rx,ry);
       }
       // Let the sand collect at the neck as the frame passes through inversion.
       var transfer=smooth((phase-.395)/.21);
       var tip=ry;
-      if(u>=1) tip=fillPile(drained);
+      if(u>=1) {
+        tip=fillPile(lower,drained);
+        ctx.globalAlpha=lowerOpacity;
+        ctx.drawImage(lower.canvas,-rx,0);
+        ctx.globalAlpha=1;
+      }
       else sand(1,1-transfer,angle);
       sand(-1,transfer-drained,Math.PI-angle);
+      if(transfer>0) {
+        ctx.globalAlpha=transfer*smooth(remaining/.08);
+        ctx.drawImage(glints.canvas,cx-rx,cy-ry,2*rx,ry,-rx,-ry,2*rx,ry);
+        ctx.globalAlpha=1;
+      }
       if(drained>0 && drained<1) {
         // Stop the feed just before the last grains reach the apex.
         var length=tip+.7;
         var tail=length*smooth((drained-.984)/.016);
-        ctx.globalAlpha=smooth(drained/.018);
+        ctx.globalAlpha=smooth(drained/.018)*smooth(remaining/.035);
         ctx.fillStyle='rgba(255,222,170,.65)';
         ctx.fillRect(-.45,tail,.9,length-tail);
         for(var i=0;i<32;i++) {
@@ -1832,14 +1895,16 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       pos(button,hit);
       if (button.stopMotion) button.stopMotion();
       var pad=button===timerGlass?80:0;
-      var ctx=layer(rect[2]+2*pad,rect[3]+2*pad), draw, frame, start, direction=1;
+      var density=button===timerGlass && phone && window.devicePixelRatio>1 ? 1.5 : 1;
+      var ctx=layer((rect[2]+2*pad)*density,(rect[3]+2*pad)*density), draw, frame, start, direction=1;
       if (hit!==rect) {
         var style=ctx.canvas.style;
+        ctx.scale(density,density);
         ctx.translate(pad,pad);
         style.left=(rect[0]-pad-hit[0])*100/hit[2]+'%';
         style.top=(rect[1]-pad-hit[1])*100/hit[3]+'%';
-        style.width=ctx.canvas.width*100/hit[2]+'%';
-        style.height=ctx.canvas.height*100/hit[3]+'%';
+        style.width=ctx.canvas.width/density*100/hit[2]+'%';
+        style.height=ctx.canvas.height/density*100/hit[3]+'%';
       }
       button.replaceChildren(ctx.canvas);
       if(button===timerGlass) {
@@ -1864,7 +1929,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         frame=0; button.classList.remove('moving');
       };
       function smoothGlassFade(t) {
-        var f=clamp(Math.min(t*duration/100,(1-t)*duration/390),0,1);
+        var f=clamp(t*duration/44,0,1);
         return f*f*(3-2*f);
       }
       function step(now) {
