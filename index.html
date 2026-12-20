@@ -413,8 +413,7 @@ i { font-style: normal; display: block; }
     99.8% 12%, 99.3% 27%, 99.9% 43%, 99.4% 58%, 99.8% 73%, 99.3% 88%, 99.7% 99.4%,
     92% 99.8%, 80% 99.2%, 66% 99.8%, 52% 99.3%, 38% 99.9%, 24% 99.3%, 11% 99.8%, 0.5% 99.5%,
     0.2% 86%, 0.8% 71%, 0.1% 56%, 0.7% 41%, 0.2% 26%, 0.8% 12%); }
-.lt-scroll { max-height: min(calc(100vh - 190px), 760px); max-height: min(calc(100svh - 190px), 760px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9c8a63 transparent;
-  padding: 12px 20px 30px; margin: -12px -20px -30px; /* room for swash and descender overhang, which the scroll box would otherwise clip */
+.lt-content { overflow-wrap: anywhere;
   font-family: 'JSL Ancient', 'EB Garamond', Georgia, serif; }
 .lt-date { text-align: right; font-size: clamp(17px, 1.9vw, 24px); line-height: 1.2; color: #4a3520; }
 .lt-to { margin-top: .5em; font-size: clamp(18px, 2.1vw, 26px); line-height: 1.2; color: #3a2915; }
@@ -752,7 +751,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   .book.tight .pg.title .sub2 { letter-spacing: .04em; font-size: .92em; }
   .pg h3::after { margin: .35em 0 .55em; }
 }
-.pg a:focus-visible, .paper :focus-visible, .lt-scroll:focus-visible { outline: 2px solid #681d17; outline-offset: -2px; }
+.pg a:focus-visible, .paper :focus-visible { outline: 2px solid #681d17; outline-offset: -2px; }
 .p-body > [role=status] { margin: 0 0 12px; font-size: 16px; text-align: center; line-height: 1.5; }
 .p-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 14px; margin: -6px 0 10px; }
 .p-filters button { min-height: 38px; font-size: 16px; }
@@ -772,6 +771,21 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }
 
+.letter.compact { padding: clamp(16px, 4vh, 36px) clamp(18px, 4vw, 48px); }
+.compact .lt-body { line-height: 1.25; margin-top: 10px; }
+.compact .lt-body p { margin-bottom: .25em; }
+.compact .lt-date, .compact .lt-to, .compact .lt-source { font-size: 17px; }
+.compact .lt-to { margin-top: 4px; }
+.compact .lt-sign { margin-top: 6px; }
+.compact .lt-sig { width: clamp(136px, 24vw, 220px); }
+@media (min-width: 460px) {
+  .compact .lt-content { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .compact .lt-body { grid-column: 1 / -1; }
+  .compact .lt-sign { grid-column: 2; grid-row: 3; }
+  .compact .lt-source { grid-column: 1; grid-row: 3; justify-self: start; }
+  .compact .lt-date { grid-column: 2; grid-row: 1; }
+  .compact .lt-to { grid-column: 1; grid-row: 1; margin: 0; }
+}
 #another-quote:not([hidden]) { margin-left: auto; margin-right: 12px; min-height: 44px; }
 @media (max-width: 640px) {
   #uitop.has-letter #vtitle { display: none; }
@@ -3698,6 +3712,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       text: ['If there be any among us who would wish to dissolve this Union or to change its republican form, let them stand undisturbed as monuments of the safety with which error of opinion may be tolerated where reason is left free to combat it.'] },
     { place: 'Washington', date: 'January 1, 1802', to: 'To the Danbury Baptist Association',
       archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/199',
+      brief: ['… the legitimate powers of government reach actions only, and not opinions, …'],
       text: ['Believing with you that religion is a matter which lies solely between man and his God, that he owes account to none other for his faith or his worship, that the legitimate powers of government reach actions only, and not opinions, I contemplate with sovereign reverence that act of the whole American people which declared that their legislature should "make no law respecting an establishment of religion, or prohibiting the free exercise thereof," thus building a wall of separation between Church and State.'] },
     { place: 'Washington', date: 'June 11, 1807', to: 'To John Norvell',
       archive: 'Library of Congress', source: 'https://tile.loc.gov/storage-services/service/mss/mtj/mtj1/038/038_0592_0594.pdf#page=2',
@@ -3710,6 +3725,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       text: ['I agree with you that there is a natural aristocracy among men. The grounds of this are virtue and talents. ... The natural aristocracy I consider as the most precious gift of nature for the instruction, the trusts, and government of society.'] },
     { place: 'Monticello', date: 'January 6, 1816', to: 'To Charles Yancey',
       archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/327',
+      brief: ['If a nation expects to be ignorant and free, in a state of civilization, it expects what never was and never will be.'],
       text: ['If a nation expects to be ignorant and free, in a state of civilization, it expects what never was and never will be. The functionaries of every government have propensities to command at will the liberty and property of their constituents. There is no safe deposit for these but with the people themselves; nor can they be safe with them without information. Where the press is free and every man able to read, all is safe.'] },
     { place: 'Monticello', date: 'May 28, 1816', to: 'To John Taylor',
       archive: 'Library of Congress', source: 'https://tile.loc.gov/storage-services/service/mss/mtj/mtj1/049/049_0147_0148.pdf#page=5',
@@ -3728,6 +3744,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       text: ['... to consider the judges as the ultimate arbiters of all constitutional questions; a very dangerous doctrine indeed, and one which would place us under the despotism of an oligarchy. Our judges are as honest as other men, and not more so.'] },
     { place: 'Monticello', date: 'February 21, 1825', to: 'To Thomas Jefferson Smith',
       archive: 'Monticello', source: 'https://www.monticello.org/encyclopedia/canons-conduct',
+      brief: ['10. When angry, count ten, before you speak; if very angry, an hundred.'],
       text: ['A Decalogue of Canons for observation in practical life.', '1. Never put off till tomorrow what you can do to-day.', '2. Never trouble another for what you can do yourself.', '3. Never spend your money before you have it.', '. . .', '10. When angry, count ten, before you speak; if very angry, an hundred.'] },
     { place: 'Monticello', date: 'June 24, 1826', to: 'To Roger C. Weightman',
       archive: 'Monticello', source: 'https://tjrs.monticello.org/letter/443',
@@ -3872,12 +3889,62 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   function buildLetter() {
     var lw = el('div', 'letterwrap');
-    lw.appendChild(makeSheet(nextQuote()));
     mount.innerHTML = '';
     mount.appendChild(lw);
+    drawLetter(lw);
     S.pw = lw; S.paper = null; S.scroller = null;
     return lw;
   }
+
+  function fitLetter(lw) {
+    var lt = lw.querySelector('.letter'), body = lt.querySelector('.lt-body');
+    var top = ui.top.offsetTop + ui.top.offsetHeight + 12;
+    var bottom = stage.clientHeight - 14;
+    var limit = bottom - top;
+    lt.classList.remove('compact');
+    body.style.fontSize = '';
+    var size = parseFloat(getComputedStyle(body).fontSize);
+    if (lt.offsetHeight > limit) lt.classList.add('compact');
+    while (lt.offsetHeight > limit && size > 18) {
+      size = Math.max(18, size - 1);
+      body.style.fontSize = size + 'px';
+    }
+    lw.style.top = Math.max(top + lt.offsetHeight / 2,
+      Math.min(bottom - lt.offsetHeight / 2, stage.clientHeight / 2 + 14)) + 'px';
+    return lt.offsetHeight <= limit;
+  }
+
+  function fitExcerpt(lw) {
+    if (fitLetter(lw)) return true;
+    var sheet = lw.firstElementChild, q = sheet.quote;
+    if (!q.brief || sheet.brief) return false;
+    var brief = makeSheet(Object.assign({}, q, { text: q.brief }));
+    brief.quote = q;
+    brief.brief = true;
+    sheet.replaceWith(brief);
+    return fitLetter(lw);
+  }
+
+  function drawLetter(lw) {
+    var previous = lw.firstElementChild && lw.firstElementChild.quote;
+    for (var i = 0; i < JQ.length * 2; i++) {
+      var q = nextQuote();
+      if (q === previous) continue;
+      var sheet = makeSheet(q);
+      sheet.quote = q;
+      lw.replaceChildren(sheet);
+      if (fitExcerpt(lw)) return lw.firstElementChild;
+    }
+    return lw.firstElementChild;
+  }
+
+  function refitLetter() {
+    var lw = S.pw;
+    if (!lw || !lw.classList.contains('letterwrap') || lw.classList.contains('closing')) return;
+    if (!fitExcerpt(lw)) drawLetter(lw);
+  }
+  window.addEventListener('resize', refitLetter);
+  if (doc.fonts) doc.fonts.addEventListener('loadingdone', refitLetter);
 
   function makeSheet(q) {
     var sheet = el('div', 'letter-sheet');
@@ -3895,7 +3962,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var tEnd = Math.round((start + k * per) * K);
     var dateLine = (q.place ? q.place + ', ' : '') + q.date;
     lt.innerHTML =
-      '<div class="lt-scroll" tabindex="0">' +
+      '<div class="lt-content">' +
         '<div class="lt-date">' + esc(dateLine) + '</div>' +
         '<div class="lt-to">' + esc(q.to) + '</div>' +
         '<div class="lt-body">' + body + '</div>' +
@@ -3927,10 +3994,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       ], { duration: 340 * K, easing: 'ease-in', fill: 'forwards' }).finished;
     }
     if (!active()) return;
-    var q = nextQuote(), sheet = makeSheet(q);
     lw.classList.remove('writing');
-    old.replaceWith(sheet);
-    $('#quote-status').textContent = q.to + ', ' + q.date + '. ' + q.text.join(' ');
+    var sheet = drawLetter(lw), q = sheet.quote;
+    $('#quote-status').textContent = q.to + ', ' + q.date + '. ' + (sheet.brief ? q.brief : q.text).join(' ');
     if (motion) {
       await sheet.animate([
         { opacity: 0, transform: 'translate(16%, 5%) rotate(4deg) scale(1.03)' },
