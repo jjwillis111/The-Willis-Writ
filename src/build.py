@@ -125,7 +125,7 @@ html = '''<!DOCTYPE html>
 var originalStudy = new URLSearchParams(location.search).get('room') === 'original';
 function studyImage(vertical) {
   if (originalStudy) return vertical ? 'library-m.jpg' : 'library-v2.jpg';
-  return vertical ? 'study-restored-mobile.webp' : 'study-restored.webp';
+  return vertical ? 'study-v4-mobile.webp' : 'study-v4.webp';
 }
 (function(w,h) {
   var link = document.createElement('link');
