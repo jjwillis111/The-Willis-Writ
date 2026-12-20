@@ -2250,6 +2250,54 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     dp.setAttribute('aria-hidden', 'true'); world.appendChild(dp); S.desk = dp;
   }
   var bgblur = $('#bgblur');
+  // Paint in plate coordinates so a zoom can re-rasterize each original texture.
+  var detailLayer;
+  function detailStudy(phone) {
+    if (detailLayer) detailLayer.remove();
+    if (originalStudy || new URLSearchParams(location.search).get('room') === 'flat') return;
+    detailLayer = document.createElement('div');
+    detailLayer.setAttribute('aria-hidden','true');
+    detailLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden';
+    world.prepend(detailLayer);
+    function art(src,rect,clip) {
+      var tile = document.createElement('div');
+      tile.style.cssText = 'position:absolute;background:url(' + src + '.webp) no-repeat 0 0/100% 100%';
+      if (clip) tile.style.clipPath = 'polygon(' + clip + ')';
+      pos(tile,rect);
+      detailLayer.appendChild(tile);
+      return tile.style;
+    }
+    // A binding gets about 155 source pixels for 25 units on the shelf.
+    function row(x,y,w,h,count,start,clip) {
+      var style = art('bindings',[x,y,w,h],clip);
+      style.background = 'linear-gradient(102deg,#18070215,transparent 20%,#17080555 39%,transparent 63%,#12050233),linear-gradient(180deg,#0e060588,transparent 22%,#0c040409 76%,#0a030261),url(bindings.webp) repeat-x '+ (100*start/(8-count)).toFixed(3) +'% 0 / '+(800/count)+'% 100%';
+      style.filter = 'brightness(.97) saturate(.83) contrast(1.09)';
+      style.boxShadow = 'inset 0 0 6px #100502';
+    }
+    var chairEdge = "6.6% 100%,4.3% 46%,4.7% 36%,6% 26%,8% 19%,11% 15%,17% 11%,27% 6.3%,39% 3.5%,49% 3.1%,59% 4.6%,70% 8.6%,81% 14%,88% 19%,92% 24%,94.5% 31%,96.5% 44%,96.6% 57%,95% 100%";
+    if (phone) {
+      row(114,168,788,126,29,1,'0 0,100% 0,100% 100%,17% 100%,13% 87%,4% 83%,0 95%');
+      row(385,367,78,139,3,2);
+      row(647,358,65,148,3,5);
+      row(257,834,647,153,23,0);
+      art('bust',[216,322,185,185],'16% 0,89% 0,89% 100%,16% 100%,16% 62%,24% 44%,21% 23%');
+      art('atlas',[702,317,195,190],'7% 0,96% 0,96% 100%,7% 100%');
+      art('chair',[245,960,500,261],chairEdge);
+      art('blotter',[143,1238,656,115],'12% 4%,86% 4%,98% 88%,97% 95%,2% 95%,2% 88%');
+    } else {
+      row(415,-54,1068,134,39,4,'0 0,100% 0,100% 100%,16% 100%,13% 78%,7% 74%,0 93%');
+      row(809,137,97,116,4,6);
+      row(1130,123,113,130,5,3);
+      row(1412,126,72,127,3,1);
+      row(527,290,71,159,3,3);
+      row(1433,295,52,155,2,6);
+      row(548,476,825,125,29,2);
+      art('bust',[610,93,170,160],'12% 0,98% 0,98% 100%,12% 100%');
+      art('atlas',[1248,93,170,160],'5% 0,95% 0,95% 100%,5% 100%');
+      art('chair',[730,494,478,181],chairEdge);
+      art('blotter',[605,673,700,70],'10% 3%,88% 3%,98% 88%,97% 98%,2% 98%,2% 88%');
+    }
+  }
   function applyPlate(key) {
     var url = studyImage(key === 'p', W, H);
     if (S.plateKey === key && PLATES[key].img === url) return;
@@ -2257,6 +2305,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     S.plateKey = key;
     var p = PLATES[key];
     IW = p.w; IH = p.h;
+    detailStudy(key === "p");
     world.style.backgroundImage = 'url(' + p.img + ')';
     bgblur.style.backgroundImage = 'url(' + p.img + ')';
     VOLS.forEach(function (v) {
