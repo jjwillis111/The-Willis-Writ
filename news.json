@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:43:03Z",
+ "updated": "2026-12-20T20:08:41Z",
  "items": [
   {
    "section": "sec",
@@ -162,7 +162,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-20"
+   "retrieved": "2026-12-20",
+   "cached": true
   },
   {
    "section": "sec",
@@ -352,8 +353,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-19",
-   "cached": true
+   "retrieved": "2026-12-20"
   },
   {
    "section": "sec",
@@ -1833,7 +1833,7 @@
  "status": {
   "sec-press": "ok (25)",
   "sec-lit": "error: HTTP 403 (kept 24) (indexed 13)",
-  "sec-admin": "error: HTTP 403 (kept 24) (indexed 6)",
+  "sec-admin": "error: HTTP 403 (kept 24) (indexed 7)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (8)",
