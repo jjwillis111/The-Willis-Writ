@@ -1581,6 +1581,24 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       }
     }
     glass.putImageData(strip,cx-4,cy+9);
+    // The reflected donor used to empty the lower bulb contains copies
+    // of the upper lamp. Attenuate those copies inside the donor only.
+    var donor=glass.getImageData(cx-rx,cy,2*rx,ry);
+    for(var y=0;y<ry;y++) {
+      for(var x=0;x<2*rx;x++) {
+        var i=4*(y*2*rx+x);
+        var weight=smooth((y/ry-.5-.19*Math.abs(x-rx)/rx)/.06);
+        var excess=Math.max(0,donor.data[i+1]-48);
+        // Compress highlights monotonically and keep the reflected lamp warm.
+        var soft=excess/(1+excess/59);
+        for(var c=0;c<3;c++) {
+          var warm=c===0?1.36:c===1?1:.77;
+          var blend=excess/(excess+59);
+          donor.data[i+c]+=weight*blend*((48+soft)*warm-donor.data[i+c]);
+        }
+      }
+    }
+    glass.putImageData(donor,cx-rx,cy);
     // Use the photographed dune itself for the upright fill. Register
     // its apex and shoulder separately for the two desk photographs.
     var apex=phone?37:29, shoulder=phone?48:38;
@@ -1628,7 +1646,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       ctx.restore();
       return apex+drop;
     }
-    function sand(side,amount,angle) {
+    function sand(side,amount,angle,highlight) {
       if(amount<=0) return;
       ctx.save();
       ctx.scale(rx/26,side*ry/54);
@@ -1656,6 +1674,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       ctx.lineTo(rx,-100); ctx.lineTo(-rx,-100); ctx.fill();
       ctx.rotate(tilt);
       ctx.drawImage(texture.canvas,-rx,0);
+      // Outside the sand the glass already contains these reflections.
+      if(highlight>0) {
+        ctx.save();
+        ctx.scale(1,-1);
+        ctx.globalAlpha=highlight;
+        ctx.drawImage(glints.canvas,cx-rx,cy-ry,2*rx,ry,-rx,-ry,2*rx,ry);
+        ctx.restore();
+      }
       if(slip<1) {
         // Reveal the matching texture over solid sand, never over bare glass.
         ctx.globalAlpha=1-smooth(angle/.22);
@@ -1716,12 +1742,22 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       footprint.stroke(bulb);
       footprint.restore();
     }
-    // Hide the fine outer glass rim during flight. Release this wider
-    // mask before touchdown, while the narrow one still covers the foot.
+    // Carry the photographic halo around the metal and glass with the
+    // frame. Keep the stationary edges covered until the layers coincide.
     var rim=layer(300,330);
     for(var x=-4;x<=4;x+=2) {
       for(var y=-4;y<=4;y+=2) rim.drawImage(footprint.canvas,x,y);
     }
+    var fringe=layer(300,330);
+    fringe.drawImage(plate.canvas,0,0);
+    fringe.globalCompositeOperation='destination-in';
+    fringe.drawImage(rim.canvas,0,0);
+    // The desk stays put. Feather the extra pixels above the foot.
+    fringe.globalCompositeOperation='destination-out';
+    var cut=fringe.createLinearGradient(0,desk-18,0,desk);
+    cut.addColorStop(0,'transparent'); cut.addColorStop(1,'black');
+    fringe.fillStyle=cut;
+    fringe.fillRect(0,0,300,330);
     liftedBack.globalCompositeOperation='destination-in';
     liftedBack.drawImage(rim.canvas,0,0);
     // Keep the extra reflected light separate. Fade the replacement wood
@@ -1765,7 +1801,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         scene.save();
         scene.translate(cx+pad,cy+pad);
 
-        var airborne=smooth(rise/8);
+        var airborne=smooth(rise/.7);
         scene.globalAlpha=airborne;
         scene.drawImage(liftedBack.canvas,left,60,right-left,desk-60,left-cx,60-cy,right-left,desk-60);
         // Reveal the actual polished wood throughout the approach.
@@ -1812,6 +1848,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         scene.restore();
         scene.translate(0,-rise);
         scene.rotate(angle);
+        // Return the exact fine edges before contact, including the three
+        // finials, upper glass lip and the joint between the bulbs.
+        var aligned=1-smooth((1-Math.cos(angle))/.16);
+        if(aligned>0) {
+          scene.globalAlpha=aligned;
+          scene.drawImage(fringe.canvas,-cx,-cy);
+          scene.globalAlpha=1;
+        }
         // Keep the photographic trim. Move the light across the brass in
         // room coordinates so the brighter side continues to face the lamp.
         lit.globalCompositeOperation='source-over';
@@ -1834,7 +1878,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         scene.drawImage(lit.canvas,metalLeft,60,metalWidth,248,metalLeft-cx,60-cy,metalWidth,248);
         scene.restore();
         // Blend the frame and its backing together as the foot meets the photo.
-        ctx.globalAlpha=smooth(rise/2.4);
+        ctx.globalAlpha=smooth(rise/1.25);
         ctx.drawImage(scene.canvas,-cx-pad,-cy-pad,scene.canvas.width/resolution,scene.canvas.height/resolution);
         ctx.globalAlpha=1;
         ctx.translate(0,-rise);
@@ -1864,13 +1908,17 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         ctx.drawImage(lower.canvas,-rx,0);
         ctx.globalAlpha=1;
       }
-      else sand(1,1-transfer,angle);
-      sand(-1,transfer-drained,Math.PI-angle);
-      if(transfer>0) {
-        ctx.globalAlpha=transfer*smooth(remaining/.08);
-        ctx.drawImage(glints.canvas,cx-rx,cy-ry,2*rx,ry,-rx,-ry,2*rx,ry);
-        ctx.globalAlpha=1;
+      else {
+        sand(1,1-transfer,angle);
+        // Let the photographed neck and stream travel with the glass
+        // until the first tilt dislodges the pile.
+        if(u<.14) {
+          ctx.globalAlpha=1-smooth(u/.14);
+          ctx.drawImage(fringe.canvas,cx-rx,cy-2,2*rx,ry+4,-rx,-2,2*rx,ry+4);
+          ctx.globalAlpha=1;
+        }
       }
+      sand(-1,transfer-drained,Math.PI-angle,transfer);
       if(drained>0 && drained<1) {
         // Stop the feed just before the last grains reach the apex.
         var length=tip+.7;
@@ -1929,7 +1977,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         frame=0; button.classList.remove('moving');
       };
       function smoothGlassFade(t) {
-        var f=clamp(t*duration/44,0,1);
+        var f=clamp(t*duration/13,0,1);
         return f*f*(3-2*f);
       }
       function step(now) {
