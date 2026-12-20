@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-20T10:12:53Z",
+ "updated": "2026-12-20T15:43:03Z",
  "items": [
+  {
+   "section": "sec",
+   "title": "Statement on the Confirmation of Kristin Johnson and Steven Levine",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-uyeda-statement-new-commissioners-dec-2026",
+   "source": "SEC Speeches and Statements",
+   "date": "2026-12-20T13:30:00Z",
+   "feed": "sec-speech",
+   "retrieved": "2026-12-20"
+  },
   {
    "section": "congress",
    "title": "H.R. 11270 (ENR) - Farm, Food, and National Security Act of 2026",
@@ -1089,15 +1098,6 @@
    "feed": "sec-lit",
    "retrieved": "2026-12-17",
    "cached": true
-  },
-  {
-   "section": "sec",
-   "title": "Clear Eyes, Full Hearts, Ambitious Agenda",
-   "url": "https://www.sec.gov/newsroom/speeches-statements/selway-remarks-blockchain-association-120926",
-   "source": "SEC Speeches and Statements",
-   "date": "2026-12-09T21:40:28Z",
-   "feed": "sec-speech",
-   "retrieved": "2026-12-20"
   },
   {
    "section": "congress",
