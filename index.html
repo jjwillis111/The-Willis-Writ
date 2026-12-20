@@ -771,6 +771,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }
+
+#another-quote:not([hidden]) { margin-left: auto; margin-right: 12px; min-height: 44px; }
+@media (max-width: 640px) {
+  #uitop.has-letter #vtitle { display: none; }
+  #uitop.has-letter .cbtn { min-height: 44px; padding: 0 8px; font-size: 11px; letter-spacing: .09em; }
+  #uitop.has-letter #another-quote { margin-left: 0; margin-right: 4px; }
+}
+.letter-sheet { position: relative; }
 </style>
 <noscript>
 <style>
@@ -812,6 +820,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     <div id="mount"></div>
     <div class="ui" id="uitop">
       <span id="vtitle"></span>
+      <button class="cbtn" id="another-quote" type="button" hidden>Another quote</button>
+      <span class="vh" id="quote-status" role="status"></span>
       <button class="cbtn" id="btn-close" type="button">
         <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg>
         Return to shelf
@@ -3290,6 +3300,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     viewport.classList.add('opening');
 
     var dm = coverDims(), L = landRect(), sp = null, tLand, isNews = (id === 'news'), isLetter = (id === 'jefferson');
+    ui.top.classList.toggle('has-letter', isLetter);
+    $('#another-quote').hidden = !isLetter;
+    $('#quote-status').textContent = '';
     if (isNews) world.classList.add('reading-paper');
     if (isNews) {
       loadNews();
@@ -3858,8 +3871,16 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   }
 
   function buildLetter() {
-    var q = nextQuote();
     var lw = el('div', 'letterwrap');
+    lw.appendChild(makeSheet(nextQuote()));
+    mount.innerHTML = '';
+    mount.appendChild(lw);
+    S.pw = lw; S.paper = null; S.scroller = null;
+    return lw;
+  }
+
+  function makeSheet(q) {
+    var sheet = el('div', 'letter-sheet');
     var lt = el('article', 'letter' + (reduce ? ' still' : ''));
     lt.setAttribute('aria-label', 'A passage from Thomas Jefferson');
     var n = 0, i;
@@ -3887,13 +3908,38 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     nib.addEventListener('animationend', function () {
       lt.querySelector('.lt-ink').removeAttribute('mask');
     }, { once: true });
-    lw.appendChild(el('div', 'letter-shadow'));
-    lw.appendChild(lt);
-    mount.innerHTML = '';
-    mount.appendChild(lw);
-    S.pw = lw; S.paper = null; S.scroller = null;
-    return lw;
+    sheet.appendChild(el('div', 'letter-shadow'));
+    sheet.appendChild(lt);
+    return sheet;
   }
+
+  $('#another-quote').addEventListener('click', async function () {
+    var lw = S.pw;
+    if (!S.open || S.busy || S.vol !== JEFF || !lw || lw.dataset.changing) return;
+    lw.dataset.changing = '1';
+    var old = lw.firstElementChild;
+    var motion = !reduce && old.animate;
+    function active() { return S.pw === lw && !lw.classList.contains('closing'); }
+    if (motion) {
+      await old.animate([
+        { opacity: 1, transform: 'none' },
+        { opacity: 0, transform: 'translate(-22%, -7%) rotate(-7deg) scale(1.04)' }
+      ], { duration: 340 * K, easing: 'ease-in', fill: 'forwards' }).finished;
+    }
+    if (!active()) return;
+    var q = nextQuote(), sheet = makeSheet(q);
+    lw.classList.remove('writing');
+    old.replaceWith(sheet);
+    $('#quote-status').textContent = q.to + ', ' + q.date + '. ' + q.text.join(' ');
+    if (motion) {
+      await sheet.animate([
+        { opacity: 0, transform: 'translate(16%, 5%) rotate(4deg) scale(1.03)' },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 480 * K, easing: 'cubic-bezier(.2,.65,.25,1)' }).finished;
+    }
+    if (active()) lw.classList.add('writing');
+    delete lw.dataset.changing;
+  });
 
   function openLetter(v, lw) {
     S.vol = v; S.spread = 0; S.total = 0; S.leaves = []; S.book = null; S.wrap = null;
@@ -3902,7 +3948,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     lw.classList.add('on');
     // Start the word and pen timelines once the background has settled.
     later(850, function () {
-      if (S.pw === lw && !lw.classList.contains('closing')) lw.classList.add('writing');
+      if (S.pw === lw && !lw.dataset.changing && !lw.classList.contains('closing')) lw.classList.add('writing');
     });
     later(700, function () {
       S.busy = false;
