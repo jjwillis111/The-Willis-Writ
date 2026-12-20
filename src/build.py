@@ -121,15 +121,11 @@ html = '''<!DOCTYPE html>
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-italic.woff2" crossorigin>
 <script>
-// Preload only the selected room. Keep the original JPEG for comparison and data saver.
+// The restored plates retain the animation coordinates of the original room.
 var originalStudy = new URLSearchParams(location.search).get('room') === 'original';
-if (!originalStudy) document.documentElement.classList.add('study-detail');
-function studyImage(vertical, w, h) {
-  var base = vertical ? 'library-m' : 'library-v2';
-  var density = (window.devicePixelRatio || 1) * (vertical ?
-    Math.min(w / 860, h / (w < 760 && h > w ? 1450 : 1672)) : Math.max(w / 1910, h / 823));
-  if (originalStudy || navigator.connection && navigator.connection.saveData) return base + '.jpg';
-  return base + (density > 2.15 && !(navigator.deviceMemory <= 4) ? '-4x.webp' : '-2x.webp');
+function studyImage(vertical) {
+  if (originalStudy) return vertical ? 'library-m.jpg' : 'library-v2.jpg';
+  return vertical ? 'study-restored-mobile.webp' : 'study-restored.webp';
 }
 (function(w,h) {
   var link = document.createElement('link');
@@ -148,21 +144,9 @@ function studyImage(vertical, w, h) {
   #library-data .vol { margin-bottom: 2rem; }
 </style>
 </noscript>
-<style>
-.study-detail #world::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: inherit; filter: url(#study-detail-filter);
-}
-</style>
 </head>
 
 <body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <filter id="study-detail-filter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feGaussianBlur stdDeviation="1.1" edgeMode="duplicate" result="soft"/>
-    <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.48" k3="-0.48"/>
-  </filter>
-</svg>
 ''' + body + '''
 <div id="library-data" hidden>
 
