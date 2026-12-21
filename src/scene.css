@@ -83,6 +83,9 @@ i { font-style: normal; display: block; }
 
 #top { position: absolute; left: 0; right: 0; top: 0; height: 5.5vw; min-height: 56px; max-height: 110px;
   padding: 0 4.3vw 0 5.7vw; display: flex; align-items: center; justify-content: space-between; }
+/* The desktop crown reaches behind the header. Only navigation captures clicks. */
+#viewport:not(.pt) #top { pointer-events: none; }
+#viewport:not(.pt):not(.opening) #nav { pointer-events: auto; }
 #top::after { content: ""; position: absolute; left: 5.9vw; right: 4.3vw; bottom: 0; height: 1px;
   background: linear-gradient(90deg, rgba(222, 190, 128, .15), rgba(222, 190, 128, .6) 6%, rgba(222, 190, 128, .6) 94%, rgba(222, 190, 128, .15)); }
 .brandrow { display: flex; align-items: center; min-width: 0; }
