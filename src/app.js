@@ -20,14 +20,14 @@
      Settings you may want to edit
      ================================================================== */
   var PLATES = {
-    l: { img: 'study-wide.webp', w: 1910, h: 823, rect: {
+    l: { img: 'library-faithful-wide.webp', w: 1910, h: 823, rect: {
       about:      [610, 275, 154, 175],
       experience: [776, 275, 152, 175],
       writing:    [941, 275, 148, 175],
       research:   [1100, 275, 157, 175],
       contact:    [1271, 275, 157, 175]
     }, globe: [1262, 98, 138, 160], bust: [645, 100, 108, 156], desk: [815, 738, 286, 58] },
-    p: { img: 'study-tall.webp', w: 941, h: 1672, rect: {
+    p: { img: 'library-faithful-tall.webp', w: 941, h: 1672, rect: {
       about:      [105, 539, 146, 241],
       experience: [265, 539, 144, 241],
       writing:    [426, 539, 146, 241],
