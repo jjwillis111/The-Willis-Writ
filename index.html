@@ -1240,9 +1240,15 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   // Desktop ivy has long, fine runners crossing the pot, shelf and lower books.
   // Trace both the foliage and the runners in a 600 by 870 reference frame.
-  function desktopIvy(photo, rect, phone, ctx) {
+  function ivyDensity() {
+    // Supersample at normal size, keeping the full 4x texture for large displays.
+    var zoom=window.visualViewport ? window.visualViewport.scale : 1;
+    var scale=Math.max(innerWidth/1910,innerHeight/823)*(window.devicePixelRatio||1)*zoom;
+    return clamp(Math.ceil(scale+.35),2,4);
+  }
+  function desktopIvy(photo, rect, ctx) {
     var w=ctx.canvas.width,h=ctx.canvas.height,s=w/600;
-    var vine=layer(w,h), clean=layer(w,h), matte=layer(w,h);
+    var vine=layer(w,h), matte=layer(w,h);
     matte.scale(s,s);
     matte.lineJoin=matte.lineCap='round';
     function leaves(path) {
@@ -1297,9 +1303,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     var k=photo.naturalWidth/photo.logicalWidth;
     vine.drawImage(photo,rect[0]*k,rect[1]*k,rect[2]*k,rect[3]*k,0,0,w,h);
     var pixels=vine.getImageData(0,0,w,h), rgb=pixels.data;
-    var alpha=matte.getImageData(0,0,w,h).data;
     leaves('M247 308L256 294L284 293L266 331L261 313Z M316 321L327 292L353 300L344 323L338 311Z M338 442L353 410L372 407L363 432Z M364 499L368 469L384 461L376 492Z M445 159L462 144L479 156L459 174Z');
     branch('M351 278L325 340L321 375L310 385M398 231L365 342M321 367L344 378M254 392L264 390L255 411L252 451M264 349L267 376M218 387L204 346L231 297M249 313L219 297M336 441Q359 425 379 463L368 510M307 555Q314 506 336 526L328 564L311 614M265 657L258 682M321 607L297 665M440 516L462 520M130 357L117 386L131 405M174 405L165 421L173 449L159 450M134 494L130 457L151 443M205 619L202 652L205 690L213 751L224 795M175 704L205 697L233 717L202 746',5);
+    var alpha=matte.getImageData(0,0,w,h).data;
     // Extend the outline to the fine olive and gold edges missed between
     // control points, without including the reddish shelf or gilded books.
     var n=w*h, cover=new Uint8Array(n), dirs=[-1,1,-w,w];
@@ -1313,12 +1319,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       }
       return next;
     }
-    for(var pass=0;pass<10;pass++) cover=expand(cover,true);
+    for(var pass=0;pass<Math.round(7.5*s);pass++) cover=expand(cover,true);
     var buffer=expand(cover,false);
-    var fill=clean.createImageData(w,h), data=fill.data;
+    var data=ctx.createImageData(w,h).data;
     data.set(rgb);
     var holes=[], boundary=[], todo=buffer;
-    for(var pass=0;pass<4;pass++) todo=expand(todo,false);
+    for(var pass=0;pass<Math.ceil(3*s);pass++) todo=expand(todo,false);
     // Diffuse from the outer edge inward. This avoids bright streaks from
     // sampling the opposite side of the pot or a highlight on another leaf.
     for(var i=0;i<n;i++) {
@@ -1349,40 +1355,60 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         for(var c=j;c<j+3;c++) data[c]=(data[c-4]+data[c+4]+data[c-4*w]+data[c+4*w])/4;
       }
     }
-    clean.putImageData(fill,0,0);
-    vine.putImageData(pixels,0,0);
-    var drift=0, velocity=0, origin=0;
-    function draw(t,direction,dt) {
-      velocity=(velocity-105*drift*dt)*Math.exp(-12*dt);
-      drift=clamp(drift+velocity*dt,-12,12);
-      var tap=-direction*12*Math.sin(10*t)*Math.exp(-3*t)*(1-t*t);
-      var swing=tap+drift;
-      ctx.drawImage(clean.canvas,0,0);
-      // Adjacent segments share endpoints. The tips trail the crown,
-      // and each branch bends gradually instead of separating from its stem.
-      function offset(y) {
-        var travel=y/870;
-        var wave=1+.24*Math.sin(5*travel-7*t)+.18*Math.cos(10*travel);
-        return s*(swing*(.58+.43*travel)*wave+drift*.32*Math.exp(-Math.pow((y-origin)/180,2)));
+    // Work in the same design coordinates as the phone solver, but sample
+    // the traced image at its own density. Only visit rows containing ivy.
+    var stride=w*4, factor=w/rect[2], cols=rect[2];
+    var start=new Int32Array(h).fill(w), end=new Int32Array(h);
+    var margin=8*factor;
+    for(var y=0;y<h;y++) {
+      var lo=w, hi=0;
+      for(var x=0;x<w;x++) {
+        if(!buffer[y*w+x]) continue;
+        lo=Math.min(lo,x); hi=x;
+        var j=4*(y*w+x), a=rgb[j+3]/255;
+        for(var c=0;c<3;c++) rgb[j+c]*=a;
       }
-      for(var a=0;a<h;a+=20) {
-        var b=Math.min(h,a+20), left=offset(a/s), right=offset(b/s);
-        ctx.setTransform(1,0,(right-left)/(b-a),1,left,a);
-        ctx.drawImage(vine.canvas,0,a,w,b-a,0,0,w,b-a);
+      if(lo>hi) continue;
+      for(var b=Math.max(1,y-margin);b<=Math.min(h-factor-1,y+margin);b++) {
+        start[b]=Math.min(start[b],Math.max(1,lo-margin));
+        end[b]=Math.max(end[b],Math.min(w-factor,hi+margin));
       }
-      ctx.resetTransform();
     }
-    draw.reset=function(){drift=velocity=0;};
-    draw.wind=function(x,y,travel){
-      origin=3*y;
-      velocity=clamp(velocity+travel*3.5,-230,230);
+    var output=ctx.createImageData(w,h), dst=output.data;
+    var words=new Uint32Array(dst.buffer), backing=new Uint32Array(data.buffer);
+    return function render(dx,dy) {
+      for(var y=1;y<h-factor;y++) {
+        var row=Math.floor(y/factor), fy=y/factor-row;
+        for(var x=start[y];x<end[y];) {
+          var col=Math.floor(x/factor), k=row*cols+col, z=k+cols;
+          var ux=dx[k]*(1-fy)+dx[z]*fy, uy=dy[k]*(1-fy)+dy[z]*fy;
+          var vx=dx[k+1]*(1-fy)+dx[z+1]*fy-ux, vy=dy[k+1]*(1-fy)+dy[z+1]*fy-uy;
+          var last=Math.min(end[y],(col+1)*factor);
+          for(;x<last;x++) {
+            var fx=x-col*factor, i=y*w+x, p=i*4;
+            var sx=x+factor*ux+fx*vx, sy=y+factor*uy+fx*vy;
+            var ix=Math.floor(sx), iy=Math.floor(sy), q=4*(iy*w+ix);
+            if(!(rgb[q+3]|rgb[q+7]|rgb[q+stride+3]|rgb[q+stride+7])) {
+              words[i]=backing[i]; continue;
+            }
+            sx-=ix; sy-=iy;
+            var tl=(1-sx)*(1-sy), tr=sx*(1-sy), bl=(1-sx)*sy, br=sx*sy;
+            var a=rgb[q+3]*tl+rgb[q+7]*tr+rgb[q+stride+3]*bl+rgb[q+stride+7]*br;
+            var bg=data[p+3] ? (1-a/255) : 0;
+            var gain=data[p+3] ? 1 : 255/Math.max(a,.001);
+            dst[p+3]=data[p+3] || a;
+            for(var c=0;c<3;c++,q++,p++) {
+              dst[p]=(rgb[q]*tl+rgb[q+4]*tr+rgb[q+stride]*bl+rgb[q+stride+4]*br)*gain+data[p]*bg;
+            }
+          }
+        }
+      }
+      ctx.putImageData(output,0,0);
     };
-    return draw;
   }
 
   function rustle(photo, rect, phone, ctx) {
-    var w=rect[2], h=rect[3], plate=cropPhoto(photo,rect);
-    var source=plate.getImageData(0,0,w,h), out=plate.getImageData(0,0,w,h);
+    var w=rect[2], h=rect[3];
     // Stem attachment, tip, radius of influence. Keep the pot and shelf fixed.
     var stems=phone ? [
       [54,70,22,102,21],[76,58,50,83,26],[96,51,96,86,24],
@@ -1421,6 +1447,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       [65,196,55,234,16],[81,191,94,231,15],[65,221,77,246,15],
       [65,232,65,267,17]
     ]);
+    // Register the desktop anchors to the padded full-resolution crop.
+    if(!phone) {
+      stems=stems.map(function(s){return [s[0]+6,s[1]+4,s[2]+6,s[3]+4,s[4]];});
+      stems.push([44,119,32,137,18],[55,136,55,151,14],[92,113,85,143,16],
+        [102,152,112,177,17],[110,183,100,202,15],[69,204,69,233,17],
+        [87,218,101,237,16],[69,234,77,253,17],[72,248,76,271,18]);
+    }
     // Cache a tapered rotation field around each petiole. Sample the original
     // every frame so fine veins stay intact and no cutout edge can appear.
     var dx=new Float32Array(w*h), dy=new Float32Array(w*h);
@@ -1439,139 +1472,158 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       }
       return new Float32Array(points);
     });
-    // Olive and yellow leaf pixels only. Keep the reddish wall, pot and
-    // gilt book spines in the fixed layer, including gaps between vines.
-    // Bound the colour key to the vine silhouettes in each photograph.
-    // Gold tooling on the books can have the same hue as a sunlit leaf.
-    var bounds=layer(w,h);
-    bounds.fill(new Path2D(phone ?
-      'M3 116L9 84L14 76L31 57L30 55L48 33L60 31L60 24L72 9L95 12L99 24L108 21L122 28L141 23L141 17L165 17L175 32L170 41L194 45L206 82L199 116L186 137L188 167L175 184L181 205L164 245L144 245L123 212L115 246L96 246L90 284H35L29 260L14 243L20 202L13 170L13 140L29 119L35 106Z' :
-      'M5 140L7 76L31 56L34 40L45 22L63 21L66 6L91 5L99 10L118 9L139 17L146 14L164 20L162 33L186 71L181 98L169 123L160 160L158 193L132 193L111 216L101 217L99 241L86 242L81 253L77 279H60L54 251L46 240L48 224L32 221L34 193L14 192L19 151L26 143L3 143Z'));
-    var region=bounds.getImageData(0,0,w,h).data;
-    var fixed=source.data.slice(), moving=new Uint8Array(w*h);
-    var foreground=new Float32Array(fixed.length), offsets=[-1,1,-w,w];
-    active.forEach(function(k) {
-      var i=k*4, r=fixed[i], g=fixed[i+1], b=fixed[i+2];
-      var shade=!phone && (k<109*w || k>=191*w || k%w<69 || k%w>137);
-      if(region[i+3] && (shade ? g>7 && g>.67*r && g>1.32*b && r-b>4 :
-          g>12 && g>.70*r && g>1.35*b && r-b>7)) moving[k]=1;
-    });
-    // Fill just the exposed margins from stationary neighbours. Store the
-    // leaf colours premultiplied so sampling never drags wood into a gap.
-    // Close tiny gaps in the colour key along veins and sunlit edges.
-    var seeds=moving.slice();
-    active.forEach(function(k) {
-      if(seeds[k]) return;
-      var near=seeds[k-1]+seeds[k+1]+seeds[k-w]+seeds[k+w];
-      var i=k*4;
-      if(near>=2 || (near && fixed[i+1]>.54*fixed[i])) moving[k]=1;
-    });
-    // Discard isolated flecks of gilt and compression noise.
-    var visited=new Uint8Array(w*h);
-    active.forEach(function(k) {
-      if(!moving[k] || visited[k]) return;
-      var group=[k];
-      visited[k]=1;
-      for(var j=0;j<group.length;j++) {
-        for(var d=0;d<offsets.length;d++) {
-          var n=group[j]+offsets[d];
-          if(moving[n] && !visited[n]) { visited[n]=1; group.push(n); }
-        }
-      }
-      if(group.length<(phone?24:10)) group.forEach(function(n){moving[n]=0;});
-    });
-    // Carry shaded edges with their leaves. The wider exclusion band is
-    // only for background sampling, never for moving the shelf or books.
-    var mask=moving.slice(), fringe=new Uint8Array(w*h);
-    for(var pass=1;pass<=4;pass++) {
-      var prior=moving.slice();
+    var render=phone ? phoneLeaves() : desktopIvy(photo,rect,ctx);
+    function phoneLeaves() {
+      var plate=cropPhoto(photo,rect);
+      var source=plate.getImageData(0,0,w,h), out=plate.getImageData(0,0,w,h);
+      // Olive and yellow leaf pixels only. Keep the reddish wall, pot and
+      // gilt book spines in the fixed layer, including gaps between vines.
+      // Bound the colour key to the vine silhouettes in each photograph.
+      // Gold tooling on the books can have the same hue as a sunlit leaf.
+      var bounds=layer(w,h);
+      bounds.fill(new Path2D(
+        'M3 116L9 84L14 76L31 57L30 55L48 33L60 31L60 24L72 9L95 12L99 24L108 21L122 28L141 23L141 17L165 17L175 32L170 41L194 45L206 82L199 116L186 137L188 167L175 184L181 205L164 245L144 245L123 212L115 246L96 246L90 284H35L29 260L14 243L20 202L13 170L13 140L29 119L35 106Z'));
+      var region=bounds.getImageData(0,0,w,h).data;
+      var fixed=source.data.slice(), moving=new Uint8Array(w*h);
+      var foreground=new Float32Array(fixed.length), offsets=[-1,1,-w,w];
       active.forEach(function(k) {
-        if(prior[k] || !offsets.some(function(d){return prior[k+d];})) return;
-        moving[k]=1;
+        var i=k*4, r=fixed[i], g=fixed[i+1], b=fixed[i+2];
+        if(region[i+3] && g>12 && g>.70*r && g>1.35*b && r-b>7) moving[k]=1;
+      });
+      // Fill just the exposed margins from stationary neighbours. Store the
+      // leaf colours premultiplied so sampling never drags wood into a gap.
+      // Close tiny gaps in the colour key along veins and sunlit edges.
+      var seeds=moving.slice();
+      active.forEach(function(k) {
+        if(seeds[k]) return;
+        var near=seeds[k-1]+seeds[k+1]+seeds[k-w]+seeds[k+w];
         var i=k*4;
-        if(pass===1 && region[i+3] && fixed[i+1]>.57*fixed[i] && fixed[i+1]>fixed[i+2]*1.12)
-          mask[k]=1;
-        else if(pass<=2 && region[i+3] && fixed[i+1]>.57*fixed[i]) fringe[k]=1;
+        if(near>=2 || (near && fixed[i+1]>.54*fixed[i])) moving[k]=1;
       });
-    }
-    // Close isolated pinholes between shaded pixels without expanding
-    // the colour key across a straight book or moulding edge.
-    var leaves=mask.slice();
-    active.forEach(function(k) {
-      if(!fringe[k]) return;
-      if((leaves[k-1] && leaves[k+1]) || (leaves[k-w] && leaves[k+w])) {
-        mask[k]=1; fringe[k]=0;
-      }
-    });
-    // Fill each ring from the completed outer ring, then diffuse across
-    // the fill to remove streaks. Cache this plate for both swipe directions.
-    var holes=active.filter(function(k){return moving[k];});
-    var edge=holes.filter(function(k){
-      return offsets.some(function(d){return !moving[k+d];});
-    });
-    edge.forEach(function(k){moving[k]=2;});
-    while(edge.length) {
-      var next=[];
-      edge.forEach(function(k){
-        var count=0,r=0,g=0,b=0;
-        offsets.forEach(function(d){
-          var n=k+d,j=n*4;
-          if(!moving[n]) {count++;r+=fixed[j];g+=fixed[j+1];b+=fixed[j+2];}
-          else if(moving[n]===1) {moving[n]=2;next.push(n);}
+      // Discard isolated flecks of gilt and compression noise.
+      var visited=new Uint8Array(w*h);
+      active.forEach(function(k) {
+        if(!moving[k] || visited[k]) return;
+        var group=[k];
+        visited[k]=1;
+        for(var j=0;j<group.length;j++) {
+          for(var d=0;d<offsets.length;d++) {
+            var n=group[j]+offsets[d];
+            if(moving[n] && !visited[n]) { visited[n]=1; group.push(n); }
+          }
+        }
+        if(group.length<24) group.forEach(function(n){moving[n]=0;});
+      });
+      // Carry shaded edges with their leaves. The wider exclusion band is
+      // only for background sampling, never for moving the shelf or books.
+      var mask=moving.slice(), fringe=new Uint8Array(w*h);
+      for(var pass=1;pass<=4;pass++) {
+        var prior=moving.slice();
+        active.forEach(function(k) {
+          if(prior[k] || !offsets.some(function(d){return prior[k+d];})) return;
+          moving[k]=1;
+          var i=k*4;
+          if(pass===1 && region[i+3] && fixed[i+1]>.57*fixed[i] && fixed[i+1]>fixed[i+2]*1.12)
+            mask[k]=1;
+          else if(pass<=2 && region[i+3] && fixed[i+1]>.57*fixed[i]) fringe[k]=1;
         });
-        fixed[k*4]=r/count;fixed[k*4+1]=g/count;fixed[k*4+2]=b/count;
+      }
+      // Close isolated pinholes between shaded pixels without expanding
+      // the colour key across a straight book or moulding edge.
+      var leaves=mask.slice();
+      active.forEach(function(k) {
+        if(!fringe[k]) return;
+        if((leaves[k-1] && leaves[k+1]) || (leaves[k-w] && leaves[k+w])) {
+          mask[k]=1; fringe[k]=0;
+        }
       });
-      edge.forEach(function(k){moving[k]=0;});
-      edge=next.filter(function(k){return moving[k];});
-    }
-    for(var pass=0;pass<10;pass++) {
-      for(var j=0;j<holes.length;j++) {
-        var i=holes[j]*4;
-        for(var c=i;c<i+3;c++) fixed[c]=(fixed[c-4]+fixed[c+4]+fixed[c-w*4]+fixed[c+w*4])/4;
-      }
-    }
-    active.forEach(function(k) {
-      var i=k*4;
-      if(mask[k]) {
-        for(var c=0;c<3;c++) foreground[i+c]=source.data[i+c];
-        foreground[i+3]=1;
-      }
-    });
-    // Where vines cross the phone's vertical moulding, reconstruct each
-    // column from bare wood above and below, keeping the seam perfectly straight.
-    if(phone) {
-      for(var x=0;x<32;x++) {
-        var rows=[32,54,84,124,136,173,202,246,270];
-        for(var y=33;y<270;y++) {
-          var k=y*w+x;
-          if(!mask[k] && !fringe[k]) continue;
-          var lo=32,hi=270;
-          rows.forEach(function(row){
-            if(mask[row*w+x] || fringe[row*w+x]) return;
-            if(row<=y) lo=row;
-            else if(row<hi) hi=row;
+      // Fill each ring from the completed outer ring, then diffuse across
+      // the fill to remove streaks. Cache this plate for both swipe directions.
+      var holes=active.filter(function(k){return moving[k];});
+      var edge=holes.filter(function(k){
+        return offsets.some(function(d){return !moving[k+d];});
+      });
+      edge.forEach(function(k){moving[k]=2;});
+      while(edge.length) {
+        var next=[];
+        edge.forEach(function(k){
+          var count=0,r=0,g=0,b=0;
+          offsets.forEach(function(d){
+            var n=k+d,j=n*4;
+            if(!moving[n]) {count++;r+=fixed[j];g+=fixed[j+1];b+=fixed[j+2];}
+            else if(moving[n]===1) {moving[n]=2;next.push(n);}
           });
-          var t=(y-lo)/(hi-lo);
-          for(var c=0;c<3;c++) fixed[4*k+c]=(1-t)*source.data[4*(lo*w+x)+c]+t*source.data[4*(hi*w+x)+c];
+          fixed[k*4]=r/count;fixed[k*4+1]=g/count;fixed[k*4+2]=b/count;
+        });
+        edge.forEach(function(k){moving[k]=0;});
+        edge=next.filter(function(k){return moving[k];});
+      }
+      for(var pass=0;pass<10;pass++) {
+        for(var j=0;j<holes.length;j++) {
+          var i=holes[j]*4;
+          for(var c=i;c<i+3;c++) fixed[c]=(fixed[c-4]+fixed[c+4]+fixed[c-w*4]+fixed[c+w*4])/4;
         }
       }
+      active.forEach(function(k) {
+        var i=k*4;
+        if(mask[k]) {
+          for(var c=0;c<3;c++) foreground[i+c]=source.data[i+c];
+          foreground[i+3]=1;
+        }
+      });
+      // Where vines cross the phone's vertical moulding, reconstruct each
+      // column from bare wood above and below, keeping the seam perfectly straight.
+      {
+        for(var x=0;x<32;x++) {
+          var rows=[32,54,84,124,136,173,202,246,270];
+          for(var y=33;y<270;y++) {
+            var k=y*w+x;
+            if(!mask[k] && !fringe[k]) continue;
+            var lo=32,hi=270;
+            rows.forEach(function(row){
+              if(mask[row*w+x] || fringe[row*w+x]) return;
+              if(row<=y) lo=row;
+              else if(row<hi) hi=row;
+            });
+            var t=(y-lo)/(hi-lo);
+            for(var c=0;c<3;c++) fixed[4*k+c]=(1-t)*source.data[4*(lo*w+x)+c]+t*source.data[4*(hi*w+x)+c];
+          }
+        }
+      }
+      // Leave the original photo visible through every stationary gap.
+      out.data.fill(0);
+      return function(dx,dy) {
+        var src=foreground, dst=out.data;
+        for(var n=0;n<active.length;n++) {
+          var k=active[n], x=k%w, y=(k-x)/w;
+          var sx=clamp(x+dx[k],0,w-1.001), sy=clamp(y+dy[k],0,h-1.001);
+          var a=Math.floor(sx), b=Math.floor(sy), q=4*(a+b*w);
+          sx-=a; sy-=b;
+          var alpha=(1-sy)*((1-sx)*src[q+3]+sx*src[q+7])+
+            sy*((1-sx)*src[q+4*w+3]+sx*src[q+4*w+7]);
+          var clear=fringe[k]?Math.min(1,Math.hypot(dx[k],dy[k])*.65):0;
+          dst[4*k+3]=mask[k] || alpha>0 || clear ? 255 : 0;
+          for(var c=0;c<3;c++,q++) {
+            dst[4*k+c]=(1-alpha)*(mask[k]?fixed[4*k+c]:source.data[4*k+c]*(1-clear)+fixed[4*k+c]*clear)+(1-sy)*((1-sx)*src[q]+sx*src[q+4])+
+                sy*((1-sx)*src[q+4*w]+sx*src[q+4*w+4]);
+          }
+        }
+        ctx.putImageData(out,0,0);
+      };
     }
-    // Leave the original photo visible through every stationary gap.
-    out.data.fill(0);
     var breeze=0, gust=0;
     var bends=new Float32Array(stems.length), speeds=new Float32Array(stems.length);
     function draw(t,direction,dt) {
-      var src=foreground, dst=out.data;
       dx.fill(0); dy.fill(0);
       // Carry the whole crown and trailing vine through the same gust.
       // Individual petioles still lag and bend around their own anchors.
       gust=(gust-120*breeze*dt)*Math.exp(-13*dt);
       breeze=clamp(breeze+gust*dt,-3.5,3.5);
-      var sway=breeze+direction*3.2*Math.sin(10*t)*Math.exp(-2*t)*(1-t*t);
+      var sway=breeze+direction*1.25*Math.sin(10*t)*Math.exp(-2*t)*(1-t*t);
       patches.forEach(function(points,i) {
         var delay=(direction>0?1-stems[i][2]/w:stems[i][2]/w)*.14+i*.004;
         var u=clamp((t-delay)/(1-delay),0,1);
-        var angle=direction*(phone ? .20 : .14)*Math.sin((10+i%2)*u)*Math.exp(-1.65*u)*(1-u*u);
+        var angle=direction*.20*Math.sin((10+i%2)*u)*Math.exp(-1.65*u)*(1-u*u);
         // Damped stem motion continues after the finger changes direction.
         var speed=speeds[i], bend=bends[i], frequency=12+i%3;
         speed-=frequency*frequency*bend*dt;
@@ -1593,23 +1645,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         // Soften only extreme pulls where adjacent leaves separate.
         var reach=Math.max(Math.abs(dx[k]),Math.abs(dy[k]))*scale;
         if(reach>5) scale*=(5+2*(1-Math.exp((5-reach)/2)))/reach;
-        var sx=clamp(x+dx[k]*scale,0,w-1.001), sy=clamp(y+dy[k]*scale,0,h-1.001);
-        var a=Math.floor(sx), b=Math.floor(sy), q=4*(a+b*w);
-        sx-=a; sy-=b;
-        var alpha=(1-sy)*((1-sx)*src[q+3]+sx*src[q+7])+
-          sy*((1-sx)*src[q+4*w+3]+sx*src[q+4*w+7]);
-        var clear=fringe[k]?Math.min(1,Math.hypot(dx[k],dy[k])*scale*.65):0;
-        dst[4*k+3]=mask[k] || alpha>0 || clear ? 255 : 0;
-        for(var c=0;c<3;c++,q++) {
-          dst[4*k+c]=(1-alpha)*(mask[k]?fixed[4*k+c]:source.data[4*k+c]*(1-clear)+fixed[4*k+c]*clear)+(1-sy)*((1-sx)*src[q]+sx*src[q+4])+
-              sy*((1-sx)*src[q+4*w]+sx*src[q+4*w+4]);
-        }
+        dx[k]*=scale; dy[k]*=scale;
       }
-      ctx.putImageData(out,0,0);
+      render(dx,dy);
     }
     draw.reset=function() { bends.fill(0); speeds.fill(0); breeze=gust=0; };
     draw.wind=function(x,y,travel) {
-      gust=clamp(gust-travel*1.1,-68,68);
+      gust=clamp(gust-travel*.4,-68,68);
       stems.forEach(function(s,i) {
         var distance=((x-s[2])/65)**2+((y-s[3])/78)**2;
         // Inverse sampling moves the photograph opposite the sample offset.
@@ -2116,7 +2158,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       pos(button,hit);
       if (button.stopMotion) button.stopMotion();
       var pad=button===timerGlass?80:0;
-      var density=button===ivy && !phone ? 4 : button===timerGlass && phone && window.devicePixelRatio>1 ? 1.5 : 1;
+      var density=button===ivy && !phone ? ivyDensity() : button===timerGlass && phone && window.devicePixelRatio>1 ? 1.5 : 1;
       var ctx=layer((rect[2]+2*pad)*density,(rect[3]+2*pad)*density), draw, frame, start, direction=1;
       if (hit!==rect) {
         var style=ctx.canvas.style;
@@ -2141,6 +2183,17 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         if(photo.complete) queuePreparation();
         else photo.addEventListener('load',queuePreparation,{once:true});
       }
+      function prepareDraw() {
+        if(!phone && button===ivy && !frame) {
+          var scale=ivyDensity();
+          if(ctx.canvas.width!==rect[2]*scale) {
+            ctx.canvas.width=rect[2]*scale;
+            ctx.canvas.height=rect[3]*scale;
+            draw=null;
+          }
+        }
+        if(!draw) draw=make(photo,rect,phone,ctx);
+      }
       var pointer=null, swiped=false, previous=0, lastWind=-Infinity;
       button.stopMotion=function () {
         if(S.open) pointer=null;
@@ -2161,7 +2214,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         }
         var t=clamp((now-start)/duration,0,1);
         if ((t>=1 && now-lastWind>1350) || S.open) return button.stopMotion();
-        ctx.clearRect(-pad,-pad,ctx.canvas.width,ctx.canvas.height);
+        if(button!==ivy) ctx.clearRect(-pad,-pad,ctx.canvas.width,ctx.canvas.height);
         draw(t,direction,clamp((now-previous)/1000,0,.032));
         previous=now;
         ctx.canvas.style.opacity=now-lastWind<1350 ?
@@ -2183,7 +2236,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
           var delta=e.clientX-pointer.x;
           if(!delta || (!swiped && Math.abs(delta)<3)) return;
           var box=button.getBoundingClientRect(), scale=rect[2]/box.width;
-          if(!draw) draw=make(photo,rect,phone,ctx);
+          prepareDraw();
           swiped=true;
           draw.wind(((e.clientX+pointer.x)/2-box.left)*scale,
             (e.clientY-box.top)*rect[3]/box.height,delta*scale);
@@ -2204,8 +2257,17 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         if (S.open || (swiped && event.detail)) return;
         if (reduce || !photo.naturalWidth) return glint(button);
         if (frame && button!==ivy) return;
+        // A second click pushes the moving stems without snapping them back.
+        if(frame && !phone && draw && draw.wind) {
+          var r=button.getBoundingClientRect();
+          var x=event.detail ? (event.clientX-r.left)*rect[2]/r.width : rect[2]/2;
+          var y=event.detail ? (event.clientY-r.top)*rect[3]/r.height : rect[3]/2;
+          draw.wind(x,y,x<rect[2]/2 ? 22 : -22);
+          lastWind=performance.now();
+          return;
+        }
         if (frame) { cancelAnimationFrame(frame); lastWind=-Infinity; }
-        if (!draw) draw=make(photo,rect,phone,ctx);
+        prepareDraw();
         var box=button.getBoundingClientRect();
         direction=event.detail && event.clientX<box.left+box.width/2 ? -1 : 1;
         start=previous=performance.now(); button.classList.add('moving');
@@ -2218,7 +2280,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         } else step(start);
       };
     }
-    attach(ivy,phone?[53,260,207,284]:[398,40,200,290],phone?rustle:desktopIvy,1750);
+    attach(ivy,phone?[53,260,207,284]:[398,40,200,290],rustle,1750);
     attach(timerGlass,phone?[641,966,300,330]:[1279,440,300,300],flipGlass,6500);
   }
 
