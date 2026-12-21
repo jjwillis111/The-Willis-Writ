@@ -186,7 +186,12 @@
       [151,79,156,108,15],[148,101,159,130,13],[159,117,152,148,14],
       [53,100,40,127,14],[47,122,32,153,13],[55,112,68,135,12],
       [84,130,63,164,15],[108,157,93,187,14],[80,170,70,201,14],
-      [104,175,103,205,12],[77,182,59,214,13]
+      [104,175,103,205,12],[77,182,59,214,13],
+      [73,22,79,43,18],[30,84,15,116,17],[49,116,32,148,17],
+      [30,141,25,176,18],[85,117,80,155,19],[118,126,114,154,12],
+      [123,142,108,174,13],[147,146,145,180,16],[96,187,78,212,16],
+      [65,196,55,234,16],[81,191,94,231,15],[65,221,77,246,15],
+      [65,232,65,267,17]
     ]);
     // Cache a tapered rotation field around each petiole. Sample the original
     // every frame so fine veins stay intact and no cutout edge can appear.
@@ -213,13 +218,15 @@
     var bounds=layer(w,h);
     bounds.fill(new Path2D(phone ?
       'M3 116L9 84L14 76L31 57L30 55L48 33L60 31L60 24L72 9L95 12L99 24L108 21L122 28L141 23L141 17L165 17L175 32L170 41L194 45L206 82L199 116L186 137L188 167L175 184L181 205L164 245L144 245L123 212L115 246L96 246L90 284H35L29 260L14 243L20 202L13 170L13 140L29 119L35 106Z' :
-      'M5 140L7 76L31 56L34 40L45 22L63 21L66 6L91 5L99 10L118 9L139 17L146 14L164 20L162 33L186 71L181 98L166 121L163 162L154 193L132 193L106 211L96 211L84 202L62 209L37 222L32 209L36 192L16 192L25 146Z'));
+      'M5 140L7 76L31 56L34 40L45 22L63 21L66 6L91 5L99 10L118 9L139 17L146 14L164 20L162 33L186 71L181 98L169 123L160 160L158 193L132 193L111 216L101 217L99 241L86 242L81 253L77 279H60L54 251L46 240L48 224L32 221L34 193L14 192L19 151L26 143L3 143Z'));
     var region=bounds.getImageData(0,0,w,h).data;
     var fixed=source.data.slice(), moving=new Uint8Array(w*h);
     var foreground=new Float32Array(fixed.length), offsets=[-1,1,-w,w];
     active.forEach(function(k) {
       var i=k*4, r=fixed[i], g=fixed[i+1], b=fixed[i+2];
-      if(region[i+3] && g>12 && g>.70*r && g>1.35*b && r-b>7) moving[k]=1;
+      var shade=!phone && (k<109*w || k>=191*w || k%w<69 || k%w>137);
+      if(region[i+3] && (shade ? g>7 && g>.67*r && g>1.32*b && r-b>4 :
+          g>12 && g>.70*r && g>1.35*b && r-b>7)) moving[k]=1;
     });
     // Fill just the exposed margins from stationary neighbours. Store the
     // leaf colours premultiplied so sampling never drags wood into a gap.
@@ -243,7 +250,7 @@
           if(moving[n] && !visited[n]) { visited[n]=1; group.push(n); }
         }
       }
-      if(group.length<24) group.forEach(function(n){moving[n]=0;});
+      if(group.length<(phone?24:10)) group.forEach(function(n){moving[n]=0;});
     });
     // Carry shaded edges with their leaves. The wider exclusion band is
     // only for background sampling, never for moving the shelf or books.
@@ -323,10 +330,16 @@
     }
     // Leave the original photo visible through every stationary gap.
     out.data.fill(0);
+    var breeze=0, gust=0;
     var bends=new Float32Array(stems.length), speeds=new Float32Array(stems.length);
     function draw(t,direction,dt) {
       var src=foreground, dst=out.data;
       dx.fill(0); dy.fill(0);
+      // Carry the whole crown and trailing vine through the same gust.
+      // Individual petioles still lag and bend around their own anchors.
+      gust=(gust-120*breeze*dt)*Math.exp(-13*dt);
+      breeze=clamp(breeze+gust*dt,-3.5,3.5);
+      var sway=breeze+direction*3.2*Math.sin(10*t)*Math.exp(-2*t)*(1-t*t);
       patches.forEach(function(points,i) {
         var delay=(direction>0?1-stems[i][2]/w:stems[i][2]/w)*.14+i*.004;
         var u=clamp((t-delay)/(1-delay),0,1);
@@ -347,6 +360,7 @@
       // Blend overlapping stems before sampling so adjacent leaves move together.
       for(var n=0;n<active.length;n++) {
         var k=active[n], x=k%w, y=(k-x)/w;
+        if(!phone) dx[k]+=sway*(.65+.65*y/h)*Math.max(1,weights[k]);
         var scale=Math.min(1,x/12,y/12,(w-1-x)/12,(h-1-y)/12)/Math.max(1,weights[k]);
         // Soften only extreme pulls where adjacent leaves separate.
         var reach=Math.max(Math.abs(dx[k]),Math.abs(dy[k]))*scale;
@@ -365,8 +379,9 @@
       }
       ctx.putImageData(out,0,0);
     }
-    draw.reset=function() { bends.fill(0); speeds.fill(0); };
+    draw.reset=function() { bends.fill(0); speeds.fill(0); breeze=gust=0; };
     draw.wind=function(x,y,travel) {
+      gust=clamp(gust-travel*1.1,-68,68);
       stems.forEach(function(s,i) {
         var distance=((x-s[2])/65)**2+((y-s[3])/78)**2;
         // Inverse sampling moves the photograph opposite the sample offset.
@@ -388,7 +403,8 @@
     brass.clip(outline,'evenodd');
     brass.drawImage(plate.canvas,0,0);
 
-    var back=layer(300,330);
+    // Follow the brass reflection down to the front edge of the desk.
+    var back=layer(300,phone?330:360);
     back.drawImage(plate.canvas,0,0);
     // Copy matching rows from the neighbouring book spines and desk.
     function patch(x,y,w,h,sx,sw) {
@@ -400,25 +416,33 @@
       patch(175,99,92,149,120,53);
       patch(162,248,120,7,120,41);
     } else {
-      patch(94,60,111,30,-7,111);
-      patch(109,90,90,70,8,90);
-      patch(109,160,82,57,8,82);
-      patch(99,217,106,18,0,98);
+      // Register the gilt bands and spine boundaries to the same row.
+      // The cap hides five volumes, the uprights only the central ones.
+      back.imageSmoothingQuality='high';
+      patch(86,57,48,100,35,50);
+      patch(134,57,48,100,35,50);
+      patch(182,57,24,100,35,25);
+      // Continue the horizontal shelf and the inset panel independently.
+      // Sample inside the adjacent panel, clear of its vertical moulding.
+      patch(103,157,94,23,9,94);
+      patch(93,180,117,55,-69,117);
+      patch(0,300,300,60,0,300);
     }
     // Extend grain from the same depth on the tabletop. Preserve the
     // foreground brass ring and feather into the original reflected light.
     var desk=phone?255:235, left=phone?145:84, right=phone?300:224;
-    var rows=phone?65:52, grain=back.getImageData(0,desk,300,rows);
+    var rows=phone?75:123, grain=back.getImageData(0,desk,300,rows);
     var data=grain.data, original=data.slice();
     for(var y=0;y<rows;y++) {
-      var row=y*300, fade=smooth((rows-y)/(phone?17:21));
+      var row=y*300, fade=smooth((rows-y)/(phone?11:25));
       for(var x=left;x<right;x++) {
         var side=smooth((x-left)/6)*(phone?1:smooth((right-x)/8));
-        var ring=phone?0:smooth((y-24)/4)*smooth((119-x)/3);
+        var ring=phone ? smooth((y-61)/4)*smooth((x-197)/8) : smooth((y-24)/4)*smooth((119-x)/3);
         var mix=fade*side*(1-ring);
+        if(!phone) mix*=1-smooth((y-28)/12)*smooth((131-x)/14);
         var f=(x-left)/(right-left);
         var lx=Math.round(phone?144-f*clamp(80-y,28,64):83-f*64);
-        var rxSample=Math.round(224+(1-f)*58);
+        var rxSample=Math.round(224+(1-f)*46);
         for(var c=0;c<3;c++) {
           var i=(row+x)*4+c;
           var l=original[4*(row+lx)+c], r=original[4*(row+rxSample)+c];
@@ -595,7 +619,7 @@
     liftedBack.drawImage(rim.canvas,0,0);
     // Keep the extra reflected light separate. Fade the replacement wood
     // away to reveal the original desk directly, without resampling it.
-    var tabletop=layer(300,330);
+    var tabletop=layer(300,back.canvas.height);
     tabletop.drawImage(back.canvas,0,desk,300,rows,0,desk,300,rows);
     tabletop.globalCompositeOperation='destination-out';
     tabletop.drawImage(footprint.canvas,0,0);
@@ -809,7 +833,7 @@
         start=previous=performance.now(); button.classList.add('moving'); step(start);
       };
     }
-    attach(ivy,phone?[53,260,207,284]:[404,44,188,225],rustle,1750);
+    attach(ivy,phone?[53,260,207,284]:[404,44,188,286],rustle,1750);
     attach(timerGlass,phone?[641,966,300,330]:[1279,440,300,300],flipGlass,6500);
   }
 
