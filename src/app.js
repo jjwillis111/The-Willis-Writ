@@ -20,14 +20,14 @@
      Settings you may want to edit
      ================================================================== */
   var PLATES = {
-    l: { img: 'library-v2.jpg', w: 1910, h: 823, rect: {
+    l: { img: 'study-wide.webp', w: 1910, h: 823, rect: {
       about:      [610, 275, 154, 175],
       experience: [776, 275, 152, 175],
       writing:    [941, 275, 148, 175],
       research:   [1100, 275, 157, 175],
       contact:    [1271, 275, 157, 175]
     }, globe: [1262, 98, 138, 160], bust: [645, 100, 108, 156], desk: [815, 738, 286, 58] },
-    p: { img: 'library-m.jpg', w: 941, h: 1672, rect: {
+    p: { img: 'study-tall.webp', w: 941, h: 1672, rect: {
       about:      [105, 539, 146, 241],
       experience: [265, 539, 144, 241],
       writing:    [426, 539, 146, 241],
@@ -103,7 +103,10 @@
   }
   function cropPhoto(photo, rect) {
     var ctx = layer(rect[2], rect[3]);
-    ctx.drawImage(photo, -rect[0], -rect[1]);
+    // Keep the animation masks in design coordinates at any image density.
+    var k = photo.naturalWidth / photo.logicalWidth;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(photo, rect[0]*k, rect[1]*k, rect[2]*k, rect[3]*k, 0, 0, rect[2], rect[3]);
     return ctx;
   }
   function glint(button) {
@@ -389,7 +392,8 @@
     back.drawImage(plate.canvas,0,0);
     // Copy matching rows from the neighbouring book spines and desk.
     function patch(x,y,w,h,sx,sw) {
-      back.drawImage(photo,rect[0]+sx,rect[1]+y,sw,h,x,y,w,h);
+      var k = photo.naturalWidth / photo.logicalWidth;
+      back.drawImage(photo,(rect[0]+sx)*k,(rect[1]+y)*k,sw*k,h*k,x,y,w,h);
     }
     if(phone) {
       patch(157,60,126,39,94,61);
@@ -822,6 +826,7 @@
     var crop = phone ? [450, 330, 200, 180] : [920, 90, 200, 170];
     pos(balance, crop);
     var photo = new Image();
+    photo.logicalWidth = p.w;
     photo.src = p.img;
     fitOrnaments(photo, phone);
     var center = phone ? 305 : 298, pivot = 95;

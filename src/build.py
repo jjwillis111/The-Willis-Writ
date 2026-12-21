@@ -120,8 +120,8 @@ html = '''<!DOCTYPE html>
 <meta name="description" content="Portfolio of Jackson Willis, law student at Boston University School of Law: experience, writing, research, and contact.">
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-italic.woff2" crossorigin>
-<link rel="preload" as="image" href="library-v2.jpg" media="(min-aspect-ratio: 23/20)">
-<link rel="preload" as="image" href="library-m.jpg" media="(max-aspect-ratio: 23/20)">
+<link rel="preload" as="image" href="study-wide.webp" fetchpriority="high" media="(min-width: 700px) and (min-aspect-ratio: 23/20)">
+<link rel="preload" as="image" href="study-tall.webp" fetchpriority="high" media="not all and (min-width: 700px) and (min-aspect-ratio: 23/20)">
 <style>
 ''' + css + '''</style>
 <noscript>

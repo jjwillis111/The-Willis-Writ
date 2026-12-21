@@ -36,7 +36,7 @@ i { font-style: normal; display: block; }
   position: absolute; left: 0; top: 0; overflow: visible;
   background-position: 0 0; background-size: 100% 100%; background-repeat: no-repeat;
   transition: transform 1100ms cubic-bezier(.6, .02, .2, 1), filter 1100ms ease;
-  will-change: transform; animation: fadein 1400ms ease backwards;
+  isolation: isolate; animation: fadein 1400ms ease backwards;
 }
 .pt #world {
   -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%), linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
