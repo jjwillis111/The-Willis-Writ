@@ -7,8 +7,8 @@
 <title>The Willis Writ | Jackson Willis</title>
 <meta name="description" content="Portfolio of Jackson Willis, law student at Boston University School of Law: experience, writing, research, and contact.">
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond-latin-400-italic.woff2" crossorigin>
-<link rel="preload" as="image" href="library-faithful-wide.webp" fetchpriority="high" media="(min-width: 520px) and (min-aspect-ratio: 23/20)">
-<link rel="preload" as="image" href="library-faithful-tall.webp" fetchpriority="high" media="not all and (min-width: 520px) and (min-aspect-ratio: 23/20)">
+<link rel="preload" as="image" href="room-wide.webp" fetchpriority="high" media="(min-width: 520px) and (min-aspect-ratio: 23/20)">
+<link rel="preload" as="image" href="room-tall.webp" fetchpriority="high" media="not all and (min-width: 520px) and (min-aspect-ratio: 23/20)">
 <style>
 /* ==========================================================================
    SCENE (the photographic library plate, header, headline, nav)
@@ -49,9 +49,25 @@ i { font-style: normal; display: block; }
 
 #bgblur {
   display: block; position: absolute; left: -8%; top: -8%; right: -8%; bottom: -8%;
-  background-position: center; background-size: cover; background-repeat: no-repeat; filter: blur(18px) brightness(.5) saturate(1.1);
+  width: 116%; height: 116%; object-fit: cover;
 }
 .pt #bgblur { display: block; }
+/* Fade a single soft-focus layer over the shelf. Group opacity on the
+   full interactive scene requires a new offscreen surface each frame. */
+@media (min-width:760px) {
+  #viewport:not(.pt) #bgblur { pointer-events:none; opacity:0; transition:opacity 680ms ease; }
+  #viewport:not(.pt) #world.pushed + #bgblur { opacity:1; }
+  #viewport:not(.pt) #world.pushed:not(.reading-paper) {
+    visibility:hidden;
+    transition:transform 800ms cubic-bezier(.6,.02,.2,1), visibility 0s 810ms;
+  }
+  #viewport:not(.pt) #world.reading-paper.pushed + #bgblur { opacity:.66; }
+  #viewport:not(.pt) #world.pushed, #viewport:not(.pt) #world.reading-paper.pushed { opacity:1; }
+  #viewport:not(.pt) #dim { display:none; }
+  #viewport:not(.pt) #world { transition-duration: 800ms; will-change:transform; }
+}
+.pt #bgblur { z-index:-1; }
+#room { isolation:isolate; }
 
 #world {
   position: absolute; left: 0; top: 0; overflow: visible;
@@ -67,7 +83,7 @@ i { font-style: normal; display: block; }
 #world.pushed { transform: scale(1.25); opacity: 0; }
 /* Keep the large photo on one composited layer during the paper entrance. */
 #viewport:not(.pt) #world.reading-paper { transition: transform 900ms cubic-bezier(.4,0,.2,1), opacity 850ms ease; }
-#viewport:not(.pt) #world.reading-paper.pushed { transform: scale(1.15); opacity: .34; filter: none; }
+#viewport:not(.pt) #world.reading-paper.pushed { transform: scale(1.15); filter: none; }
 .paperwrap, .letterwrap { will-change: transform, opacity; }
 .pt #world.pushed { transform: scale(1.15); opacity: .4; }
 
@@ -199,8 +215,8 @@ i { font-style: normal; display: block; }
    Globe hotspot and brass caption (opens the Legal Wire)
    ========================================================================== */
 .hot-ivy, .hot-glass, .hot-scale { position:absolute; z-index:3; border:0; padding:0; background:transparent; cursor:pointer; touch-action:manipulation; border-radius:18%; }
-.hot-ivy canvas, .hot-glass canvas, .hot-scale canvas, .hot-scale svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; visibility:hidden; }
-.hot-scale.moving canvas, .hot-scale.moving svg { visibility:visible; }
+.hot-ivy canvas, .hot-glass canvas, .hot-scale canvas, .hot-scale .beam { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; visibility:hidden; }
+.hot-scale.moving canvas, .hot-scale.moving .beam { visibility:visible; }
 .hot-scale.moving { opacity:var(--swing,1); }
 .hot-glass::after { content:""; position:absolute; inset:-34% -10%; }
 .hot-ivy.moving canvas, .hot-glass.moving canvas { visibility:visible; }
@@ -681,8 +697,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 #uibot { bottom: max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; align-items: center; gap: 14px; }
 .cbtn {
   display: inline-flex; align-items: center; gap: .55em; cursor: pointer; border: 1px solid rgba(206, 176, 112, .5); border-radius: 999px;
-  padding: .55em 1.2em; background: rgba(14, 9, 6, .62); color: #dccaa0; font: 600 12px 'EB Garamond', Georgia, serif;
-  letter-spacing: .22em; text-transform: uppercase; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  padding: .55em 1.2em; background: rgba(14, 9, 6, .78); color: #dccaa0; font: 600 12px 'EB Garamond', Georgia, serif;
+  letter-spacing: .22em; text-transform: uppercase;
   transition: background 200ms, border-color 200ms;
 }
 .cbtn:hover { background: rgba(50, 32, 16, .85); border-color: rgba(228, 205, 146, .8); }
@@ -811,8 +827,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 <body>
 <div id="viewport">
   <div id="room">
-    <div id="bgblur"></div>
     <div id="world" role="region" aria-label="Interactive bookshelf"></div>
+    <canvas aria-hidden="true" id="bgblur"></canvas>
     <div id="hud">
       <header id="top">
         <div class="brandrow">
@@ -1106,14 +1122,14 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
      Settings you may want to edit
      ================================================================== */
   var PLATES = {
-    l: { img: 'library-faithful-wide.webp', w: 1910, h: 823, rect: {
+    l: { img: 'room-wide.webp', w: 1910, h: 823, rect: {
       about:      [610, 275, 154, 175],
       experience: [776, 275, 152, 175],
       writing:    [941, 275, 148, 175],
       research:   [1100, 275, 157, 175],
       contact:    [1271, 275, 157, 175]
     }, globe: [1262, 98, 138, 160], bust: [645, 100, 108, 156], desk: [815, 738, 286, 58] },
-    p: { img: 'library-faithful-tall.webp', w: 941, h: 1672, rect: {
+    p: { img: 'room-tall.webp', w: 941, h: 1672, rect: {
       about:      [105, 539, 146, 241],
       experience: [265, 539, 144, 241],
       writing:    [426, 539, 146, 241],
@@ -2152,6 +2168,15 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     };
   }
 
+  function warmLayer(photo, prepare) {
+    function queue() {
+      if(window.requestIdleCallback) window.requestIdleCallback(prepare,{timeout:1200});
+      else setTimeout(prepare,120);
+    }
+    if (photo.decode) photo.decode().then(queue, function () {});
+    else if(photo.complete) queue();
+    else photo.addEventListener('load',queue,{once:true});
+  }
   function fitOrnaments(photo, phone) {
     function attach(button, rect, make, duration) {
       var hit=button===timerGlass?(phone?[802,1066,120,140]:[1369,530,120,120]):rect;
@@ -2170,18 +2195,13 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         style.height=ctx.canvas.height/density*100/hit[3]+'%';
       }
       button.replaceChildren(ctx.canvas);
-      if(button===timerGlass || (button===ivy && !phone)) {
+      if(!reduce) {
         // Build masks and photographic layers off the first input path.
         function prepare() {
           if(draw || ctx.canvas.parentNode!==button || !photo.naturalWidth) return;
           draw=make(photo,rect,phone,ctx);
         }
-        function queuePreparation() {
-          if(window.requestIdleCallback) window.requestIdleCallback(prepare,{timeout:900});
-          else setTimeout(prepare,80);
-        }
-        if(photo.complete) queuePreparation();
-        else photo.addEventListener('load',queuePreparation,{once:true});
+        warmLayer(photo,prepare);
       }
       function prepareDraw() {
         if(!phone && button===ivy && !frame) {
@@ -2296,33 +2316,45 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     balance.classList.remove('moving');
     var crop = phone ? [450, 330, 200, 180] : [920, 90, 200, 170];
     pos(balance, crop);
-    var photo = new Image();
+    var photo = p.detailReady ? p.full : new Image();
     photo.logicalWidth = p.w;
-    photo.src = p.img;
+    if (!p.detailReady) photo.src = p.img;
     fitOrnaments(photo, phone);
     var center = phone ? 305 : 298, pivot = 95;
     var left = phone ? 148 : 151, right = phone ? 464 : 446;
     var hinge = phone ? 109 : 106, rim = phone ? 346 : 331;
     var height = crop[3] * 3;
-    function piece(id, path) {
-      return '<clipPath id="scale-' + id + '"><path d="' + path + '"/></clipPath>' +
-        '<use href="#scale-photo" clip-path="url(#scale-' + id + ')"/>';
+    var beam = el('div','beam'), pans = [], source;
+    balance.replaceChildren(beam);
+    function piece(parent, path, x, y) {
+      var part = layer(source.width, source.height);
+      part.scale(source.width/600,source.height/height);
+      part.clip(new Path2D(path));
+      part.drawImage(source,0,0,600,height);
+      part.canvas.style.transformOrigin = (x/6)+'% '+(100*y/height)+'%';
+      parent.appendChild(part.canvas);
+      return part.canvas;
     }
-    function pan(id, x) {
-      return '<g class="pan">' + piece(id, 'M' + (x - 9) + ' 117 h18 v26 l79 ' + (rim - 147) +
-        ' l10 21 q-12 47 -97 43 q-82 0 -97 -43 l10 -21 L' + (x - 9) + ' 143Z') + '</g>';
+    function pan(x) {
+      return piece(beam, 'M' + (x - 9) + ' 117 h18 v26 l79 ' + (rim - 147) +
+        ' l10 21 q-12 47 -97 43 q-82 0 -97 -43 l10 -21 L' + (x - 9) + ' 143Z', x, hinge);
     }
     var arm = phone ?
       'M132 109 Q138 82 160 100 C208 111 234 44 292 78 H324 C373 46 408 115 450 99 Q477 78 480 111 L470 124 H450 C404 133 367 81 346 111 H264 C243 86 208 133 158 120 L141 125Z' :
       'M135 109 Q139 80 164 99 C203 113 230 49 286 80 H315 C361 46 399 116 433 99 Q456 79 461 109 L454 123 H431 C389 128 350 80 334 111 H261 C238 90 213 133 160 119 L144 124Z';
     var post = phone ? 'M287 65 H325 V125 H287Z' : 'M284 65 H320 V125 H284Z';
-    balance.innerHTML = '<svg aria-hidden="true" viewBox="0 0 600 ' + height + '" preserveAspectRatio="none">' +
-      '<defs><image id="scale-photo" href="' + p.img + '" x="-' + crop[0]*3 + '" y="-' + crop[1]*3 +
-      '" width="' + p.w*3 + '" height="' + p.h*3 + '"/>' +
-      '</defs>' +
-      '<g class="beam">' + pan('left', left) + pan('right', right) + piece('arm', arm) + '</g>' + piece('post', post) + '</svg>';
-
-    var beam = balance.querySelector('.beam'), pans = balance.querySelectorAll('.pan');
+    function prepareScale() {
+      if (source || !photo.naturalWidth || beam.parentNode !== balance) return;
+      var k = photo.naturalWidth / p.w;
+      source = layer(crop[2]*k,crop[3]*k).canvas;
+      source.getContext('2d').drawImage(photo,-crop[0]*k,-crop[1]*k);
+      balance.prepend(woodBehindScale(photo,crop,left,right,rim));
+      beam.style.transformOrigin = (center/6)+'% '+(100*pivot/height)+'%';
+      pans = [pan(left),pan(right)];
+      piece(beam,arm,center,pivot);
+      piece(balance,post,center,pivot);
+    }
+    if (!reduce) warmLayer(photo,prepareScale);
     var balanceDamping = 1.95;
     var angle = 0, speed = 0, last = 0;
     function tick(now) {
@@ -2349,16 +2381,12 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     }
     var drag=null, dragged=false;
     function showBalance() {
-      if (!balance.querySelector('canvas')) {
-        balance.prepend(woodBehindScale(photo,crop,left,right,rim));
-      }
+      prepareScale();
       balance.classList.add('moving');
     }
     function pose(a) {
-      beam.setAttribute('transform', 'rotate(' + a + ' ' + center + ' ' + pivot + ')');
-      pans.forEach(function (pan, i) {
-        pan.setAttribute('transform', 'rotate(' + (-a) + ' ' + (i ? right : left) + ' ' + hinge + ')');
-      });
+      beam.style.transform = 'rotate(' + a + 'deg)';
+      pans.forEach(function (pan) { pan.style.transform = 'rotate(' + (-a) + 'deg)'; });
     }
     balance.style.touchAction='pinch-zoom';
     balance.setAttribute('aria-label','Drag either pan to tip the scales, or press to swing');
@@ -2470,13 +2498,56 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     dp.setAttribute('aria-hidden', 'true'); world.appendChild(dp); S.desk = dp;
   }
   var bgblur = $('#bgblur');
+  // Keep the original 4x photograph for large displays and pinch zoom.
+  function upgradeDetail() {
+    var key = S.plateKey, p = PLATES[key];
+    if (!p) return;
+    var scale = key === 'l' ? Math.max(W/p.w,H/p.h) : Math.min(W/860,H/1450);
+    var zoom = window.visualViewport ? visualViewport.scale : 1;
+    if (p.full || (zoom <= 1 && scale * devicePixelRatio <= 1.65)) return;
+    var full = p.full = new Image();
+    full.decoding = 'async';
+    full.fetchPriority = 'low';
+    full.onload = async function () {
+      if (full.decode) {
+        try { await full.decode(); } catch (_) { p.full = null; return; }
+      }
+      p.detailReady = true;
+      function swap() {
+        if (S.plateKey !== key) return;
+        if (S.open || world.querySelector('.moving, button:active')) {
+          setTimeout(swap, 250);
+          return;
+        }
+        world.style.backgroundImage = 'url(' + full.src + ')';
+        fitScale(p, key === 'p');
+      }
+      swap();
+    };
+    full.onerror = function () { p.full = null; };
+    full.src = p.img.replace('room-', 'library-faithful-');
+  }
+  if (window.visualViewport) visualViewport.addEventListener('resize', upgradeDetail);
   function applyPlate(key) {
-    if (S.plateKey === key) return;
+    if (S.plateKey === key) { upgradeDetail(); return; }
     S.plateKey = key;
     var p = PLATES[key];
     IW = p.w; IH = p.h;
-    world.style.backgroundImage = 'url(' + p.img + ')';
-    bgblur.style.backgroundImage = 'url(' + p.img + ')';
+    world.style.backgroundImage = 'url(' + (p.detailReady ? p.full.src : p.img) + ')';
+    // Rasterize the out-of-focus margins once, away from the moving layers.
+    var backdrop = new Image();
+    backdrop.onload = async function () {
+      if (backdrop.decode) await backdrop.decode().catch(function () {});
+      if (S.plateKey !== key) return;
+      bgblur.width = Math.round(p.w / 4);
+      bgblur.height = Math.round(p.h / 4);
+      var ctx = bgblur.getContext('2d', {alpha:false});
+      if (!("filter" in ctx)) bgblur.style.filter = "blur(18px) brightness(.5) saturate(1.1)";
+      ctx.filter = 'blur(4px) brightness(.5) saturate(1.1)';
+      ctx.drawImage(backdrop, 0, 0, bgblur.width, bgblur.height);
+    };
+    backdrop.src = p.img;
+    upgradeDetail();
     VOLS.forEach(function (v) {
       if (!v.hs) return;
       v.rect = p.rect[v.id];
@@ -3775,7 +3846,10 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
         afterFlight(flight, 1050, land);
       });
     } else {
-      if (isNews && S.globe) { S.globe.classList.add('flare'); }
+      if (isNews && S.globe) {
+        S.globe.classList.add('flare');
+        later(160, function () { if (S.open && !S.pw) buildPaper(); });
+      }
       if (isLetter) {
         if (S.bust) S.bust.classList.add('flare');
         // Paint the paper during the glow, before the library starts moving.
@@ -3921,6 +3995,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       (it.feed === 'sec-press' && /\b(charges?|charged|settles?|fraud|sues|judgment|enforcement|penalt(?:y|ies)|injunction|sanctions?|litigation|defendants?)\b/i.test(it.title));
   }
   function renderPaperBody(tab, filter) {
+    if (S.paper) S.paper.flapsDirty = true;
     var body = $('#p-body', S.paper); if (!body) { return; }
     var data = S.newsData, items = (data && data.items) || [], list;
     if (tab === 'all') {
@@ -3977,11 +4052,17 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   function syncFlap(paper) {
     if (!S.flapFronts || !S.pw || S.pw.classList.contains('opened')) return;
     var y = $('.p-scroll', paper).scrollTop, x = $('.p-tabs', paper).scrollLeft;
+    if (!paper.flapsDirty && !x && !y && !paper.flapsScrolled) return;
+    paper.flapsScrolled = !!(x || y);
+    paper.flapsDirty = false;
     S.flapFronts.forEach(function (cl) {
       cl.replaceChildren(...Array.from(paper.children, function (child) { return child.cloneNode(true); }));
       $$('[id]', cl).forEach(function (n) { n.removeAttribute('id'); });
-      $('.p-scroll', cl).scrollTop = y;
-      $('.p-tabs', cl).scrollLeft = x;
+    });
+    // Batch layout reads and scroll offsets after both copies have been built.
+    S.flapFronts.forEach(function (cl) {
+      if (y) $('.p-scroll', cl).scrollTop = y;
+      if (x) $('.p-tabs', cl).scrollLeft = x;
     });
   }
 
@@ -4094,7 +4175,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
 
   function openPaper(v) {
     S.vol = v; S.spread = 0; S.total = 0; S.leaves = []; S.book = null; S.wrap = null;
-    var pw = buildPaper();
+    var pw = S.pw || buildPaper();
     stage.classList.add('on', 'dimmed');
     stage.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(function () { requestAnimationFrame(function () {
@@ -4293,7 +4374,9 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     ['M428 103 C433 109 465 99 485 92', 116, 0]
   ];
 
+  var signatureIndex = 0;
   function signHtml(t0, K) {
+    var maskId = "sigmask" + (++signatureIndex);
     var run = t0, out = '';
     SIG_PEN.forEach(function (p, i) {
       run += p[2] * K;
@@ -4309,8 +4392,8 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
       run += p[1] * K;
     });
     return '<svg class="lt-sig" viewBox="0 0 486 154" role="img" aria-label="Th: Jefferson">' +
-      '<defs><mask id="sigmask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="506" height="174"><g>' + out + '</g></mask></defs>' +
-      '<path class="lt-ink" mask="url(#sigmask)" d="' + SIG_D + '"/></svg>';
+      '<defs><mask id="' + maskId + '" maskUnits="userSpaceOnUse" x="-10" y="-10" width="506" height="174"><g>' + out + '</g></mask></defs>' +
+      '<path class="lt-ink" mask="url(#' + maskId + ')" d="' + SIG_D + '"/></svg>';
   }
 
   function buildLetter() {
@@ -4406,31 +4489,62 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     return sheet;
   }
 
+  function prepareQuote(lw) {
+    if (lw.preview) return lw.preview;
+    var preview = el('div', 'letterwrap preparing');
+    preview.setAttribute('inert', '');
+    mount.appendChild(preview);
+    drawLetter(preview);
+    preview.size = [W,H];
+    return lw.preview = preview;
+  }
+  function queueQuote(lw, delay) {
+    if (reduce) return;
+    setTimeout(function () {
+      if (S.pw === lw && !lw.dataset.changing && !lw.classList.contains('closing')) prepareQuote(lw);
+    }, delay);
+  }
   $('#another-quote').addEventListener('click', async function () {
     var lw = S.pw;
     if (!S.open || S.busy || S.vol !== JEFF || !lw || lw.dataset.changing) return;
     lw.dataset.changing = '1';
-    var old = lw.firstElementChild;
-    var motion = !reduce && old.animate;
+    var motion = !reduce && lw.animate;
     function active() { return S.pw === lw && !lw.classList.contains('closing'); }
+    var preview = prepareQuote(lw), size = preview.size;
+    if ((size[0] !== W || size[1] !== H) && !fitExcerpt(preview)) drawLetter(preview);
+    var rest = 'translate(-50%, -50%) rotate(-.7deg) scale(1)';
+    // Start both timelines together so there is no empty frame at the swap.
     if (motion) {
-      await old.animate([
-        { opacity: 1, transform: 'none' },
-        { opacity: 0, transform: 'translate(-22%, -7%) rotate(-7deg) scale(1.04)' }
-      ], { duration: 340 * K, easing: 'ease-in', fill: 'forwards' }).finished;
+      var leaving = lw.animate([
+        { opacity: 1, transform: rest },
+        { opacity: 0, transform: 'translate(-72%, -57%) rotate(-7.7deg) scale(1.04)' }
+      ], { duration: 340 * K, easing: 'ease-in', fill: 'forwards' });
+      var entering = preview.animate([
+        { opacity: 0, transform: 'translate(-34%, -45%) rotate(3.3deg) scale(1.03)' },
+        { opacity: 1, transform: rest }
+      ], { delay: 245 * K, duration: 480 * K, easing: 'cubic-bezier(.2,.65,.25,1)', fill:'both' });
+      var landed = entering.finished.catch(function () {});
+      await leaving.finished.catch(function () {});
     }
-    if (!active()) return;
-    lw.classList.remove('writing');
-    var sheet = drawLetter(lw), q = sheet.quote;
+    if (!active()) { preview.remove(); return; }
+    lw.remove();
+    lw = S.pw = preview;
+    lw.dataset.changing = '1';
+    lw.removeAttribute('inert');
+    lw.style.transition = 'none';
+    lw.classList.replace('preparing','on');
+    var sheet = lw.firstElementChild, q = sheet.quote;
     $('#quote-status').textContent = q.to + ', ' + q.date + '. ' + (sheet.brief ? q.brief : q.text).join(' ');
     if (motion) {
-      await sheet.animate([
-        { opacity: 0, transform: 'translate(16%, 5%) rotate(4deg) scale(1.03)' },
-        { opacity: 1, transform: 'none' }
-      ], { duration: 480 * K, easing: 'cubic-bezier(.2,.65,.25,1)' }).finished;
+      lw.entering = entering;
+      await landed;
+      entering.cancel();
+      lw.entering = null;
     }
+    lw.style.transition = '';
     if (active()) lw.classList.add('writing');
     delete lw.dataset.changing;
+    if (active()) queueQuote(lw, 850);
   });
 
   function openLetter(v, lw) {
@@ -4438,6 +4552,7 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
     stage.classList.add('dimmed');
     lw.classList.remove('preparing');
     lw.classList.add('on');
+    queueQuote(lw, 1850);
     // Start the word and pen timelines once the background has settled.
     later(850, function () {
       if (S.pw === lw && !lw.dataset.changing && !lw.classList.contains('closing')) lw.classList.add('writing');
@@ -4452,8 +4567,11 @@ a.nv { text-decoration: none; display: inline-flex; align-items: center; }
   function closePaper() {
     S.busy = true;
     var v = S.vol, pw = S.pw;
+    if (pw && pw.preview) pw.preview.remove();
+    if (pw && pw.entering) { pw.entering.cancel(); }
     ui.top.classList.remove('show');
     var fold = !!(pw && pw.classList.contains('unfolded') && !reduce);
+    pw.style.transition = '';
     pw.classList.add('closing');
     if (fold) {
       if (pw.classList.contains('opened')) {
