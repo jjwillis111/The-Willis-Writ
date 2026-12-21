@@ -1,6 +1,71 @@
 {
- "updated": "2026-12-21T11:55:30Z",
+ "updated": "2026-12-21T23:05:01Z",
  "items": [
+  {
+   "section": "sec",
+   "title": "David Farber, Andrew Adderly, Michael Blaszczyk, Scott Freeze, Broad Street Capital Markets, LLC, and SRN Advisors, LLC",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1IYUtteHZJUnl2aUZmWmd6VmRnUEhEMlJEeVhXZVdUeEpuSjQ5VnVuc3oyajNyby1qQ1NnMXJjYzZmQnhCanRZQ1VYSGk5M2JzaVBQSllBUXM1bHdZM28wLVI2U2Q3Wnh0RGV1UFo1dEtueDJMVVhPNjI1TQ?oc=5",
+   "date": "2026-12-21T21:45:52Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true,
+   "retrieved": "2026-12-21"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
+   "source": "SEC Press Releases",
+   "date": "2026-12-21T16:52:41Z",
+   "feed": "sec-press",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "section": "scotus",
+   "title": "Should the court find a friend to defend a conviction?",
+   "url": "https://www.scotusblog.com/2026/12/should-the-court-find-a-friend-to-defend-a-conviction/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-21T15:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "section": "scotus",
+   "title": "SCOTUS and the pyrrhic Christmas creche",
+   "url": "https://www.scotusblog.com/2026/12/scotus-and-the-pyrrhic-christmas-creche/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-21T14:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "section": "privacy",
+   "title": "Bipartisan House Lawmakers Release Discussion Draft of the SAFE AI Act",
+   "url": "https://www.insideprivacy.com/artificial-intelligence/bipartisan-house-lawmakers-release-discussion-draft-of-the-safe-ai-act/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-21T14:22:03Z",
+   "feed": "insideprivacy",
+   "retrieved": "2026-12-21",
+   "privacy": true
+  },
+  {
+   "section": "scotus",
+   "title": "SCOTUS seeks to limit DOJ’s investigation into Dobbs leak",
+   "url": "https://www.scotusblog.com/2026/12/scotus-seeks-to-limit-dojs-investigation-into-dobbs-leak/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-21T14:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges Ex-Obagi Executives Over Alleged Revenue Inflation",
+   "url": "https://securitiesdocket.com/sec-charges-ex-obagi-executives-over-alleged-revenue-inflation/",
+   "source": "Securities Docket",
+   "date": "2026-12-21T12:00:00Z",
+   "feed": "sec-analysis",
+   "retrieved": "2026-12-21"
+  },
   {
    "section": "privacy",
    "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Extension",
@@ -381,7 +446,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-21"
+   "retrieved": "2026-12-21",
+   "cached": true
   },
   {
    "section": "sec",
@@ -585,39 +651,12 @@
    "privacy": true
   },
   {
-   "section": "scotus",
-   "title": "Court agrees to hear Trump administration's appeal in E. Jean Carroll suit",
-   "url": "https://www.scotusblog.com/2026/12/court-agrees-to-decide-whether-federal-government-may-take-president-trumps-place-in-and-dispose/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-16T15:44:45Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-21"
-  },
-  {
-   "section": "scotus",
-   "title": "How best to resolve the court’s latest election law case",
-   "url": "https://www.scotusblog.com/2026/12/how-best-to-resolve-the-courts-latest-election-law-case/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-16T15:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-21"
-  },
-  {
    "section": "sec",
    "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
    "source": "SEC Press Releases",
    "date": "2026-12-16T14:30:24Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-21"
-  },
-  {
-   "section": "scotus",
-   "title": "A very DIG-y December",
-   "url": "https://www.scotusblog.com/2026/12/a-very-dig-y-december/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-16T14:30:00Z",
-   "feed": "scotusblog",
    "retrieved": "2026-12-21"
   },
   {
@@ -1078,15 +1117,6 @@
   },
   {
    "section": "sec",
-   "title": "SEC Trading and Markets Director Outlines Tokenization Agenda",
-   "url": "https://securitiesdocket.com/sec-trading-and-markets-director-outlines-tokenization-agenda/",
-   "source": "Securities Docket",
-   "date": "2026-12-10T12:00:00Z",
-   "feed": "sec-analysis",
-   "retrieved": "2026-12-21"
-  },
-  {
-   "section": "sec",
    "title": "Andrew Nemeth, An Tu Le, and Chan Nhan Le",
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26714",
    "source": "SEC Litigation Release",
@@ -1273,15 +1303,6 @@
    "cached": true
   },
   {
-   "section": "sec",
-   "title": "SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Investors and Markets",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
-   "source": "SEC Press Releases",
-   "date": "2026-12-08T12:10:05Z",
-   "feed": "sec-press",
-   "retrieved": "2026-12-21"
-  },
-  {
    "section": "privacy",
    "title": "Policies are not enough: Recent NYDFS $4.75 M and $2M fines",
    "url": "https://www.dataprotectionreport.com/2026/12/policies-are-not-enough-recent-nydfs-4-75-m-and-2m-fines/",
@@ -1318,16 +1339,6 @@
    "date": "2026-12-08",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
-   "retrieved": "2026-12-17",
-   "cached": true
-  },
-  {
-   "section": "sec",
-   "title": "SBB Research Group, LLC; Samuel B. Barnett; Matthew Lawrence Aven",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26703",
-   "source": "SEC Litigation Release",
-   "date": "2026-12-07T19:25:14Z",
-   "feed": "sec-lit",
    "retrieved": "2026-12-17",
    "cached": true
   },
@@ -1498,16 +1509,6 @@
    "source": "CalPrivacy",
    "date": "2026-11-24T15:00:56Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-21",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "California Regulators Focus on CCPA Opt-Out Compliance",
-   "url": "https://www.insideprivacy.com/state-privacy/california-regulators-focus-on-ccpa-opt-out-compliance/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-11-24T14:18:43Z",
-   "feed": "insideprivacy",
    "retrieved": "2026-12-21",
    "privacy": true
   },
@@ -1838,11 +1839,11 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24) (indexed 15)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 16)",
   "sec-admin": "error: HTTP 403 (kept 24) (indexed 7)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
-  "sec-analysis": "ok (8)",
+  "sec-analysis": "ok (9)",
   "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
