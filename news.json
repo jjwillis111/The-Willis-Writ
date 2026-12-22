@@ -1,6 +1,190 @@
 {
- "updated": "2026-12-22T11:42:55Z",
+ "updated": "2026-12-22T21:31:07Z",
  "items": [
+  {
+   "section": "privacy",
+   "title": "New Year, New Privacy Protections",
+   "url": "https://privacy.ca.gov/2026/12/new-year-new-protections-blog/",
+   "source": "CalPrivacy",
+   "date": "2026-12-22T18:59:00Z",
+   "feed": "calprivacy",
+   "retrieved": "2026-12-22",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "U.S. Government Cybersecurity Agencies Urge Accelerated Transition to Post-Quantum Cryptography Amid Advances in Artificial Intelligence",
+   "url": "https://www.insideprivacy.com/cybersecurity-2/u-s-government-cybersecurity-agencies-urge-accelerated-transition-to-post-quantum-cryptography-amid-advances-in-artificial-intelligence/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-22T18:31:08Z",
+   "feed": "insideprivacy",
+   "retrieved": "2026-12-22",
+   "privacy": true
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 142 - Bankruptcy Threshold Adjustment Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ142",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T16:12:04Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 141 - America's National Churchill Museum National Historic Landmark Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ141",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T16:12:04Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 139 - National Taxpayer Advocate Enhancement Act of 2025",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ139",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T16:12:04Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 140 - Choices for Increased Mobility Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ140",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T16:12:04Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 128 - Lower Elwha Klallam Tribe Project Lands Restoration Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ128",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T16:12:01Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 118 - 42 - Consolidated Appropriations Act, 2024",
+   "url": "https://www.govinfo.gov/app/details/PLAW-118publ42",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T16:12:01Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 135 - Reversionary Interest Conveyance Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ135",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T16:12:00Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 130 - Southcentral Foundation Land Transfer Act of 2025",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ130",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T16:12:00Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 136 - Mystic Alerts Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ136",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T16:12:00Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 159 - Financial Exploitation Prevention Act of 2025",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ159",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T15:56:00Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 156 - Setting Consumer Standards for Lithium-Ion Batteries Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ156",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T15:56:00Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 119 - 161 - End Tax Penalties on American Hostages Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-119publ161",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-22T15:56:00Z",
+   "feed": "gpo-laws",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "scotus",
+   "title": "When the Democrats refused to pack the court",
+   "url": "https://www.scotusblog.com/2026/12/when-the-democrats-refused-to-pack-the-court/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-22T15:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "scotus",
+   "title": "Should the Supreme Court be expanded?",
+   "url": "https://www.scotusblog.com/2026/12/should-the-supreme-court-be-expanded/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-22T15:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "scotus",
+   "title": "Why is the interim docket so (relatively) quiet?",
+   "url": "https://www.scotusblog.com/2026/12/why-is-the-interim-docket-so-relatively-quiet/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-22T14:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "scotus",
+   "title": "The intensely competitive Supreme Court bar",
+   "url": "https://www.scotusblog.com/2026/12/the-intensely-competitive-supreme-court-bar/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-22T14:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "section": "privacy",
+   "title": "FTC, States Sue Roblox for Putting Children at Risk of Online Sexual Predation, Deceiving Users about Safety and Control Features and Violating Children’s Privacy",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPX2MyTEdCSFY2SkJOS1pILTBXVDAyNmxEMTV6TGlyMW9tZGFDYnlfNHdjb2EzZDhES2dfdlVqM2wtcTFGazkxZzcyTkk5OU5ybHgzc3JiMlFwRDZ3YndIWWJkVVlWd194dExOOEhUM2hqVkg4OFlHYWNpSDdmakNQQnJXMjZCVG1vek9BZmtiMHNiOXlhZVl2djJsVmVqalM0UnVtNFZUeVVydmJVWVdTeUtRT2JIWkx2ZjdEU3pNbURDOHE3M1llUTh1OFpjY19KVjJFM3kwV2czLW5Ha1F1NnJBZktQMXczV1dmdQ?oc=5",
+   "date": "2026-12-22T12:23:05Z",
+   "source": "FTC via Google News",
+   "feed": "ftc-index",
+   "indexed": true,
+   "retrieved": "2026-12-22",
+   "privacy": true
+  },
+  {
+   "section": "sec",
+   "title": "SEC Charges Broad Street, SRN in Alleged $68 Million ETF Fraud",
+   "url": "https://securitiesdocket.com/sec-charges-broad-street-srn-in-alleged-68-million-etf-fraud/",
+   "source": "Securities Docket",
+   "date": "2026-12-22T12:00:00Z",
+   "feed": "sec-analysis",
+   "retrieved": "2026-12-22"
+  },
   {
    "section": "congress",
    "title": "H.R. 1045 (ENR) - Utah Wildfire Research Institute Act of 2025",
@@ -166,6 +350,17 @@
    "privacy": true
   },
   {
+   "section": "privacy",
+   "title": "FTC Warns Four Companies About Compliance with Children’s Privacy Law",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQW90Nm9JVXpnUTh5YjBzbEN2aVpWdFUzTXFNZ0NCQzk0OEZGVE5MRFhrUWxaamZmS3hFRndVRnllRWVMS0JCMUJWSjNZXzRXVWxDajlSd0NlLS13c2t1VVVnemVrY0lKenVqY3hJcEluekh3eVI4bEhMckFqTGl4UTFmM29CQkJPd3JUVG9wS3o4WUVSRzBWZTAxS3gwMURSV1ZsT25wUUZKaWtDa3kwd2JaLXJ5OF84ZWJFMU8zMUE?oc=5",
+   "date": "2026-12-22T01:48:56Z",
+   "source": "FTC via Google News",
+   "feed": "ftc-index",
+   "indexed": true,
+   "retrieved": "2026-12-22",
+   "privacy": true
+  },
+  {
    "section": "regs",
    "title": "Revisions to the Safety and Environmental Management Systems Regulations",
    "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26076/revisions-to-the-safety-and-environmental-management-systems-regulations",
@@ -313,34 +508,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 158 - Expanding Access to Capital for Rural Job Creators Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ158",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-18T20:26:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 157 - Recovery of Stolen Checks Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ157",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-18T20:26:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 160 - Skills-Based Federal Contracting Act of 2025",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ160",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-18T20:26:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
+   "retrieved": "2026-12-22",
+   "cached": true
   },
   {
    "section": "scotus",
@@ -394,24 +563,6 @@
    "source": "Securities Docket",
    "date": "2026-12-18T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 150 - Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ150",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-17T21:55:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 151 - Pit River Land Transfer Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ151",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-17T21:55:00Z",
-   "feed": "gpo-laws",
    "retrieved": "2026-12-22"
   },
   {
@@ -530,28 +681,10 @@
   },
   {
    "section": "scotus",
-   "title": "Who writes the Supreme Court's unsigned emergency orders?",
+   "title": "Who writes the Supreme Court’s unsigned emergency orders?",
    "url": "https://www.scotusblog.com/2026/12/who-writes-the-supreme-courts-unsigned-emergency-orders/",
    "source": "SCOTUSblog",
    "date": "2026-12-17T15:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "scotus",
-   "title": "Trump administration stumbles over basic questions at third-country removal oral argument",
-   "url": "https://www.scotusblog.com/2026/12/trump-administration-stumbles-over-basic-questions-at-third-country-removal-oral-argument/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-17T14:30:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "scotus",
-   "title": "Court adds major cases to oral argument docket",
-   "url": "https://www.scotusblog.com/2026/12/court-adds-major-cases-to-oral-argument-docket/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-17T14:00:00Z",
    "feed": "scotusblog",
    "retrieved": "2026-12-22"
   },
@@ -599,8 +732,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-18",
-   "cached": true
+   "retrieved": "2026-12-22"
   },
   {
    "section": "privacy",
@@ -611,24 +743,6 @@
    "feed": "insideprivacy",
    "retrieved": "2026-12-22",
    "privacy": true
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 118 - 7 - Changing Age-Determined Eligibility To Student Incentive Payments Act\" or the \"CADETS Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-118publ7",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-17T00:57:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 118 - 1 - Joint resolution disapproving the action of the District of Columbia Council in approving the Revised Criminal Code Act of 2022.",
-   "url": "https://www.govinfo.gov/app/details/PLAW-118publ1",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-17T00:57:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
   },
   {
    "section": "regs",
@@ -687,24 +801,6 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-16T20:53:42Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "scotus",
-   "title": "Justices to decide constitutionality of large-capacity magazine bans",
-   "url": "https://www.scotusblog.com/2026/12/supreme-court-to-decide-constitutionality-of-large-capacity-magazines/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-16T17:17:44Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "scotus",
-   "title": "Supreme Court vacates lower court ruling that found Alabama congressional map to be racially discriminatory",
-   "url": "https://www.scotusblog.com/2026/12/supreme-court-vacates-lower-court-ruling-finding-alabama-congressional-map-to-be-racially-discri/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-16T16:28:58Z",
-   "feed": "scotusblog",
    "retrieved": "2026-12-22"
   },
   {
@@ -969,24 +1065,6 @@
    "retrieved": "2026-12-22"
   },
   {
-   "section": "congress",
-   "title": "Public Law 119 - 154 - An act to provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ154",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-14T13:28:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 152 - Gateway Partnership Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ152",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-14T13:20:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
-  },
-  {
    "section": "sec",
    "title": "SEC Proposes Changes to Short Position, Securities Loan Reporting",
    "url": "https://securitiesdocket.com/sec-proposes-changes-to-short-position-securities-loan-reporting/",
@@ -1091,15 +1169,6 @@
   },
   {
    "section": "sec",
-   "title": "SEC Proposes Safe Harbor for Off-Channel Communications Under Recordkeeping Rule",
-   "url": "https://securitiesdocket.com/sec-proposes-safe-harbor-for-off-channel-communications-under-recordkeeping-rule/",
-   "source": "Securities Docket",
-   "date": "2026-12-11T12:00:00Z",
-   "feed": "sec-analysis",
-   "retrieved": "2026-12-22"
-  },
-  {
-   "section": "sec",
    "title": "Nikola Corporation (34-107138)",
    "url": "https://www.sec.gov/files/litigation/admin/2026/34-107138.pdf",
    "date": "2026-12-11",
@@ -1166,15 +1235,6 @@
    "retrieved": "2026-12-22"
   },
   {
-   "section": "congress",
-   "title": "Public Law 119 - 153 - Safe Cloud Storage Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ153",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-10T14:35:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
-  },
-  {
    "section": "sec",
    "title": "Statement on the Off-Channel Communications Safe Harbor and Amendments to the Investment Advisers Recordkeeping Rule",
    "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-statement-recordkeeping-rule-121026-statement-channel-communications-safe-harbor-amendments-investment-advisers-recordkeeping-rule",
@@ -1202,15 +1262,6 @@
    "feed": "sec-lit",
    "retrieved": "2026-12-17",
    "cached": true
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 117 - 15 - Timely ReAuthorization of Necessary Stem-cell Programs Lends Access to Needed Therapies Act of 2021\" or the \"TRANSPLANT Act of 2021",
-   "url": "https://www.govinfo.gov/app/details/PLAW-117publ15",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-09T17:38:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
   },
   {
    "section": "sec",
@@ -1281,15 +1332,6 @@
    "feed": "calprivacy",
    "retrieved": "2026-12-22",
    "privacy": true
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 147 - Strengthening America's Turning Point Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ147",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-08T17:01:00Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-22"
   },
   {
    "section": "sec",
@@ -1379,6 +1421,16 @@
    "feed": "sec-lit",
    "retrieved": "2026-12-17",
    "cached": true
+  },
+  {
+   "section": "sec",
+   "title": "SEC Institutes Settled Order Against TuSimple Holdings Inc. (n/k/a CreateAI Holdings Inc.) for Reporting, Disclosure Controls and Procedures, and Proxy-Related Violations",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOeEl5bFBBV1FqdmxYbmF0VG9NV2FScUotb0FhVGY1ZkFTdHhSbXh0cWxmcHJScWMyd1FnWEFVLXk4VnNVZEliRGJoTnZ2QXZMNGlzeE9yN0RER2xKSWE5a0t0b1FjUi1wb0lXT0w4QU5Ob0NSWmwwQjh3ZXRRbjNpQkpZWk1RM1dv?oc=5",
+   "date": "2026-12-08T08:00:00Z",
+   "source": "SEC Administrative Proceeding via Google News",
+   "feed": "sec-admin",
+   "indexed": true,
+   "retrieved": "2026-12-22"
   },
   {
    "section": "sec",
@@ -1531,16 +1583,6 @@
    "privacy": true
   },
   {
-   "section": "privacy",
-   "title": "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority",
-   "url": "https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-12-03T12:57:29Z",
-   "feed": "insideprivacy",
-   "retrieved": "2026-12-22",
-   "privacy": true
-  },
-  {
    "section": "sec",
    "title": "SEC Institutes Settled Order as to R.R. Donnelley for FCPA Violations in Brazil",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNczBtN3ZfYXFkell0dEk0RUstZVdsVHVtTXR0bjBPdFZyRG5zUFk5VzV0Unp5RGRHMGNXREN6bzZrS3pObjVtajJ6WXloeWo0TmVucjhTOXRsNDZKVFoxcUFCdGY3MU5LX2ZaVnM4ZUhOYnpRajhvOEVzOVdMak94OEVOWFpmM0FE?oc=5",
@@ -1555,16 +1597,6 @@
    "title": "R.R. Donnelley & Sons Company (34-107057)",
    "url": "https://www.sec.gov/files/litigation/admin/2026/34-107057.pdf",
    "date": "2026-12-03",
-   "source": "SEC Administrative Proceeding",
-   "feed": "sec-admin",
-   "retrieved": "2026-12-17",
-   "cached": true
-  },
-  {
-   "section": "sec",
-   "title": "Visium Asset Management, LP (34-107025)",
-   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107025.pdf",
-   "date": "2026-12-02",
    "source": "SEC Administrative Proceeding",
    "feed": "sec-admin",
    "retrieved": "2026-12-17",
@@ -1659,17 +1691,8 @@
    "feed": "hhs-index",
    "indexed": true,
    "retrieved": "2026-12-22",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "CalPrivacy Releases Notice of Proposed Regulatory Action for Delete Request and Opt-out Platform Audits",
-   "url": "https://privacy.ca.gov/2026/11/calprivacy-releases-notice-of-proposed-regulatory-action-for-delete-request-and-opt-out-platform-audits/",
-   "source": "CalPrivacy",
-   "date": "2026-11-13T18:21:40Z",
-   "feed": "calprivacy",
-   "retrieved": "2026-12-22",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   },
   {
    "section": "regs",
@@ -1790,7 +1813,8 @@
    "feed": "hhs-index",
    "indexed": true,
    "retrieved": "2026-12-22",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   },
   {
    "section": "privacy",
@@ -1871,7 +1895,8 @@
    "feed": "hhs-index",
    "indexed": true,
    "retrieved": "2026-12-22",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   },
   {
    "section": "privacy",
@@ -1902,21 +1927,22 @@
    "feed": "hhs-index",
    "indexed": true,
    "retrieved": "2026-12-22",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   }
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24) (indexed 16)",
-  "sec-admin": "error: HTTP 403 (kept 24) (indexed 9)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 15)",
+  "sec-admin": "error: HTTP 403 (kept 24) (indexed 11)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (9)",
   "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
-  "ftc-index": "ok (1)",
-  "hhs-index": "ok (4)",
+  "ftc-index": "ok (3)",
+  "hhs-index": "error: HTTP 429 (kept 4)",
   "fr-consent": "ok (9)",
   "fr-cyber": "ok (2)",
   "fr-health": "ok (3)",
@@ -1928,7 +1954,7 @@
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
   "gpo-enrolled": "ok (100)",
-  "gpo-laws": "ok (100)",
+  "gpo-laws": "ok (99)",
   "gpo-bills": "ok (6)",
   "scotusblog": "ok (25)"
  }
