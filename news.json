@@ -1,6 +1,70 @@
 {
- "updated": "2026-12-23T11:34:56Z",
+ "updated": "2026-12-23T21:22:32Z",
  "items": [
+  {
+   "section": "privacy",
+   "title": "U.S. Government Cybersecurity Agencies Urge Accelerated Transition to Post-Quantum Cryptography Amid Advances in Artificial Intelligence",
+   "url": "https://www.insideprivacy.com/cybersecurity-2/u-s-government-cybersecurity-agencies-urge-accelerated-transition-to-post-quantum-cryptography-amid-advances-in-artificial-intelligence/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-23T20:17:18Z",
+   "feed": "insideprivacy",
+   "retrieved": "2026-12-23",
+   "privacy": true
+  },
+  {
+   "section": "scotus",
+   "title": "Machines versus humans in forecasting the Supreme Court",
+   "url": "https://www.scotusblog.com/2026/12/machines-versus-humans-in-forecasting-the-supreme-court/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-23T15:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "scotus",
+   "title": "The DOJ’s investigation into the Dobbs leak and the inherent powers of federal courts",
+   "url": "https://www.scotusblog.com/2026/12/the-dojs-investigation-into-the-dobbs-leak-and-the-inherent-powers-of-federal-courts/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-23T15:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "scotus",
+   "title": "What the Democrats poised to lead Congress have said about court reform",
+   "url": "https://www.scotusblog.com/2026/12/what-the-democrats-poised-to-lead-congress-have-said-about-court-reform/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-23T14:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "scotus",
+   "title": "Senator proposes new limits on Supreme Court service",
+   "url": "https://www.scotusblog.com/2026/12/senator-proposes-new-limits-on-supreme-court-service/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-23T14:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "H. Res. 1710 (IH) - Expressing the sense of the House of Representatives that artificial intelligence should be referred to as Synthetic Intelligence, should not be recognized as a legal person and should not hold rights or exercise governmental authority under the Constitution or laws of the United States.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hres1710ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-23T12:01:04Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 11406 (IH) - International Artificial Intelligence Safety Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11406ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-23T12:01:04Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-23"
+  },
   {
    "section": "congress",
    "title": "H.R. 11032 (IH) - Cybersecurity Clinics Grant Program Act",
@@ -126,6 +190,16 @@
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-23T03:55:00Z",
    "feed": "gpo-bills",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "regs",
+   "title": "The Trade-Through Rule and Locked and Crossed Markets Provisions of Regulation NMS",
+   "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26206/the-trade-through-rule-and-locked-and-crossed-markets-provisions-of-regulation-nms",
+   "source": "Federal Register · Rule",
+   "date": "2026-12-23",
+   "feed": "fr-sec",
+   "privacy": false,
    "retrieved": "2026-12-23"
   },
   {
@@ -429,6 +503,16 @@
   },
   {
    "section": "sec",
+   "title": "SEC Institutes Settled Order Against Audit Firm and Its Principal Owner for Conducting Deficient Audits and Interim Reviews of Public Companies",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQeUhrMUlZUGdGODFKUy02UXpONVZWRF9nM3pCTk5XRFl3eTE1bmFyOC1WazlCS1prMEt1b0tsSXVIZ1U2X1NQRVpQbXgxQmZwWHBrekJCYmZNTFZmTm1iaEg2c2NWMWJzbDE1UUdlWHR6Xy1HRGFvcWdjSkg0ZEppd2NjanB3aHJp?oc=5",
+   "date": "2026-12-21T20:02:36Z",
+   "source": "SEC Administrative Proceeding via Google News",
+   "feed": "sec-admin",
+   "indexed": true,
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "sec",
    "title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
    "source": "SEC Press Releases",
@@ -569,33 +653,6 @@
    "retrieved": "2026-12-23"
   },
   {
-   "section": "scotus",
-   "title": "The Federal Constitutional Court of Pakistan",
-   "url": "https://www.scotusblog.com/2026/12/the-federal-constitutional-court-of-pakistan/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-18T15:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "scotus",
-   "title": "All the justices’ presidents",
-   "url": "https://www.scotusblog.com/2026/12/all-the-justices-presidents/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-18T14:30:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "scotus",
-   "title": "A very significant week at SCOTUS",
-   "url": "https://www.scotusblog.com/2026/12/a-very-significant-week-at-scotus/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-18T14:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-23"
-  },
-  {
    "section": "sec",
    "title": "SEC Publishes Updated Market Statistics, Highlighting Increases in Proceeds Raised From IPO and Follow-On Offerings",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings",
@@ -726,15 +783,6 @@
    "indexed": true,
    "retrieved": "2026-12-19",
    "cached": true
-  },
-  {
-   "section": "scotus",
-   "title": "Who writes the Supreme Court’s unsigned emergency orders?",
-   "url": "https://www.scotusblog.com/2026/12/who-writes-the-supreme-courts-unsigned-emergency-orders/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-17T15:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-23"
   },
   {
    "section": "sec",
@@ -1383,6 +1431,16 @@
   },
   {
    "section": "sec",
+   "title": "Network 1 Financial Securities, Inc.; Adam T. Pasholk; Damon D. Testaverde",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0tc2Ewa3V6dXp3M3RPb0VYRlVFMUVISkpFcmRoQnd3eVU3OWppWXdiM3BvcFJTQWl5NWtCUG5ZQldMYXJHNUFrT2lFMmFHRDVUNWdJOHJHVXNOaEVOUzhhY2Q3dWpqWWlXQVVIbTR1NklCOFp1dnNjUkNzaw?oc=5",
+   "date": "2026-12-08T14:44:19Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true,
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "sec",
    "title": "Boustead Securities, LLC and Daniel J. McClory",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1fS1JqTjZtWno5WlVRY0p6Ukx0WHNLMjB1SF9HMWtXWGhYNDBPZ1JleThPMFp5YjBSdUd6TFpsQUtxdlQxREx0Wkd0cVliUFoyQ1FkcWNUNDFMazVfY2Y4SVVyemIyeDBVYXYzTlpfSFNrZlpSS2pscmkyNA?oc=5",
    "date": "2026-12-08T14:15:07Z",
@@ -1436,16 +1494,6 @@
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26708",
    "source": "SEC Litigation Release",
    "date": "2026-12-08T12:52:04Z",
-   "feed": "sec-lit",
-   "retrieved": "2026-12-17",
-   "cached": true
-  },
-  {
-   "section": "sec",
-   "title": "WealthInfra Inc.",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26707",
-   "source": "SEC Litigation Release",
-   "date": "2026-12-08T12:47:39Z",
    "feed": "sec-lit",
    "retrieved": "2026-12-17",
    "cached": true
@@ -1611,16 +1659,6 @@
    "privacy": true
   },
   {
-   "section": "privacy",
-   "title": "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority",
-   "url": "https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-12-03T12:57:29Z",
-   "feed": "insideprivacy",
-   "retrieved": "2026-12-23",
-   "privacy": true
-  },
-  {
    "section": "sec",
    "title": "SEC Institutes Settled Order as to R.R. Donnelley for FCPA Violations in Brazil",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNczBtN3ZfYXFkell0dEk0RUstZVdsVHVtTXR0bjBPdFZyRG5zUFk5VzV0Unp5RGRHMGNXREN6bzZrS3pObjVtajJ6WXloeWo0TmVucjhTOXRsNDZKVFoxcUFCdGY3MU5LX2ZaVnM4ZUhOYnpRajhvOEVzOVdMak94OEVOWFpmM0FE?oc=5",
@@ -1629,16 +1667,6 @@
    "feed": "sec-admin",
    "indexed": true,
    "retrieved": "2026-12-23"
-  },
-  {
-   "section": "sec",
-   "title": "R.R. Donnelley & Sons Company (34-107057)",
-   "url": "https://www.sec.gov/files/litigation/admin/2026/34-107057.pdf",
-   "date": "2026-12-03",
-   "source": "SEC Administrative Proceeding",
-   "feed": "sec-admin",
-   "retrieved": "2026-12-17",
-   "cached": true
   },
   {
    "section": "privacy",
@@ -1812,16 +1840,6 @@
    "cached": true
   },
   {
-   "section": "regs",
-   "title": "Investment Company Cross Trading",
-   "url": "https://www.federalregister.gov/documents/2026/10/15/2026-21037/investment-company-cross-trading",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-10-15",
-   "feed": "fr-sec",
-   "privacy": false,
-   "retrieved": "2026-12-23"
-  },
-  {
    "section": "privacy",
    "title": "New California law on lawyer use of generative AI and Connecticut prompt injection ruling",
    "url": "https://www.dataprotectionreport.com/2026/10/new-california-law-on-lawyer-use-of-generative-ai-and-connecticut-prompt-injection-ruling/",
@@ -1971,7 +1989,7 @@
   "sec-admin": "error: HTTP 403 (kept 24) (indexed 10)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
-  "sec-analysis": "ok (9)",
+  "sec-analysis": "ok (8)",
   "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
@@ -1989,7 +2007,7 @@
   "dataprotection": "ok (10)",
   "gpo-enrolled": "ok (100)",
   "gpo-laws": "ok (99)",
-  "gpo-bills": "ok (6)",
+  "gpo-bills": "ok (8)",
   "scotusblog": "ok (25)"
  }
 }
