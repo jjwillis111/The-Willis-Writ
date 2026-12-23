@@ -1,6 +1,133 @@
 {
- "updated": "2026-12-23T02:30:02Z",
+ "updated": "2026-12-23T11:34:56Z",
  "items": [
+  {
+   "section": "congress",
+   "title": "H.R. 11032 (IH) - Cybersecurity Clinics Grant Program Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11032ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-23T06:39:00Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 11046 (IH) - Reviewing Origins, Outcomes, and Threats from Cyber and Artificial Intelligence to Understand Security Events Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11046ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-23T06:39:00Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 11364 (IH) - Surveillance Camera Risk Evaluation and Examination of Network Vulnerabilities Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11364ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-23T06:37:02Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-23",
+   "privacy": true
+  },
+  {
+   "section": "congress",
+   "title": "S. 296 (ENR) - Finish the Arkansas Valley Conduit Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s296enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:27Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 3467 (ENR) - Virginia Graeme Baker Pool and Spa Safety Reauthorization Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s3467enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:27Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 71 (ENR) - Baby Changing on Board Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s71enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:27Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 1262 (ENR) - An Act To require the Secretary of Agriculture to release a reversionary interest in certain land in the Black River State Forest in Millston, Wisconsin, and for other purposes.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s1262enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:27Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 4035 (ENR) - Discouraging Exploitative Assassination, Tragedy, and Harm Betting in Event Trading Systems Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s4035enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:27Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 620 (ENR) - Veterinary Services to Improve Public Health in Rural Communities Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s620enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:27Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 277 (ENR) - An Act To release a Federal reversionary interest and convey mineral interests in Chester County, Tennessee, and for other purposes.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s277enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:27Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 1514 (ENR) - Quinault Indian Nation Land Transfer Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s1514enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:27Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 282 (ENR) - Katahdin Woods and Waters National Monument Access Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s282enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:27Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 5691 (ENR) - Memorializing Peace Corps Service Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s5691enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-23T03:56:26Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "congress",
+   "title": "S. 5894 (IS) - Artificial Intelligence Security and Threat Information Sharing Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s5894is",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-23T03:55:00Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-23"
+  },
   {
    "section": "sec",
    "title": "Sung Moo Cho",
@@ -215,15 +342,6 @@
   },
   {
    "section": "congress",
-   "title": "H.R. 11373 (ENR) - An Act To amend the Internal Revenue Code of 1986 to make corrections and clarifications relating to the SECURE 2.0 Act of 2022.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11373enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:14:03Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
    "title": "H.R. 11443 (IH) - Task Force to End Financial Abuse Act",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr11443ih",
    "source": "GovInfo · Bill or resolution",
@@ -242,15 +360,6 @@
   },
   {
    "section": "congress",
-   "title": "H.R. 1729 (ENR) - Bolts Ditch Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr1729enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:12:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
    "title": "H.R. 11558 (IH) - Privacy Standards for Online Safety Act",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr11558ih",
    "source": "GovInfo · Bill or resolution",
@@ -258,78 +367,6 @@
    "feed": "gpo-bills",
    "retrieved": "2026-12-23",
    "privacy": true
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 197 (ENR) - Lake Winnibigoshish Land Exchange Act of 2025",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr197enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:11:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2625 (ENR) - Veterans Employment Readiness Yield Act of 2025",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2625enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:11:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2768 (ENR) - Benton MacKaye National Scenic Trail Feasibility Study Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2768enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:11:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2306 (ENR) - Adams Memorial-Great American Heroes Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2306enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:11:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 3187 (ENR) - An Act To require the Secretary of Agriculture to convey a parcel of property of the Forest Service to Perry County, Arkansas, and for other purposes.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr3187enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:11:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2332 (ENR) - States Handling Access to Reciprocity for Employment Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2332enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:11:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2709 (ENR) - Save Our Sequoias Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2709enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:11:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2805 (ENR) - Proper Leadership to Align Networks for Broadband Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2805enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:11:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-23"
   },
   {
    "section": "congress",
@@ -1346,6 +1383,16 @@
   },
   {
    "section": "sec",
+   "title": "Boustead Securities, LLC and Daniel J. McClory",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1fS1JqTjZtWno5WlVRY0p6Ukx0WHNLMjB1SF9HMWtXWGhYNDBPZ1JleThPMFp5YjBSdUd6TFpsQUtxdlQxREx0Wkd0cVliUFoyQ1FkcWNUNDFMazVfY2Y4SVVyemIyeDBVYXYzTlpfSFNrZlpSS2pscmkyNA?oc=5",
+   "date": "2026-12-08T14:15:07Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true,
+   "retrieved": "2026-12-23"
+  },
+  {
+   "section": "sec",
    "title": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
    "source": "SEC Press Releases",
@@ -1399,16 +1446,6 @@
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26707",
    "source": "SEC Litigation Release",
    "date": "2026-12-08T12:47:39Z",
-   "feed": "sec-lit",
-   "retrieved": "2026-12-17",
-   "cached": true
-  },
-  {
-   "section": "sec",
-   "title": "Network 1 Financial Securities, Inc.; Adam T. Pasholk; Damon D. Testaverde",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26706",
-   "source": "SEC Litigation Release",
-   "date": "2026-12-08T12:34:27Z",
    "feed": "sec-lit",
    "retrieved": "2026-12-17",
    "cached": true
@@ -1931,7 +1968,7 @@
  "status": {
   "sec-press": "ok (25)",
   "sec-lit": "error: HTTP 403 (kept 24) (indexed 16)",
-  "sec-admin": "error: HTTP 403 (kept 24) (indexed 11)",
+  "sec-admin": "error: HTTP 403 (kept 24) (indexed 10)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (9)",
