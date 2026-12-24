@@ -1,6 +1,123 @@
 {
- "updated": "2026-12-24T02:43:23Z",
+ "updated": "2026-12-24T11:37:34Z",
  "items": [
+  {
+   "section": "congress",
+   "title": "H.R. 11424 (ENR) - Sam Graves Water Resources Development Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11424enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:22:02Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2071 (ENR) - Save Our Shrimpers Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2071enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:21:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 1964 (ENR) - Las Cruces Bataan Memorial Clinic Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr1964enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:21:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 255 (ENR) - An Act To name the Department of Veterans Affairs community-based outpatient clinic in Lubbock, Texas, as the \"Lieutenant General Bernie Mittemeyer VA Clinic\".",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr255enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:20:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2290 (ENR) - World War II Women's Memorial Location Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2290enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:20:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 3307 (ENR) - Eastern Mediterranean Gateway Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr3307enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:20:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2317 (ENR) - Northern Nevada Economic Development and Conservation Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2317enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:20:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 1628 (ENR) - 761st Tank Battalion Congressional Gold Medal Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr1628enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:20:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2159 (ENR) - Count the Crimes to Cut Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2159enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:20:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2488 (ENR) - An Act To designate the facility of the United States Postal Service located at 3817 Marysville Boulevard in Sacramento, California, as the \"Grantland Johnson Post Office\".",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2488enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:20:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 11575 (IH) - Guaranteeing Universal Access to Cybersecurity Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11575ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-24T07:20:00Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 6963 (ENR) - An Act To designate the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the \"Rodney C. Hamilton Sr. VA Clinic\".",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr6963enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:18:07Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 8225 (ENR) - An Act To designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\".",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr8225enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T07:18:07Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
   {
    "section": "privacy",
    "title": "U.S. Government Cybersecurity Agencies Urge Accelerated Transition to Post-Quantum Cryptography Amid Advances in Artificial Intelligence",
@@ -95,96 +212,6 @@
   },
   {
    "section": "congress",
-   "title": "S. 296 (ENR) - Finish the Arkansas Valley Conduit Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s296enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:27Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "S. 3467 (ENR) - Virginia Graeme Baker Pool and Spa Safety Reauthorization Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s3467enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:27Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "S. 71 (ENR) - Baby Changing on Board Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s71enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:27Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "S. 1262 (ENR) - An Act To require the Secretary of Agriculture to release a reversionary interest in certain land in the Black River State Forest in Millston, Wisconsin, and for other purposes.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s1262enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:27Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "S. 4035 (ENR) - Discouraging Exploitative Assassination, Tragedy, and Harm Betting in Event Trading Systems Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s4035enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:27Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "S. 620 (ENR) - Veterinary Services to Improve Public Health in Rural Communities Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s620enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:27Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "S. 277 (ENR) - An Act To release a Federal reversionary interest and convey mineral interests in Chester County, Tennessee, and for other purposes.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s277enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:27Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "S. 1514 (ENR) - Quinault Indian Nation Land Transfer Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s1514enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:27Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "S. 282 (ENR) - Katahdin Woods and Waters National Monument Access Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s282enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:27Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "S. 5691 (ENR) - Memorializing Peace Corps Service Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s5691enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-23T03:56:26Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
    "title": "S. 5894 (IS) - Artificial Intelligence Security and Threat Information Sharing Act of 2026",
    "url": "https://www.govinfo.gov/app/details/BILLS-119s5894is",
    "source": "GovInfo · Bill or resolution",
@@ -220,7 +247,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-24"
+   "retrieved": "2026-12-24",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -398,24 +426,6 @@
   },
   {
    "section": "congress",
-   "title": "H.R. 1045 (ENR) - Utah Wildfire Research Institute Act of 2025",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr1045enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:14:04Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 10136 (ENR) - Crossett Experimental Forest Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr10136enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-22T07:14:03Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
    "title": "H.R. 11443 (IH) - Task Force to End Financial Abuse Act",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr11443ih",
    "source": "GovInfo · Bill or resolution",
@@ -509,7 +519,8 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-24"
+   "retrieved": "2026-12-24",
+   "cached": true
   },
   {
    "section": "sec",
@@ -900,17 +911,6 @@
    "retrieved": "2026-12-24"
   },
   {
-   "section": "privacy",
-   "title": "FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children’s Privacy Law by Turning its Gemini Service on by Default for Children",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPV3VWb1U4NzZWZ3hDYnNhTEFmLXhlLUV5cVdmdTlzb0JDTHgyR1ZDRjRsemlNQlluZWVjTnQwWjlNZFFXbC02Nk5vOTJ2bUFKTFg5Y2xLQzFsV2YxelVBb3VCc0hjMnlHYlE2NS1ZMXVyTVJ6c2htc0FGeTIxckljNEh0M18zZkVYWWJYRk1ScFAzUWR3ZFRPdWRERHZoclJic3dRSU1NeUlxRVVhbzdYa2xEZmJUa2tFRmVqZ1ZZQjA2RlBpVmx6U0EtR1RCTTI1YlE2dV9Nd2FOSEJmem50aEdBTFlidlda?oc=5",
-   "date": "2026-12-16T15:46:56Z",
-   "source": "FTC via Google News",
-   "feed": "ftc-index",
-   "indexed": true,
-   "retrieved": "2026-12-24",
-   "privacy": true
-  },
-  {
    "section": "sec",
    "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
@@ -927,6 +927,17 @@
    "date": "2026-12-16T12:00:00Z",
    "feed": "sec-analysis",
    "retrieved": "2026-12-24"
+  },
+  {
+   "section": "privacy",
+   "title": "FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children’s Privacy Law by Turning its Gemini Service on by Default for Children",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPV3VWb1U4NzZWZ3hDYnNhTEFmLXhlLUV5cVdmdTlzb0JDTHgyR1ZDRjRsemlNQlluZWVjTnQwWjlNZFFXbC02Nk5vOTJ2bUFKTFg5Y2xLQzFsV2YxelVBb3VCc0hjMnlHYlE2NS1ZMXVyTVJ6c2htc0FGeTIxckljNEh0M18zZkVYWWJYRk1ScFAzUWR3ZFRPdWRERHZoclJic3dRSU1NeUlxRVVhbzdYa2xEZmJUa2tFRmVqZ1ZZQjA2RlBpVmx6U0EtR1RCTTI1YlE2dV9Nd2FOSEJmem50aEdBTFlidlda?oc=5",
+   "date": "2026-12-16T08:00:00Z",
+   "source": "FTC via Google News",
+   "feed": "ftc-index",
+   "indexed": true,
+   "retrieved": "2026-12-24",
+   "privacy": true
   },
   {
    "section": "congress",
@@ -1985,8 +1996,8 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24) (indexed 16)",
-  "sec-admin": "error: HTTP 403 (kept 24) (indexed 10)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 15)",
+  "sec-admin": "error: HTTP 403 (kept 24) (indexed 9)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (8)",
@@ -2007,7 +2018,7 @@
   "dataprotection": "ok (10)",
   "gpo-enrolled": "ok (100)",
   "gpo-laws": "ok (99)",
-  "gpo-bills": "ok (8)",
+  "gpo-bills": "ok (7)",
   "scotusblog": "ok (25)"
  }
 }
