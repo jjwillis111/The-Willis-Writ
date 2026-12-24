@@ -1,6 +1,103 @@
 {
- "updated": "2026-12-24T11:37:34Z",
+ "updated": "2026-12-24T21:20:29Z",
  "items": [
+  {
+   "section": "scotus",
+   "title": "A history of the Supreme Court’s surprisingly controversial Christmas party",
+   "url": "https://www.scotusblog.com/2026/12/a-history-of-the-supreme-courts-surprisingly-controversial-christmas-party/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-24T14:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 8945 (ENR) - An Act To designate the facility of the United States Postal Service located at 86-014 Farrington Highway in Wai'anae, Hawai'i, as the \"U.S. Representative Colleen Hanabusa Post Office Building\".",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr8945enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-24T14:21:00Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "section": "privacy",
+   "title": "CalPrivacy Publishes Risk Assessment Compliance Checklist",
+   "url": "https://www.insideprivacy.com/ccpa/calprivacy-publishes-risk-assessment-compliance-checklist/",
+   "source": "Inside Privacy (Covington)",
+   "date": "2026-12-24T14:04:42Z",
+   "feed": "insideprivacy",
+   "retrieved": "2026-12-24",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "State Unemployment Systems Targeted by Hackers",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/state-unemployment-systems-targeted-by-hackers/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-24T14:03:25Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-24",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "Season’s Greetings and Suspicious Wires: Preventing Payment Fraud During the Holiday Rush",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/seasons-greetings-and-suspicious-wires-preventing-payment-fraud-during-the-holiday-rush/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-24T14:03:22Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-24",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "From Cookie Banners to AI Defaults: What Shaped Privacy in 2026",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/from-cookie-banners-to-ai-defaults-what-shaped-privacy-in-2026/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-24T14:03:20Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-24",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "From Badge Swipes to Personal Devices: Rethinking Workplace Monitoring",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/from-badge-swipes-to-personal-devices-rethinking-workplace-monitoring/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-24T14:03:18Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-24",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "Aerospace, National Research + Defense Firms Targeted by AI Assisted Attackers",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/aerospace-national-research-defense-firms-targeted-by-ai-assisted-attackers/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-24T14:03:16Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-24",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "Privacy Tip #521 - Security Incident Downs EHR Vendor",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/privacy-tip-521-security-incident-downs-ehr-vendor/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-24T14:03:15Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-24",
+   "privacy": true
+  },
+  {
+   "section": "scotus",
+   "title": "Heading into Christmas break",
+   "url": "https://www.scotusblog.com/2026/12/heading-into-christmas-break/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-24T14:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-24"
+  },
   {
    "section": "congress",
    "title": "H.R. 11424 (ENR) - Sam Graves Water Resources Development Act of 2026",
@@ -104,15 +201,6 @@
    "section": "congress",
    "title": "H.R. 6963 (ENR) - An Act To designate the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the \"Rodney C. Hamilton Sr. VA Clinic\".",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr6963enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:18:07Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 8225 (ENR) - An Act To designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\".",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr8225enr",
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:18:07Z",
    "feed": "gpo-enrolled",
@@ -560,15 +648,6 @@
    "privacy": true
   },
   {
-   "section": "scotus",
-   "title": "SCOTUS seeks to limit DOJ’s investigation into Dobbs leak",
-   "url": "https://www.scotusblog.com/2026/12/scotus-seeks-to-limit-dojs-investigation-into-dobbs-leak/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-21T14:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-24"
-  },
-  {
    "section": "sec",
    "title": "SEC Charges Ex-Obagi Executives Over Alleged Revenue Inflation",
    "url": "https://securitiesdocket.com/sec-charges-ex-obagi-executives-over-alleged-revenue-inflation/",
@@ -640,8 +719,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-22",
-   "cached": true
+   "retrieved": "2026-12-24"
   },
   {
    "section": "sec",
@@ -651,16 +729,6 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-22",
-   "cached": true
-  },
-  {
-   "section": "scotus",
-   "title": "Venezuelan nationals ask Supreme Court to deny Trump administration’s request to end their protected status",
-   "url": "https://www.scotusblog.com/2026/12/venezuelan-nationals-ask-supreme-court-to-deny-trump-administrations-request-to-end-their-protec/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-18T19:46:32Z",
-   "feed": "scotusblog",
    "retrieved": "2026-12-24"
   },
   {
@@ -712,46 +780,6 @@
    "privacy": true
   },
   {
-   "section": "privacy",
-   "title": "California Narrows Website Tracking Lawsuits, but Consent Still Matters",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/california-narrows-website-tracking-lawsuits-but-consent-still-matters/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-17T17:34:20Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-24",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "When Clients’ AI Use Creates More Work Instead of Less",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/when-clients-ai-use-creates-more-work-instead-of-less/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-17T17:34:18Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-24",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "The EU AI Act: Transparency Requirements for Companies Using AI",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/the-eu-ai-act-transparency-requirements-for-companies-using-ai/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-17T17:34:16Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-24",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Privacy Tip #520 - Google to Pay $1B for Alleged Violations of COPPA",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/privacy-tip-520-google-to-pay-1b-for-alleged-violations-of-coppa/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-17T17:34:14Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-24",
-   "privacy": true
-  },
-  {
    "section": "sec",
    "title": "Michael Senzaki",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB4a2s0dmdibFR4SVdnRTV4ZllISFdtSnlialhtTVA5VXhXSVkwaFhCejZXRjVFdEh0aFdubF8ydmViMkxYUU5QWWVFUWxka24tY1plVkxxWFI1WjIyTVJEaVp5RnlGSWkzaDBkdFJTSEszLXBlbGdIaWxWTQ?oc=5",
@@ -759,8 +787,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-21",
-   "cached": true
+   "retrieved": "2026-12-24"
   },
   {
    "section": "sec",
@@ -839,7 +866,8 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-24"
+   "retrieved": "2026-12-24",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -1422,16 +1450,6 @@
   },
   {
    "section": "privacy",
-   "title": "New York Department of Financial Services Issues Request for Information on Consumer-Facing Agentic AI",
-   "url": "https://www.insideprivacy.com/artificial-intelligence/new-york-department-of-financial-services-issues-request-for-information-on-consumer-facing-agentic-ai/",
-   "source": "Inside Privacy (Covington)",
-   "date": "2026-12-08T18:26:16Z",
-   "feed": "insideprivacy",
-   "retrieved": "2026-12-24",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
    "title": "California Privacy Protection Agency Announces 2027 Increases for CCPA Fines and Penalties",
    "url": "https://privacy.ca.gov/2026/12/california-privacy-protection-agency-announces-2027-increases-for-ccpa-fines-and-penalties/",
    "source": "CalPrivacy",
@@ -1646,26 +1664,6 @@
    "source": "Data Protection Report",
    "date": "2026-12-03T17:55:45Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-24",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Threat Actors Using Agentic Offensive Frameworks for Cyber-Attacks",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/threat-actors-using-agentic-offensive-frameworks-for-cyber-attacks/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-03T14:01:40Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-24",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Bass Pro Shops and Cabela’s Session Replay Lawsuit Moves to Discovery",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/bass-pro-shops-and-cabelas-session-replay-lawsuit-moves-to-discovery/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-03T13:56:33Z",
-   "feed": "privacy-insider",
    "retrieved": "2026-12-24",
    "privacy": true
   },
@@ -1996,11 +1994,11 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24) (indexed 15)",
-  "sec-admin": "error: HTTP 403 (kept 24) (indexed 9)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 17)",
+  "sec-admin": "error: HTTP 403 (kept 24) (indexed 7)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
-  "sec-analysis": "ok (8)",
+  "sec-analysis": "ok (7)",
   "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
