@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:37:11Z",
+ "updated": "2026-12-25T21:21:25Z",
  "items": [
   {
    "section": "congress",
@@ -345,8 +345,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-25",
-   "cached": true
+   "retrieved": "2026-12-25"
   },
   {
    "section": "sec",
@@ -356,8 +355,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-24",
-   "cached": true
+   "retrieved": "2026-12-25"
   },
   {
    "section": "privacy",
@@ -740,7 +738,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-25"
+   "retrieved": "2026-12-25",
+   "cached": true
   },
   {
    "section": "sec",
@@ -808,8 +807,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-25",
-   "cached": true
+   "retrieved": "2026-12-25"
   },
   {
    "section": "sec",
@@ -819,8 +817,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-21",
-   "cached": true
+   "retrieved": "2026-12-25"
   },
   {
    "section": "sec",
@@ -830,8 +827,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-21",
-   "cached": true
+   "retrieved": "2026-12-25"
   },
   {
    "section": "sec",
@@ -841,8 +837,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-19",
-   "cached": true
+   "retrieved": "2026-12-25"
   },
   {
    "section": "sec",
@@ -2016,7 +2011,7 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24) (indexed 16)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 20)",
   "sec-admin": "error: HTTP 403 (kept 24) (indexed 7)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
