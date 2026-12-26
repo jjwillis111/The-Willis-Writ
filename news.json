@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T11:02:15Z",
+ "updated": "2026-12-26T20:10:41Z",
  "items": [
   {
    "section": "congress",
@@ -738,8 +738,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-25",
-   "cached": true
+   "retrieved": "2026-12-26"
   },
   {
    "section": "sec",
@@ -2006,7 +2005,7 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24) (indexed 15)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 16)",
   "sec-admin": "error: HTTP 403 (kept 24) (indexed 7)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
