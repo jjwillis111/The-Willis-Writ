@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T02:12:59Z",
+ "updated": "2026-12-28T13:17:23Z",
  "items": [
   {
    "section": "congress",
@@ -522,7 +522,8 @@
    "feed": "ftc-index",
    "indexed": true,
    "retrieved": "2026-12-28",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   },
   {
    "section": "sec",
@@ -598,7 +599,8 @@
    "feed": "ftc-index",
    "indexed": true,
    "retrieved": "2026-12-28",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   },
   {
    "section": "regs",
@@ -618,7 +620,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-28",
+   "cached": true
   },
   {
    "section": "sec",
@@ -628,7 +631,8 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-28",
+   "cached": true
   },
   {
    "section": "sec",
@@ -739,7 +743,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-28",
+   "cached": true
   },
   {
    "section": "sec",
@@ -987,7 +992,8 @@
    "feed": "ftc-index",
    "indexed": true,
    "retrieved": "2026-12-28",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   },
   {
    "section": "congress",
@@ -1428,7 +1434,8 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-28",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1488,7 +1495,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-28",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1498,7 +1506,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-28",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1557,7 +1566,8 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-28",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1567,7 +1577,8 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-28",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -1698,7 +1709,8 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-28",
+   "cached": true
   },
   {
    "section": "privacy",
@@ -1789,7 +1801,8 @@
    "feed": "hhs-index",
    "indexed": true,
    "retrieved": "2026-12-28",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   },
   {
    "section": "regs",
@@ -1900,7 +1913,8 @@
    "feed": "hhs-index",
    "indexed": true,
    "retrieved": "2026-12-28",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   },
   {
    "section": "privacy",
@@ -1981,7 +1995,8 @@
    "feed": "hhs-index",
    "indexed": true,
    "retrieved": "2026-12-28",
-   "privacy": true
+   "privacy": true,
+   "cached": true
   },
   {
    "section": "privacy",
@@ -2006,16 +2021,16 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24) (indexed 15)",
-  "sec-admin": "error: HTTP 403 (kept 24) (indexed 8)",
+  "sec-lit": "error: HTTP 403 (kept 24)",
+  "sec-admin": "error: HTTP 403 (kept 24)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (7)",
   "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
-  "ftc-index": "ok (3)",
-  "hhs-index": "ok (3)",
+  "ftc-index": "error: HTTP 503 (kept 3)",
+  "hhs-index": "error: HTTP 503 (kept 3)",
   "fr-consent": "ok (9)",
   "fr-cyber": "ok (2)",
   "fr-health": "ok (3)",
