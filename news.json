@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-29T12:42:07Z",
+ "updated": "2026-12-29T22:15:22Z",
  "items": [
+  {
+   "section": "scotus",
+   "title": "The Supreme Court and Indian country criminal jurisdiction: Part 1 of 3",
+   "url": "https://www.scotusblog.com/2026/12/the-supreme-court-and-indian-country-criminal-jurisdiction-part-1-of-3/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-29T15:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-29"
+  },
+  {
+   "section": "scotus",
+   "title": "Kagan’s and Roberts’ competing visions of presidential power",
+   "url": "https://www.scotusblog.com/2026/12/kagan-and-roberts-competing-visions-of-presidential-power/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-29T14:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-29"
+  },
+  {
+   "section": "scotus",
+   "title": "Trump administration brings battle over homelessness funding to SCOTUS",
+   "url": "https://www.scotusblog.com/2026/12/trump-administration-brings-battle-over-homelessness-funding-to-scotus/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-29T14:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-29"
+  },
   {
    "section": "scotus",
    "title": "February argument session will include major immigration dispute, case on race and school admissions",
@@ -300,24 +327,6 @@
    "retrieved": "2026-12-29"
   },
   {
-   "section": "scotus",
-   "title": "What the Democrats poised to lead Congress have said about court reform",
-   "url": "https://www.scotusblog.com/2026/12/what-the-democrats-poised-to-lead-congress-have-said-about-court-reform/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-23T14:30:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-29"
-  },
-  {
-   "section": "scotus",
-   "title": "Senator proposes new limits on Supreme Court service",
-   "url": "https://www.scotusblog.com/2026/12/senator-proposes-new-limits-on-supreme-court-service/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-23T14:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-29"
-  },
-  {
    "section": "congress",
    "title": "H. Res. 1710 (IH) - Expressing the sense of the House of Representatives that artificial intelligence should be referred to as Synthetic Intelligence, should not be recognized as a legal person and should not hold rights or exercise governmental authority under the Constitution or laws of the United States.",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hres1710ih",
@@ -390,7 +399,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-29"
+   "retrieved": "2026-12-29",
+   "cached": true
   },
   {
    "section": "sec",
@@ -519,15 +529,6 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T15:56:00Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-29"
-  },
-  {
-   "section": "scotus",
-   "title": "When the Democrats refused to pack the court",
-   "url": "https://www.scotusblog.com/2026/12/when-the-democrats-refused-to-pack-the-court/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-22T15:30:00Z",
-   "feed": "scotusblog",
    "retrieved": "2026-12-29"
   },
   {
@@ -1492,6 +1493,16 @@
   },
   {
    "section": "sec",
+   "title": "Pacific Century Securities, LLC; Francis K. Ong; Ivan Yiu Chung Au Yeung; Damon Peizhe Han",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5JcmVEZk1kazBxQzJQLWFoaVJVUEROc1NFSkZlYWVCcHo0TVB3N2ZiRzBzQ3dKZnNoTzhtN1l1YVV6U1hRSXROd3dGcDVlOV9yV2FUT1BDS2xFRmV5dmV3bzBxWEpNYkJ4Wkt0Zl9GdjB6eG50RlRvUHZrMA?oc=5",
+   "date": "2026-12-08T14:43:33Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true,
+   "retrieved": "2026-12-29"
+  },
+  {
+   "section": "sec",
    "title": "Boustead Securities, LLC and Daniel J. McClory",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1fS1JqTjZtWno5WlVRY0p6Ukx0WHNLMjB1SF9HMWtXWGhYNDBPZ1JleThPMFp5YjBSdUd6TFpsQUtxdlQxREx0Wkd0cVliUFoyQ1FkcWNUNDFMazVfY2Y4SVVyemIyeDBVYXYzTlpfSFNrZlpSS2pscmkyNA?oc=5",
    "date": "2026-12-08T14:15:07Z",
@@ -1535,16 +1546,6 @@
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26709",
    "source": "SEC Litigation Release",
    "date": "2026-12-08T12:56:55Z",
-   "feed": "sec-lit",
-   "retrieved": "2026-12-17",
-   "cached": true
-  },
-  {
-   "section": "sec",
-   "title": "Viacheslav Slabenko",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26708",
-   "source": "SEC Litigation Release",
-   "date": "2026-12-08T12:52:04Z",
    "feed": "sec-lit",
    "retrieved": "2026-12-17",
    "cached": true
