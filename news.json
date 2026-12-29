@@ -1,6 +1,51 @@
 {
- "updated": "2026-12-28T13:17:23Z",
+ "updated": "2026-12-29T00:38:44Z",
  "items": [
+  {
+   "section": "scotus",
+   "title": "February argument session will include major immigration dispute, case on race and school admissions",
+   "url": "https://www.scotusblog.com/2026/12/february-argument-session-will-include-major-immigration-dispute-case-on-race-and-school-admissi/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-28T19:14:02Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-29"
+  },
+  {
+   "section": "scotus",
+   "title": "Trump administration asks Supreme Court to intervene in homelessness funding dispute",
+   "url": "https://www.scotusblog.com/2026/12/trump-administration-asks-supreme-court-to-intervene-in-homelessness-funding-dispute/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-28T17:58:52Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-29"
+  },
+  {
+   "section": "scotus",
+   "title": "The Supreme Court’s year of deferring dangerously",
+   "url": "https://www.scotusblog.com/2026/12/the-supreme-courts-year-of-deferring-dangerously/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-28T15:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-29"
+  },
+  {
+   "section": "scotus",
+   "title": "Trust in numbers (and in the Supreme Court)",
+   "url": "https://www.scotusblog.com/2026/12/trust-in-numbers-and-in-the-supreme-court/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-28T14:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-29"
+  },
+  {
+   "section": "scotus",
+   "title": "Top Democrats talk Supreme Court reform",
+   "url": "https://www.scotusblog.com/2026/12/top-democrats-talk-supreme-court-reform/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-28T14:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-29"
+  },
   {
    "section": "congress",
    "title": "H.R. 11472 (IH) - Rare disease Advancement, surveillance Research, and Education Act of 2026",
@@ -8,7 +53,7 @@
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-25T02:38:00Z",
    "feed": "gpo-bills",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -18,7 +63,7 @@
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-25T02:37:00Z",
    "feed": "gpo-bills",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -28,7 +73,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-24T14:30:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -37,7 +82,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T14:21:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -46,7 +91,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-24T14:04:42Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -56,7 +101,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:25Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -66,7 +111,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:22Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -76,7 +121,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:20Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -86,7 +131,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:18Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -96,7 +141,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:16Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -106,7 +151,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:15Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -116,7 +161,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-24T14:00:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -125,7 +170,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:22:02Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -134,7 +179,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:21:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -143,7 +188,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:21:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -152,7 +197,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:20:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -161,7 +206,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:20:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -170,7 +215,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:20:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -179,7 +224,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:20:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -188,7 +233,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:20:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -197,7 +242,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:20:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -206,7 +251,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:20:00Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -215,7 +260,7 @@
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-24T07:20:00Z",
    "feed": "gpo-bills",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -224,7 +269,7 @@
    "source": "GovInfo · Enrolled bill",
    "date": "2026-12-24T07:18:07Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -233,7 +278,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-23T20:17:18Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -243,7 +288,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-23T15:30:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "scotus",
@@ -252,7 +297,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-23T15:00:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "scotus",
@@ -261,7 +306,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-23T14:30:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "scotus",
@@ -270,7 +315,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-23T14:00:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -279,7 +324,7 @@
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-23T12:01:04Z",
    "feed": "gpo-bills",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -288,7 +333,7 @@
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-23T12:01:04Z",
    "feed": "gpo-bills",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -297,7 +342,7 @@
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-23T06:39:00Z",
    "feed": "gpo-bills",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -306,7 +351,7 @@
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-23T06:39:00Z",
    "feed": "gpo-bills",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -315,7 +360,7 @@
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-23T06:37:02Z",
    "feed": "gpo-bills",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -335,7 +380,7 @@
    "date": "2026-12-23",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -366,7 +411,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-22T18:59:00Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -376,7 +421,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T16:12:04Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -385,7 +430,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T16:12:04Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -394,7 +439,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T16:12:04Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -403,7 +448,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T16:12:04Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -412,7 +457,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T16:12:01Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -421,7 +466,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T16:12:01Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -430,7 +475,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T16:12:00Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -439,7 +484,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T16:12:00Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -448,7 +493,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T16:12:00Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -457,7 +502,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T15:56:00Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -466,7 +511,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T15:56:00Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -475,7 +520,7 @@
    "source": "GovInfo · Public law",
    "date": "2026-12-22T15:56:00Z",
    "feed": "gpo-laws",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "scotus",
@@ -484,34 +529,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-22T15:30:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-28"
-  },
-  {
-   "section": "scotus",
-   "title": "Should the Supreme Court be expanded?",
-   "url": "https://www.scotusblog.com/2026/12/should-the-supreme-court-be-expanded/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-22T15:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-28"
-  },
-  {
-   "section": "scotus",
-   "title": "Why is the interim docket so (relatively) quiet?",
-   "url": "https://www.scotusblog.com/2026/12/why-is-the-interim-docket-so-relatively-quiet/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-22T14:30:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-28"
-  },
-  {
-   "section": "scotus",
-   "title": "The intensely competitive Supreme Court bar",
-   "url": "https://www.scotusblog.com/2026/12/the-intensely-competitive-supreme-court-bar/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-22T14:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -521,9 +539,8 @@
    "source": "FTC via Google News",
    "feed": "ftc-index",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-29",
+   "privacy": true
   },
   {
    "section": "sec",
@@ -532,7 +549,7 @@
    "source": "Securities Docket",
    "date": "2026-12-22T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -598,9 +615,8 @@
    "source": "FTC via Google News",
    "feed": "ftc-index",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-29",
+   "privacy": true
   },
   {
    "section": "regs",
@@ -610,7 +626,7 @@
    "date": "2026-12-22",
    "feed": "fr-cyber",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -620,8 +636,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "cached": true
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -631,8 +646,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "cached": true
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -641,25 +655,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-21T16:52:41Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
-  },
-  {
-   "section": "scotus",
-   "title": "Should the court find a friend to defend a conviction?",
-   "url": "https://www.scotusblog.com/2026/12/should-the-court-find-a-friend-to-defend-a-conviction/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-21T15:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-28"
-  },
-  {
-   "section": "scotus",
-   "title": "SCOTUS and the pyrrhic Christmas creche",
-   "url": "https://www.scotusblog.com/2026/12/scotus-and-the-pyrrhic-christmas-creche/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-21T14:30:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -668,7 +664,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-21T14:22:03Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -678,7 +674,7 @@
    "source": "Securities Docket",
    "date": "2026-12-21T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -688,7 +684,7 @@
    "date": "2026-12-21",
    "feed": "fr-ftc-notices",
    "privacy": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -697,7 +693,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-20T13:30:00Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -715,7 +711,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-18T21:44:35Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -724,7 +720,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-18T21:31:54Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -733,7 +729,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-18T21:12:39Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -743,8 +739,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "cached": true
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -764,7 +759,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-18T13:50:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -773,7 +768,7 @@
    "source": "Securities Docket",
    "date": "2026-12-18T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -782,7 +777,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-17T18:30:01Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -792,7 +787,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-17T17:34:24Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -802,7 +797,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-17T17:34:22Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -856,7 +851,7 @@
    "source": "Securities Docket",
    "date": "2026-12-17T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "congress",
@@ -903,7 +898,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-17T01:43:08Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -914,7 +909,7 @@
    "date": "2026-12-17",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -924,7 +919,7 @@
    "date": "2026-12-17",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -934,7 +929,7 @@
    "date": "2026-12-17",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -963,7 +958,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-16T20:53:42Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -972,7 +967,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-16T14:30:24Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -981,7 +976,7 @@
    "source": "Securities Docket",
    "date": "2026-12-16T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -991,9 +986,8 @@
    "source": "FTC via Google News",
    "feed": "ftc-index",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-29",
+   "privacy": true
   },
   {
    "section": "congress",
@@ -1050,7 +1044,7 @@
    "date": "2026-12-16",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1060,7 +1054,7 @@
    "date": "2026-12-16",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1070,7 +1064,7 @@
    "date": "2026-12-16",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1080,7 +1074,7 @@
    "date": "2026-12-16",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1089,7 +1083,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-15T18:00:14Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -1098,7 +1092,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-15T16:35:41Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1108,7 +1102,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-15T16:28:14Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1118,7 +1112,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-15T08:06:00Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1198,7 +1192,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-14T16:45:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1207,7 +1201,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-14T15:28:17Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1216,7 +1210,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-14T15:27:19Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1225,7 +1219,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-14T15:26:48Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1234,7 +1228,7 @@
    "source": "Securities Docket",
    "date": "2026-12-14T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1274,7 +1268,7 @@
    "date": "2026-12-14",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1283,7 +1277,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-11T21:00:27Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1292,7 +1286,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T19:00:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1301,7 +1295,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-11T17:45:00Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1310,7 +1304,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T17:39:07Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1319,7 +1313,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T16:18:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1328,7 +1322,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T15:20:46Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1347,7 +1341,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-10T22:12:08Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1357,7 +1351,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-10T21:11:48Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1376,7 +1370,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-10T17:00:55Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1386,7 +1380,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-10T15:29:48Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1395,7 +1389,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-10T14:57:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1404,7 +1398,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-10T14:09:36Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1434,8 +1428,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "cached": true
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1465,7 +1458,7 @@
    "date": "2026-12-09",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1484,7 +1477,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-08T17:27:44Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1495,8 +1488,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "cached": true
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1506,8 +1498,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "cached": true
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1516,7 +1507,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-08T14:06:33Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1566,8 +1557,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "cached": true
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1577,8 +1567,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "cached": true
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -1587,7 +1576,7 @@
    "source": "Data Protection Report",
    "date": "2026-12-08T06:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1627,7 +1616,7 @@
    "source": "Data Protection Report",
    "date": "2026-12-07T06:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1658,7 +1647,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-04T18:21:05Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1689,7 +1678,7 @@
    "date": "2026-12-04",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -1698,7 +1687,7 @@
    "source": "Data Protection Report",
    "date": "2026-12-03T17:55:45Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1709,8 +1698,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "cached": true
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -1719,7 +1707,7 @@
    "source": "CalPrivacy",
    "date": "2026-11-24T15:00:56Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1730,7 +1718,7 @@
    "date": "2026-11-24",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1740,7 +1728,7 @@
    "date": "2026-11-23",
    "feed": "fr-cyber",
    "privacy": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1750,7 +1738,7 @@
    "date": "2026-11-20",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -1759,7 +1747,7 @@
    "source": "CalPrivacy",
    "date": "2026-11-19T15:00:06Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1770,7 +1758,7 @@
    "date": "2026-11-19",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -1780,7 +1768,7 @@
    "date": "2026-11-19",
    "feed": "fr-health",
    "privacy": true,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -1789,7 +1777,7 @@
    "source": "CalPrivacy",
    "date": "2026-11-17T08:01:22Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1800,9 +1788,8 @@
    "source": "HHS via Google News",
    "feed": "hhs-index",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-29",
+   "privacy": true
   },
   {
    "section": "regs",
@@ -1812,7 +1799,7 @@
    "date": "2026-11-06",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1822,7 +1809,7 @@
    "date": "2026-11-05",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1832,7 +1819,7 @@
    "date": "2026-10-23",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1842,7 +1829,7 @@
    "date": "2026-10-23",
    "feed": "fr-consent",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1852,7 +1839,7 @@
    "date": "2026-10-21",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -1861,7 +1848,7 @@
    "source": "Data Protection Report",
    "date": "2026-10-20T05:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1872,7 +1859,7 @@
    "date": "2026-10-20",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "sec",
@@ -1891,7 +1878,7 @@
    "source": "Data Protection Report",
    "date": "2026-10-10T13:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1901,7 +1888,7 @@
    "source": "Data Protection Report",
    "date": "2026-10-09T14:19:54Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1912,9 +1899,8 @@
    "source": "HHS via Google News",
    "feed": "hhs-index",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-29",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -1923,7 +1909,7 @@
    "source": "Data Protection Report",
    "date": "2026-10-06T05:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -1934,7 +1920,7 @@
    "date": "2026-10-01",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1944,7 +1930,7 @@
    "date": "2026-09-30",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1954,7 +1940,7 @@
    "date": "2026-09-24",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1964,7 +1950,7 @@
    "date": "2026-09-24",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1974,7 +1960,7 @@
    "date": "2026-09-22",
    "feed": "fr-consent",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "regs",
@@ -1984,7 +1970,7 @@
    "date": "2026-09-18",
    "feed": "fr-consent",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   },
   {
    "section": "privacy",
@@ -1994,9 +1980,8 @@
    "source": "HHS via Google News",
    "feed": "hhs-index",
    "indexed": true,
-   "retrieved": "2026-12-28",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-29",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -2005,7 +1990,7 @@
    "source": "Data Protection Report",
    "date": "2026-09-15T05:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-28",
+   "retrieved": "2026-12-29",
    "privacy": true
   },
   {
@@ -2016,21 +2001,21 @@
    "date": "2026-09-15",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-28"
+   "retrieved": "2026-12-29"
   }
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24)",
-  "sec-admin": "error: HTTP 403 (kept 24)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 15)",
+  "sec-admin": "error: HTTP 403 (kept 24) (indexed 8)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
-  "sec-analysis": "ok (7)",
+  "sec-analysis": "ok (6)",
   "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
-  "ftc-index": "error: HTTP 503 (kept 3)",
-  "hhs-index": "error: HTTP 503 (kept 3)",
+  "ftc-index": "ok (3)",
+  "hhs-index": "ok (3)",
   "fr-consent": "ok (9)",
   "fr-cyber": "ok (2)",
   "fr-health": "ok (3)",
