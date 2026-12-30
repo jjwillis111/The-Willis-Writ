@@ -1,6 +1,52 @@
 {
- "updated": "2026-12-30T11:57:24Z",
+ "updated": "2026-12-30T22:12:17Z",
  "items": [
+  {
+   "section": "sec",
+   "title": "Adeniyi Mayowa Ajoloko",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBHQVZCVmVGRzN3a3NIcUhPTmJOTWMxa2Ywa1htTTFLdENuSFlRQXVOMjdna3ZCTU4yVTdGcGhtNElFeGlZQkhiMFU0WTdEX29NV1dLX2lXc0RRQUFadTZRWFgtNzZDVHo3T2lMZDFaeTRBdVhVd0hLcG5Bbw?oc=5",
+   "date": "2026-12-30T18:29:54Z",
+   "source": "SEC Litigation Release via Google News",
+   "feed": "sec-lit",
+   "indexed": true,
+   "retrieved": "2026-12-30"
+  },
+  {
+   "section": "congress",
+   "title": "S. 6004 (IS) - Independent Artificial Intelligence Examiner Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s6004is",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-30T15:34:04Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-30"
+  },
+  {
+   "section": "scotus",
+   "title": "The Supreme Court, Christa Pike, and the death penalty in 2026",
+   "url": "https://www.scotusblog.com/2026/12/the-supreme-court-christa-pike-and-the-death-penalty-in-2026/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-30T15:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-30"
+  },
+  {
+   "section": "scotus",
+   "title": "The chief justice’s New Year’s Eve tradition",
+   "url": "https://www.scotusblog.com/2026/12/the-chief-justices-new-years-eve-tradition/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-30T14:30:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-30"
+  },
+  {
+   "section": "scotus",
+   "title": "Will the threat of court reform make SCOTUS more cautious?",
+   "url": "https://www.scotusblog.com/2026/12/will-the-threat-of-court-reform-make-scotus-more-cautious/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-30T14:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-30"
+  },
   {
    "section": "scotus",
    "title": "The Supreme Court and Indian country criminal jurisdiction: Part 1 of 3",
@@ -182,15 +228,6 @@
    "privacy": true
   },
   {
-   "section": "scotus",
-   "title": "Heading into Christmas break",
-   "url": "https://www.scotusblog.com/2026/12/heading-into-christmas-break/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-24T14:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-30"
-  },
-  {
    "section": "congress",
    "title": "H.R. 11424 (ENR) - Sam Graves Water Resources Development Act of 2026",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr11424enr",
@@ -309,24 +346,6 @@
    "privacy": true
   },
   {
-   "section": "scotus",
-   "title": "Machines versus humans in forecasting the Supreme Court",
-   "url": "https://www.scotusblog.com/2026/12/machines-versus-humans-in-forecasting-the-supreme-court/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-23T15:30:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-30"
-  },
-  {
-   "section": "scotus",
-   "title": "The DOJ’s investigation into the Dobbs leak and the inherent powers of federal courts",
-   "url": "https://www.scotusblog.com/2026/12/the-dojs-investigation-into-the-dobbs-leak-and-the-inherent-powers-of-federal-courts/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-23T15:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-30"
-  },
-  {
    "section": "congress",
    "title": "H. Res. 1710 (IH) - Expressing the sense of the House of Representatives that artificial intelligence should be referred to as Synthetic Intelligence, should not be recognized as a legal person and should not hold rights or exercise governmental authority under the Constitution or laws of the United States.",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hres1710ih",
@@ -399,7 +418,8 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-30"
+   "retrieved": "2026-12-30",
+   "cached": true
   },
   {
    "section": "sec",
@@ -1535,16 +1555,6 @@
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26710",
    "source": "SEC Litigation Release",
    "date": "2026-12-08T13:03:01Z",
-   "feed": "sec-lit",
-   "retrieved": "2026-12-17",
-   "cached": true
-  },
-  {
-   "section": "sec",
-   "title": "Ostin Technology Group Co., Ltd.; Lai Kui Sen",
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26709",
-   "source": "SEC Litigation Release",
-   "date": "2026-12-08T12:56:55Z",
    "feed": "sec-lit",
    "retrieved": "2026-12-17",
    "cached": true
