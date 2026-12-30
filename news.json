@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:45:51Z",
+ "updated": "2026-12-30T11:57:24Z",
  "items": [
   {
    "section": "scotus",
@@ -399,8 +399,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "sec",
@@ -532,18 +531,6 @@
    "retrieved": "2026-12-30"
   },
   {
-   "section": "privacy",
-   "title": "FTC, States Sue Roblox for Putting Children at Risk of Online Sexual Predation, Deceiving Users about Safety and Control Features and Violating Children’s Privacy",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPX2MyTEdCSFY2SkJOS1pILTBXVDAyNmxEMTV6TGlyMW9tZGFDYnlfNHdjb2EzZDhES2dfdlVqM2wtcTFGazkxZzcyTkk5OU5ybHgzc3JiMlFwRDZ3YndIWWJkVVlWd194dExOOEhUM2hqVkg4OFlHYWNpSDdmakNQQnJXMjZCVG1vek9BZmtiMHNiOXlhZVl2djJsVmVqalM0UnVtNFZUeVVydmJVWVdTeUtRT2JIWkx2ZjdEU3pNbURDOHE3M1llUTh1OFpjY19KVjJFM3kwV2czLW5Ha1F1NnJBZktQMXczV1dmdQ?oc=5",
-   "date": "2026-12-22T12:23:05Z",
-   "source": "FTC via Google News",
-   "feed": "ftc-index",
-   "indexed": true,
-   "retrieved": "2026-12-29",
-   "privacy": true,
-   "cached": true
-  },
-  {
    "section": "sec",
    "title": "SEC Charges Broad Street, SRN in Alleged $68 Million ETF Fraud",
    "url": "https://securitiesdocket.com/sec-charges-broad-street-srn-in-alleged-68-million-etf-fraud/",
@@ -551,6 +538,17 @@
    "date": "2026-12-22T12:00:00Z",
    "feed": "sec-analysis",
    "retrieved": "2026-12-30"
+  },
+  {
+   "section": "privacy",
+   "title": "FTC, States Sue Roblox for Putting Children at Risk of Online Sexual Predation, Deceiving Users about Safety and Control Features and Violating Children’s Privacy",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPX2MyTEdCSFY2SkJOS1pILTBXVDAyNmxEMTV6TGlyMW9tZGFDYnlfNHdjb2EzZDhES2dfdlVqM2wtcTFGazkxZzcyTkk5OU5ybHgzc3JiMlFwRDZ3YndIWWJkVVlWd194dExOOEhUM2hqVkg4OFlHYWNpSDdmakNQQnJXMjZCVG1vek9BZmtiMHNiOXlhZVl2djJsVmVqalM0UnVtNFZUeVVydmJVWVdTeUtRT2JIWkx2ZjdEU3pNbURDOHE3M1llUTh1OFpjY19KVjJFM3kwV2czLW5Ha1F1NnJBZktQMXczV1dmdQ?oc=5",
+   "date": "2026-12-22T08:00:00Z",
+   "source": "FTC via Google News",
+   "feed": "ftc-index",
+   "indexed": true,
+   "retrieved": "2026-12-30",
+   "privacy": true
   },
   {
    "section": "congress",
@@ -616,9 +614,8 @@
    "source": "FTC via Google News",
    "feed": "ftc-index",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-30",
+   "privacy": true
   },
   {
    "section": "regs",
@@ -638,8 +635,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "sec",
@@ -649,8 +645,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "sec",
@@ -991,9 +986,8 @@
    "source": "FTC via Google News",
    "feed": "ftc-index",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-30",
+   "privacy": true
   },
   {
    "section": "congress",
@@ -1434,8 +1428,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "sec",
@@ -1495,8 +1488,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "sec",
@@ -1506,8 +1498,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "sec",
@@ -1517,8 +1508,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "sec",
@@ -1567,8 +1557,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "sec",
@@ -1578,8 +1567,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "privacy",
@@ -1710,8 +1698,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2026-12-30"
   },
   {
    "section": "privacy",
@@ -1801,9 +1788,8 @@
    "source": "HHS via Google News",
    "feed": "hhs-index",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-30",
+   "privacy": true
   },
   {
    "section": "regs",
@@ -1913,9 +1899,8 @@
    "source": "HHS via Google News",
    "feed": "hhs-index",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-30",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -1995,9 +1980,8 @@
    "source": "HHS via Google News",
    "feed": "hhs-index",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "privacy": true,
-   "cached": true
+   "retrieved": "2026-12-30",
+   "privacy": true
   },
   {
    "section": "privacy",
@@ -2022,16 +2006,16 @@
  ],
  "status": {
   "sec-press": "ok (25)",
-  "sec-lit": "error: HTTP 403 (kept 24)",
-  "sec-admin": "error: HTTP 403 (kept 24)",
+  "sec-lit": "error: HTTP 403 (kept 24) (indexed 16)",
+  "sec-admin": "error: HTTP 403 (kept 24) (indexed 8)",
   "sec-susp": "error: HTTP 403 (kept 2)",
   "sec-speech": "ok (25)",
   "sec-analysis": "ok (6)",
   "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
   "fr-ftc": "ok (12)",
-  "ftc-index": "error: HTTP 503 (kept 3)",
-  "hhs-index": "error: HTTP 503 (kept 3)",
+  "ftc-index": "ok (3)",
+  "hhs-index": "ok (3)",
   "fr-consent": "ok (9)",
   "fr-cyber": "ok (2)",
   "fr-health": "ok (3)",
@@ -2044,7 +2028,7 @@
   "dataprotection": "ok (10)",
   "gpo-enrolled": "ok (100)",
   "gpo-laws": "ok (99)",
-  "gpo-bills": "ok (4)",
+  "gpo-bills": "ok (3)",
   "scotusblog": "ok (25)"
  }
 }
