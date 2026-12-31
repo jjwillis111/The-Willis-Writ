@@ -1,6 +1,201 @@
 {
- "updated": "2026-12-31T12:26:08Z",
+ "updated": "2026-12-31T21:54:09Z",
  "items": [
+  {
+   "section": "congress",
+   "title": "H.R. 5441 (ENR) - An act making appropriations for the Department of Homeland Security for the fiscal year ending September 30, 2007, and for other purposes.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr5441enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:50:04Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 289 (ENR) - An act to designate the facility of the United States Postal Service located at 8200 South Vermont Avenue in Los Angeles, California, as the ``Sergeant First Class John Marshall Post Office Building''.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr289enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:50:03Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "S. 1326 (IS) - Notification of Risk to Personal Data Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109s1326is",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-31T21:50:03Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-31",
+   "privacy": true
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2419 (ENR) - An act making appropriations for energy and water development for the fiscal year ending September 30, 2006, and for other purposes.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr2419enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:50:02Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "S. 115 (IS) - Notification of Risk to Personal Data Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109s115is",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-31T21:50:02Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-31",
+   "privacy": true
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 4 (ENR) - Pension Protection Act of 2006",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr4enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:50:01Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 5122 (ENR) - John Warner National Defense Authorization Act for Fiscal Year 2007",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr5122enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:50:01Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2236 (IH) - Consumer Food Safety Act of 2005",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr2236ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-31T21:50:01Z",
+   "feed": "gpo-bills",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 1442 (ENR) - An act to complete the codification of title 46, United States Code, ``Shipping'', as positive law.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr1442enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:49:59Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 4297 (ENR) - Tax Increase Prevention and Reconciliation Act of 2005",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr4297enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:49:58Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.J. Res. 20 (ENR) - Providing for the appointment of Robert P. Kogod as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hjres20enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:49:58Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.J. Res. 82 (ENR) - Providing for the reappointment of Alan G. Spoon as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hjres82enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:49:58Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 584 (ENR) - Department of the Interior Volunteer Recruitment Act of 2005",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr584enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:49:57Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 3199 (ENR) - USA PATRIOT Improvement and Reauthorization Act of 2005",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr3199enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:49:55Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 4902 (ENR) - Byron Nelson Congressional Gold Medal Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-109hr4902enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T21:49:54Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "privacy",
+   "title": "AI Assisted Attacks Will Continue in 2027",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/ai-assisted-attacks-will-continue-in-2027/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-31T16:00:02Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-31",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "Before the First Keystroke: What Wiretap Litigation Means for 2027",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/before-the-first-keystroke-what-wiretap-litigation-means-for-2027/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-31T16:00:00Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-31",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "AI and PCI Compliance: What Businesses Should Review in 2027",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/ai-and-pci-compliance-what-businesses-should-review-in-2027/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-31T15:59:57Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-31",
+   "privacy": true
+  },
+  {
+   "section": "privacy",
+   "title": "Privacy Tip #522 - Google Gemini + Carbon Code Stolen by Hackers",
+   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/privacy-tip-522-google-gemini-carbon-code-stolen-by-hackers/",
+   "source": "Data Privacy + Cybersecurity Insider",
+   "date": "2026-12-31T15:59:56Z",
+   "feed": "privacy-insider",
+   "retrieved": "2026-12-31",
+   "privacy": true
+  },
+  {
+   "section": "scotus",
+   "title": "The Supreme Court wraps up 2026",
+   "url": "https://www.scotusblog.com/2026/12/the-supreme-court-wraps-up-2026/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-31T14:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2026-12-31"
+  },
+  {
+   "section": "sec",
+   "title": "What We’re Watching in 2027",
+   "url": "https://securitiesdocket.com/what-were-watching-in-2027/",
+   "source": "Securities Docket",
+   "date": "2026-12-31T12:00:00Z",
+   "feed": "sec-analysis",
+   "retrieved": "2026-12-31"
+  },
   {
    "section": "congress",
    "title": "S. 6041 (IS) - Banning Surveillance Advertising Act of 2026",
@@ -286,24 +481,6 @@
    "privacy": true
   },
   {
-   "section": "scotus",
-   "title": "A history of the Supreme Court’s surprisingly controversial Christmas party",
-   "url": "https://www.scotusblog.com/2026/12/a-history-of-the-supreme-courts-surprisingly-controversial-christmas-party/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-24T14:30:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 8945 (ENR) - An Act To designate the facility of the United States Postal Service located at 86-014 Farrington Highway in Wai'anae, Hawai'i, as the \"U.S. Representative Colleen Hanabusa Post Office Building\".",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr8945enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T14:21:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
    "section": "privacy",
    "title": "CalPrivacy Publishes Risk Assessment Compliance Checklist",
    "url": "https://www.insideprivacy.com/ccpa/calprivacy-publishes-risk-assessment-compliance-checklist/",
@@ -354,116 +531,6 @@
    "privacy": true
   },
   {
-   "section": "privacy",
-   "title": "Aerospace, National Research + Defense Firms Targeted by AI Assisted Attackers",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/aerospace-national-research-defense-firms-targeted-by-ai-assisted-attackers/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-24T14:03:16Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Privacy Tip #521 - Security Incident Downs EHR Vendor",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/privacy-tip-521-security-incident-downs-ehr-vendor/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-24T14:03:15Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
-   "privacy": true
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 11424 (ENR) - Sam Graves Water Resources Development Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11424enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:22:02Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2071 (ENR) - Save Our Shrimpers Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2071enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:21:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 1964 (ENR) - Las Cruces Bataan Memorial Clinic Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr1964enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:21:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 255 (ENR) - An Act To name the Department of Veterans Affairs community-based outpatient clinic in Lubbock, Texas, as the \"Lieutenant General Bernie Mittemeyer VA Clinic\".",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr255enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:20:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2290 (ENR) - World War II Women's Memorial Location Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2290enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:20:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 3307 (ENR) - Eastern Mediterranean Gateway Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr3307enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:20:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2317 (ENR) - Northern Nevada Economic Development and Conservation Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2317enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:20:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 1628 (ENR) - 761st Tank Battalion Congressional Gold Medal Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr1628enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:20:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2159 (ENR) - Count the Crimes to Cut Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2159enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:20:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2488 (ENR) - An Act To designate the facility of the United States Postal Service located at 3817 Marysville Boulevard in Sacramento, California, as the \"Grantland Johnson Post Office\".",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2488enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:20:00Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
    "section": "congress",
    "title": "H.R. 11575 (IH) - Guaranteeing Universal Access to Cybersecurity Act",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr11575ih",
@@ -471,15 +538,6 @@
    "date": "2026-12-24T07:20:00Z",
    "feed": "gpo-bills",
    "retrieved": "2026-12-30"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 6963 (ENR) - An Act To designate the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the \"Rodney C. Hamilton Sr. VA Clinic\".",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr6963enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-24T07:18:07Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
   },
   {
    "section": "privacy",
@@ -839,26 +897,6 @@
    "privacy": true
   },
   {
-   "section": "privacy",
-   "title": "Threat Actors Wreaking Havoc on Organizations with ARTEX",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/threat-actors-wreaking-havoc-on-organizations-with-artex/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-17T17:34:24Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
-   "privacy": true
-  },
-  {
-   "section": "privacy",
-   "title": "Late Packages and Missing Stars: The FTC’s Complaint Against SHEIN",
-   "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/late-packages-and-missing-stars-the-ftcs-complaint-against-shein/",
-   "source": "Data Privacy + Cybersecurity Insider",
-   "date": "2026-12-17T17:34:22Z",
-   "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
-   "privacy": true
-  },
-  {
    "section": "sec",
    "title": "Michael Senzaki",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB4a2s0dmdibFR4SVdnRTV4ZllISFdtSnlialhtTVA5VXhXSVkwaFhCejZXRjVFdEh0aFdubF8ydmViMkxYUU5QWWVFUWxka24tY1plVkxxWFI1WjIyTVJEaVp5RnlGSWkzaDBkdFJTSEszLXBlbGdIaWxWTQ?oc=5",
@@ -926,15 +964,6 @@
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr5584rfs",
    "source": "GovInfo · Bill or resolution",
    "date": "2026-12-17T05:53:01Z",
-   "feed": "gpo-bills",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "S. Res. 995 (IS) - Expressing the sense of the Senate that the taxpayers of the United States must not be responsible for the bailout of artificial intelligence companies, their executives, or their investors, and that Congress must address the warning signs of systemic financial risk.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119sres995is",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-17T05:49:00Z",
    "feed": "gpo-bills",
    "retrieved": "2026-12-19"
   },
@@ -1046,24 +1075,6 @@
    "indexed": true,
    "retrieved": "2026-12-31",
    "privacy": true
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 11312 (IH) - Clear Liability for Artificial Intelligence Misconduct Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11312ih",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-16T06:00:06Z",
-   "feed": "gpo-bills",
-   "retrieved": "2026-12-18"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 11305 (IH) - Artificial Intelligence Security and Threat Information Sharing Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11305ih",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-16T06:00:06Z",
-   "feed": "gpo-bills",
-   "retrieved": "2026-12-18"
   },
   {
    "section": "sec",
@@ -1268,15 +1279,6 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-14T15:26:48Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "sec",
-   "title": "SEC Proposes Changes to Short Position, Securities Loan Reporting",
-   "url": "https://securitiesdocket.com/sec-proposes-changes-to-short-position-securities-loan-reporting/",
-   "source": "Securities Docket",
-   "date": "2026-12-14T12:00:00Z",
-   "feed": "sec-analysis",
    "retrieved": "2026-12-31"
   },
   {
@@ -2067,7 +2069,7 @@
   "dataprotection": "ok (10)",
   "gpo-enrolled": "ok (100)",
   "gpo-laws": "ok (99)",
-  "gpo-bills": "ok (4)",
+  "gpo-bills": "ok (3)",
   "scotusblog": "ok (25)"
  }
 }
