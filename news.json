@@ -1,23 +1,275 @@
 {
- "updated": "2026-12-31T21:54:09Z",
+ "updated": "2027-01-01T02:48:12Z",
  "items": [
   {
    "section": "congress",
-   "title": "H.R. 5441 (ENR) - An act making appropriations for the Department of Homeland Security for the fiscal year ending September 30, 2007, and for other purposes.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr5441enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:50:04Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
+   "title": "Public Law 118 - 31 - National Defense Authorization Act for Fiscal Year 2024",
+   "url": "https://www.govinfo.gov/app/details/PLAW-118publ31",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:09Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
   },
   {
    "section": "congress",
-   "title": "H.R. 289 (ENR) - An act to designate the facility of the United States Postal Service located at 8200 South Vermont Avenue in Los Angeles, California, as the ``Sergeant First Class John Marshall Post Office Building''.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr289enr",
+   "title": "Public Law 117 - 90 - Ending Forced Arbitration of Sexual Assault and Sexual Harassment Act of 2021",
+   "url": "https://www.govinfo.gov/app/details/PLAW-117publ90",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:08Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 118 - 200 - An act to designate the community-based outpatient clinic of the Department of Veterans Affairs in Lynchburg, Virginia, as the \"Private First Class Desmond T. Doss VA Clinic\".",
+   "url": "https://www.govinfo.gov/app/details/PLAW-118publ200",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:08Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 118 - 28 - Joint resolution providing for the reappointment of Michael Govan as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "url": "https://www.govinfo.gov/app/details/PLAW-118publ28",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:08Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 118 - 50 - An act making emergency supplemental appropriations for the fiscal year ending September 30, 2024, and for other purposes.",
+   "url": "https://www.govinfo.gov/app/details/PLAW-118publ50",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:08Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 118 - 47 - Further Consolidated Appropriations Act, 2024",
+   "url": "https://www.govinfo.gov/app/details/PLAW-118publ47",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:08Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 118 - 159 - Servicemember Quality of Life Improvement and National Defense Authorization Act for Fiscal Year 2025",
+   "url": "https://www.govinfo.gov/app/details/PLAW-118publ159",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:08Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 116 - 25 - Taxpayer First Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-116publ25",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:06Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 116 - 209 - Negro Leagues Baseball Centennial Commemorative Coin Act",
+   "url": "https://www.govinfo.gov/app/details/PLAW-116publ209",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:06Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 116 - 93 - Consolidated Appropriations Act, 2020",
+   "url": "https://www.govinfo.gov/app/details/PLAW-116publ93",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:06Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 116 - 315 - Johnny Isakson and David P. Roe, M.D. Veterans Health Care and Benefits Improvement Act of 2020",
+   "url": "https://www.govinfo.gov/app/details/PLAW-116publ315",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:06Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "Public Law 116 - 8 - Pesticide Registration Improvement Extension Act of 2018",
+   "url": "https://www.govinfo.gov/app/details/PLAW-116publ8",
+   "source": "GovInfo · Public law",
+   "date": "2026-12-31T23:29:06Z",
+   "feed": "gpo-laws",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "S.J. Res. 8 (ENR) - Providing for the reappointment of Patricia Q. Stonesifer as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-110sjres8enr",
    "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:50:03Z",
+   "date": "2026-12-31T23:26:13Z",
    "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "S. 3001 (ENR) - Duncan Hunter National Defense Authorization Act for Fiscal Year 2009",
+   "url": "https://www.govinfo.gov/app/details/BILLS-110s3001enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:26:13Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 775 (ENR) - Y2K Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-106hr775enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:26:12Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "S. 1881 (ENR) - Medical Devices Technical Corrections Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-108s1881enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:26:12Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2 (ENR) - National Voter Registration Act of 1993",
+   "url": "https://www.govinfo.gov/app/details/BILLS-103hr2enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:26:11Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "S.J. Res. 144 (ENR) - Providing for the appointment of Manuel Luis Ibanez as a citizen regent of the",
+   "url": "https://www.govinfo.gov/app/details/BILLS-103sjres144enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:26:11Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 3448 (ENR) - Small Business Job Protection Act of 1996",
+   "url": "https://www.govinfo.gov/app/details/BILLS-104hr3448enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:26:11Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 4550 (IH) - Consumer Choice Health Security Act of 1994",
+   "url": "https://www.govinfo.gov/app/details/BILLS-103hr4550ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-31T23:26:11Z",
+   "feed": "gpo-bills",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2972 (RH) - Securities and Exchange Commission Authorization Act of 1996",
+   "url": "https://www.govinfo.gov/app/details/BILLS-104hr2972rh",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-31T23:26:11Z",
+   "feed": "gpo-bills",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 3005 (EAS) - Securities Investment Promotion Act of 1996",
+   "url": "https://www.govinfo.gov/app/details/BILLS-104hr3005eas",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-31T23:26:11Z",
+   "feed": "gpo-bills",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 1062 (RH) - Financial Services Competitiveness Act of 1995",
+   "url": "https://www.govinfo.gov/app/details/BILLS-104hr1062rh",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-31T23:26:11Z",
+   "feed": "gpo-bills",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 1915 (IH) - To amend the Immigration and Nationality Act to improve deterrence of illegal immigration to the United States by increasing border patrol and investigative personnel, by increasing penalties for alien smuggling and for document fraud, by reforming exclusion and deportation law and procedures, by improving the verification system for eligibility for employment, and through other measures, to reform the legal immigration system and facilitate legal entries into the United States, and for other purposes.",
+   "url": "https://www.govinfo.gov/app/details/BILLS-104hr1915ih",
+   "source": "GovInfo · Bill or resolution",
+   "date": "2026-12-31T23:26:11Z",
+   "feed": "gpo-bills",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 2243 (ENR) - Federal Trade Commission Act Amendments of 1994",
+   "url": "https://www.govinfo.gov/app/details/BILLS-103hr2243enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:26:10Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "S. 2682 (ENR) - Captain Paul W. 'Bud' Bucha VA Medical Center Act of 2025",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s2682enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:25:17Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 9237 (ENR) - Major Richard Star Take Care of America’s Veterans Act",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr9237enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:25:12Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "H.R. 8730 (ENR) - Connected Vehicle Security Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119hr8730enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:25:10Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "congress",
+   "title": "S. 4668 (ENR) - Protect College Sports Act of 2026",
+   "url": "https://www.govinfo.gov/app/details/BILLS-119s4668enr",
+   "source": "GovInfo · Enrolled bill",
+   "date": "2026-12-31T23:25:09Z",
+   "feed": "gpo-enrolled",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "section": "scotus",
+   "title": "Chief justice’s year-end report cautions against “intemperate criticism” of the judiciary",
+   "url": "https://www.scotusblog.com/2026/12/chief-justices-year-end-report-warns-against-intemperate-criticism-of-the-judiciary/",
+   "source": "SCOTUSblog",
+   "date": "2026-12-31T23:00:00Z",
+   "feed": "scotusblog",
+   "retrieved": "2027-01-01"
   },
   {
    "section": "congress",
@@ -31,15 +283,6 @@
   },
   {
    "section": "congress",
-   "title": "H.R. 2419 (ENR) - An act making appropriations for energy and water development for the fiscal year ending September 30, 2006, and for other purposes.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr2419enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:50:02Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
    "title": "S. 115 (IS) - Notification of Risk to Personal Data Act",
    "url": "https://www.govinfo.gov/app/details/BILLS-109s115is",
    "source": "GovInfo · Bill or resolution",
@@ -47,24 +290,6 @@
    "feed": "gpo-bills",
    "retrieved": "2026-12-31",
    "privacy": true
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 4 (ENR) - Pension Protection Act of 2006",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr4enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:50:01Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 5122 (ENR) - John Warner National Defense Authorization Act for Fiscal Year 2007",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr5122enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:50:01Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
   },
   {
    "section": "congress",
@@ -76,76 +301,13 @@
    "retrieved": "2026-12-31"
   },
   {
-   "section": "congress",
-   "title": "H.R. 1442 (ENR) - An act to complete the codification of title 46, United States Code, ``Shipping'', as positive law.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr1442enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:49:59Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 4297 (ENR) - Tax Increase Prevention and Reconciliation Act of 2005",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr4297enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:49:58Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.J. Res. 20 (ENR) - Providing for the appointment of Robert P. Kogod as a citizen regent of the Board of Regents of the Smithsonian Institution.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hjres20enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:49:58Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.J. Res. 82 (ENR) - Providing for the reappointment of Alan G. Spoon as a citizen regent of the Board of Regents of the Smithsonian Institution.",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hjres82enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:49:58Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 584 (ENR) - Department of the Interior Volunteer Recruitment Act of 2005",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr584enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:49:57Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 3199 (ENR) - USA PATRIOT Improvement and Reauthorization Act of 2005",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr3199enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:49:55Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 4902 (ENR) - Byron Nelson Congressional Gold Medal Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-109hr4902enr",
-   "source": "GovInfo · Enrolled bill",
-   "date": "2026-12-31T21:49:54Z",
-   "feed": "gpo-enrolled",
-   "retrieved": "2026-12-31"
-  },
-  {
    "section": "privacy",
    "title": "AI Assisted Attacks Will Continue in 2027",
    "url": "https://www.dataprivacyandsecurityinsider.com/2026/12/ai-assisted-attacks-will-continue-in-2027/",
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-31T16:00:02Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -155,7 +317,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-31T16:00:00Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -165,7 +327,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-31T15:59:57Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -175,7 +337,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-31T15:59:56Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -185,7 +347,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-31T14:00:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -194,7 +356,7 @@
    "source": "Securities Docket",
    "date": "2026-12-31T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "congress",
@@ -225,114 +387,6 @@
    "retrieved": "2026-12-31"
   },
   {
-   "section": "congress",
-   "title": "Public Law 119 - 103 - Continuing Appropriations and Extensions Act, 2027",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ103",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:05Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 151 - Pit River Land Transfer Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ151",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:03Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 131 - Enhancing Detection of Human Trafficking Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ131",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:03Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 150 - Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ150",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:03Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 144 - Claiming Age Clarity Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ144",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:03Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 101 - 21st Century ROAD to Housing Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ101",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:03Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 60 - National Defense Authorization Act for Fiscal Year 2026",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ60",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:03Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 74 - Commerce, Justice, Science; Energy and Water Development; and Interior and Environment Appropriations Act, 2026",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ74",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:02Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 21 - An act to provide for reconciliation pursuant to title II of H. Con. Res. 14.",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ21",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:02Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 37 - Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ37",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:02Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 75 - Consolidated Appropriations Act, 2026",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ75",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:02Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "Public Law 119 - 26 - Halt All Lethal Trafficking of Fentanyl Act\" or the \"HALT Fentanyl Act",
-   "url": "https://www.govinfo.gov/app/details/PLAW-119publ26",
-   "source": "GovInfo · Public law",
-   "date": "2026-12-31T04:59:01Z",
-   "feed": "gpo-laws",
-   "retrieved": "2026-12-31"
-  },
-  {
    "section": "regs",
    "title": "MiMedx and Sanara; Analysis of Proposed Agreement Containing Consent Orders To Aid Public Comment",
    "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26586/mimedx-and-sanara-analysis-of-proposed-agreement-containing-consent-orders-to-aid-public-comment",
@@ -340,7 +394,7 @@
    "date": "2026-12-31",
    "feed": "fr-consent",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -350,7 +404,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "congress",
@@ -368,7 +422,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-30T15:00:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "scotus",
@@ -377,7 +431,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-30T14:30:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "scotus",
@@ -386,7 +440,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-30T14:00:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "scotus",
@@ -395,7 +449,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-29T15:00:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "scotus",
@@ -404,7 +458,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-29T14:30:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "scotus",
@@ -413,7 +467,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-29T14:00:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "scotus",
@@ -422,7 +476,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-28T19:14:02Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "scotus",
@@ -431,7 +485,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-28T17:58:52Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "scotus",
@@ -440,7 +494,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-28T15:00:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "scotus",
@@ -449,16 +503,7 @@
    "source": "SCOTUSblog",
    "date": "2026-12-28T14:30:00Z",
    "feed": "scotusblog",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "scotus",
-   "title": "Top Democrats talk Supreme Court reform",
-   "url": "https://www.scotusblog.com/2026/12/top-democrats-talk-supreme-court-reform/",
-   "source": "SCOTUSblog",
-   "date": "2026-12-28T14:00:00Z",
-   "feed": "scotusblog",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "congress",
@@ -487,7 +532,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-24T14:04:42Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -497,7 +542,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:25Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -507,7 +552,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:22Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -517,7 +562,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:20Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -527,7 +572,7 @@
    "source": "Data Privacy + Cybersecurity Insider",
    "date": "2026-12-24T14:03:18Z",
    "feed": "privacy-insider",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -546,7 +591,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-23T20:17:18Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -612,7 +657,7 @@
    "date": "2026-12-23",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -643,7 +688,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-22T18:59:00Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -653,7 +698,7 @@
    "source": "Securities Docket",
    "date": "2026-12-22T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -663,7 +708,7 @@
    "source": "FTC via Google News",
    "feed": "ftc-index",
    "indexed": true,
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -704,25 +749,6 @@
    "retrieved": "2026-12-23"
   },
   {
-   "section": "congress",
-   "title": "H.R. 11554 (IH) - Artificial Intelligence Data Center Energy and Water Transparency Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr11554ih",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-22T07:11:00Z",
-   "feed": "gpo-bills",
-   "retrieved": "2026-12-23"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 1919 (RFS) - Anti-CBDC Surveillance State Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr1919rfs",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-22T07:10:00Z",
-   "feed": "gpo-bills",
-   "retrieved": "2026-12-23",
-   "privacy": true
-  },
-  {
    "section": "privacy",
    "title": "FTC Warns Four Companies About Compliance with Children’s Privacy Law",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQW90Nm9JVXpnUTh5YjBzbEN2aVpWdFUzTXFNZ0NCQzk0OEZGVE5MRFhrUWxaamZmS3hFRndVRnllRWVMS0JCMUJWSjNZXzRXVWxDajlSd0NlLS13c2t1VVVnemVrY0lKenVqY3hJcEluekh3eVI4bEhMckFqTGl4UTFmM29CQkJPd3JUVG9wS3o4WUVSRzBWZTAxS3gwMURSV1ZsT25wUUZKaWtDa3kwd2JaLXJ5OF84ZWJFMU8zMUE?oc=5",
@@ -730,7 +756,7 @@
    "source": "FTC via Google News",
    "feed": "ftc-index",
    "indexed": true,
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -741,7 +767,7 @@
    "date": "2026-12-22",
    "feed": "fr-cyber",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -751,7 +777,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -761,7 +787,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -770,7 +796,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-21T16:52:41Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -779,7 +805,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-21T14:22:03Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -789,7 +815,7 @@
    "source": "Securities Docket",
    "date": "2026-12-21T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -799,7 +825,7 @@
    "date": "2026-12-21",
    "feed": "fr-ftc-notices",
    "privacy": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -808,16 +834,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-20T13:30:00Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "S. 5910 (IS) - Preventing Elected Leaders from Owning Securities and Investments (PELOSI) Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119s5910is",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-19T06:43:08Z",
-   "feed": "gpo-bills",
-   "retrieved": "2026-12-21"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -826,7 +843,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-18T21:44:35Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -835,7 +852,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-18T21:31:54Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -844,7 +861,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-18T21:12:39Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -875,7 +892,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-18T13:50:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -884,7 +901,7 @@
    "source": "Securities Docket",
    "date": "2026-12-18T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -893,7 +910,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-17T18:30:01Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -947,25 +964,7 @@
    "source": "Securities Docket",
    "date": "2026-12-17T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-31"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 2385 (RFS) - Creating Resources for Every American To Experiment with Artificial Intelligence Act of 2026",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr2385rfs",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-17T05:54:00Z",
-   "feed": "gpo-bills",
-   "retrieved": "2026-12-19"
-  },
-  {
-   "section": "congress",
-   "title": "H.R. 5584 (RFS) - Literacy in Future Technologies Artificial Intelligence Act",
-   "url": "https://www.govinfo.gov/app/details/BILLS-119hr5584rfs",
-   "source": "GovInfo · Bill or resolution",
-   "date": "2026-12-17T05:53:01Z",
-   "feed": "gpo-bills",
-   "retrieved": "2026-12-19"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -985,7 +984,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-17T01:43:08Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -996,7 +995,7 @@
    "date": "2026-12-17",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1006,7 +1005,7 @@
    "date": "2026-12-17",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1016,7 +1015,7 @@
    "date": "2026-12-17",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1045,7 +1044,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-16T20:53:42Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1054,7 +1053,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-16T14:30:24Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1063,7 +1062,7 @@
    "source": "Securities Docket",
    "date": "2026-12-16T12:00:00Z",
    "feed": "sec-analysis",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -1073,7 +1072,7 @@
    "source": "FTC via Google News",
    "feed": "ftc-index",
    "indexed": true,
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1104,7 +1103,7 @@
    "date": "2026-12-16",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1114,7 +1113,7 @@
    "date": "2026-12-16",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1124,7 +1123,7 @@
    "date": "2026-12-16",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1134,7 +1133,7 @@
    "date": "2026-12-16",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1143,7 +1142,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-15T18:00:14Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -1152,7 +1151,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-15T16:35:41Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1162,7 +1161,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-15T16:28:14Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1172,7 +1171,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-15T08:06:00Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1252,7 +1251,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-14T16:45:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1261,7 +1260,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-14T15:28:17Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1270,7 +1269,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-14T15:27:19Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1279,7 +1278,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-14T15:26:48Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1319,7 +1318,7 @@
    "date": "2026-12-14",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1328,7 +1327,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-11T21:00:27Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1337,7 +1336,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T19:00:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1346,7 +1345,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-11T17:45:00Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1355,7 +1354,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T17:39:07Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1364,7 +1363,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T16:18:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1373,7 +1372,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-11T15:20:46Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1392,7 +1391,7 @@
    "source": "Inside Privacy (Covington)",
    "date": "2026-12-10T22:12:08Z",
    "feed": "insideprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1402,7 +1401,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-10T21:11:48Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1421,7 +1420,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-10T17:00:55Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1431,7 +1430,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-10T15:29:48Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1440,7 +1439,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-10T14:57:00Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1449,7 +1448,7 @@
    "source": "SEC Speeches and Statements",
    "date": "2026-12-10T14:09:36Z",
    "feed": "sec-speech",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1479,7 +1478,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1509,7 +1508,7 @@
    "date": "2026-12-09",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1528,7 +1527,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-08T17:27:44Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1539,7 +1538,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1549,7 +1548,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1559,7 +1558,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1569,7 +1568,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1579,7 +1578,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1588,7 +1587,7 @@
    "source": "SEC Press Releases",
    "date": "2026-12-08T14:06:33Z",
    "feed": "sec-press",
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1598,7 +1597,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1608,7 +1607,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -1617,7 +1616,7 @@
    "source": "Data Protection Report",
    "date": "2026-12-08T06:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1657,7 +1656,7 @@
    "source": "Data Protection Report",
    "date": "2026-12-07T06:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1688,7 +1687,7 @@
    "source": "CalPrivacy",
    "date": "2026-12-04T18:21:05Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1719,7 +1718,7 @@
    "date": "2026-12-04",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -1728,7 +1727,7 @@
    "source": "Data Protection Report",
    "date": "2026-12-03T17:55:45Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1739,7 +1738,7 @@
    "source": "SEC Administrative Proceeding via Google News",
    "feed": "sec-admin",
    "indexed": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -1748,7 +1747,7 @@
    "source": "CalPrivacy",
    "date": "2026-11-24T15:00:56Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1759,7 +1758,7 @@
    "date": "2026-11-24",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1769,7 +1768,7 @@
    "date": "2026-11-23",
    "feed": "fr-cyber",
    "privacy": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1779,7 +1778,7 @@
    "date": "2026-11-20",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -1788,7 +1787,7 @@
    "source": "CalPrivacy",
    "date": "2026-11-19T15:00:06Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1799,7 +1798,7 @@
    "date": "2026-11-19",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -1809,7 +1808,7 @@
    "date": "2026-11-19",
    "feed": "fr-health",
    "privacy": true,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -1818,7 +1817,7 @@
    "source": "CalPrivacy",
    "date": "2026-11-17T08:01:22Z",
    "feed": "calprivacy",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1829,7 +1828,7 @@
    "source": "HHS via Google News",
    "feed": "hhs-index",
    "indexed": true,
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1840,7 +1839,7 @@
    "date": "2026-11-06",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1850,7 +1849,7 @@
    "date": "2026-11-05",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1860,7 +1859,7 @@
    "date": "2026-10-23",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1870,7 +1869,7 @@
    "date": "2026-10-23",
    "feed": "fr-consent",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1880,7 +1879,7 @@
    "date": "2026-10-21",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -1889,7 +1888,7 @@
    "source": "Data Protection Report",
    "date": "2026-10-20T05:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1900,7 +1899,7 @@
    "date": "2026-10-20",
    "feed": "fr-sec",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
@@ -1919,7 +1918,7 @@
    "source": "Data Protection Report",
    "date": "2026-10-10T13:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1929,7 +1928,7 @@
    "source": "Data Protection Report",
    "date": "2026-10-09T14:19:54Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1940,7 +1939,7 @@
    "source": "HHS via Google News",
    "feed": "hhs-index",
    "indexed": true,
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1950,7 +1949,7 @@
    "source": "Data Protection Report",
    "date": "2026-10-06T05:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -1961,7 +1960,7 @@
    "date": "2026-10-01",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1971,7 +1970,7 @@
    "date": "2026-09-30",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1981,7 +1980,7 @@
    "date": "2026-09-24",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -1991,7 +1990,7 @@
    "date": "2026-09-24",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -2001,7 +2000,7 @@
    "date": "2026-09-22",
    "feed": "fr-consent",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "regs",
@@ -2011,7 +2010,7 @@
    "date": "2026-09-18",
    "feed": "fr-consent",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   },
   {
    "section": "privacy",
@@ -2021,7 +2020,7 @@
    "source": "HHS via Google News",
    "feed": "hhs-index",
    "indexed": true,
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -2031,7 +2030,7 @@
    "source": "Data Protection Report",
    "date": "2026-09-15T05:00:00Z",
    "feed": "dataprotection",
-   "retrieved": "2026-12-31",
+   "retrieved": "2027-01-01",
    "privacy": true
   },
   {
@@ -2042,7 +2041,7 @@
    "date": "2026-09-15",
    "feed": "fr-ftc",
    "privacy": false,
-   "retrieved": "2026-12-31"
+   "retrieved": "2027-01-01"
   }
  ],
  "status": {
@@ -2068,8 +2067,8 @@
   "insideprivacy": "ok (10)",
   "dataprotection": "ok (10)",
   "gpo-enrolled": "ok (100)",
-  "gpo-laws": "ok (99)",
-  "gpo-bills": "ok (3)",
+  "gpo-laws": "ok (100)",
+  "gpo-bills": "ok (5)",
   "scotusblog": "ok (25)"
  }
 }
