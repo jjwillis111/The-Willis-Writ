@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:54:01Z",
+ "updated": "2027-01-01T22:18:59Z",
  "items": [
   {
    "section": "congress",
@@ -871,8 +871,7 @@
    "source": "SEC Litigation Release via Google News",
    "feed": "sec-lit",
    "indexed": true,
-   "retrieved": "2026-12-29",
-   "cached": true
+   "retrieved": "2027-01-01"
   },
   {
    "section": "sec",
