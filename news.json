@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T02:48:12Z",
+ "updated": "2027-01-01T12:54:01Z",
  "items": [
   {
    "section": "congress",
@@ -2032,16 +2032,6 @@
    "feed": "dataprotection",
    "retrieved": "2027-01-01",
    "privacy": true
-  },
-  {
-   "section": "regs",
-   "title": "Petition for Rulemaking of Robert Michael Vanleeuwen",
-   "url": "https://www.federalregister.gov/documents/2026/09/15/2026-18854/petition-for-rulemaking-of-robert-michael-vanleeuwen",
-   "source": "Federal Register · Proposed Rule",
-   "date": "2026-09-15",
-   "feed": "fr-ftc",
-   "privacy": false,
-   "retrieved": "2027-01-01"
   }
  ],
  "status": {
@@ -2053,7 +2043,7 @@
   "sec-analysis": "ok (6)",
   "privacy-insider": "ok (15)",
   "fr-sec": "ok (12)",
-  "fr-ftc": "ok (12)",
+  "fr-ftc": "ok (11)",
   "ftc-index": "ok (3)",
   "hhs-index": "ok (3)",
   "fr-consent": "ok (9)",
