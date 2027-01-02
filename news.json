@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T02:44:00Z",
+ "updated": "2027-01-02T11:34:20Z",
  "items": [
   {
    "section": "congress",
@@ -712,6 +712,17 @@
    "privacy": true
   },
   {
+   "section": "privacy",
+   "title": "FTC Warns Four Companies About Compliance with Children’s Privacy Law",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQW90Nm9JVXpnUTh5YjBzbEN2aVpWdFUzTXFNZ0NCQzk0OEZGVE5MRFhrUWxaamZmS3hFRndVRnllRWVMS0JCMUJWSjNZXzRXVWxDajlSd0NlLS13c2t1VVVnemVrY0lKenVqY3hJcEluekh3eVI4bEhMckFqTGl4UTFmM29CQkJPd3JUVG9wS3o4WUVSRzBWZTAxS3gwMURSV1ZsT25wUUZKaWtDa3kwd2JaLXJ5OF84ZWJFMU8zMUE?oc=5",
+   "date": "2026-12-22T08:00:00Z",
+   "source": "FTC via Google News",
+   "feed": "ftc-index",
+   "indexed": true,
+   "retrieved": "2027-01-02",
+   "privacy": true
+  },
+  {
    "section": "congress",
    "title": "H.R. 11443 (IH) - Task Force to End Financial Abuse Act",
    "url": "https://www.govinfo.gov/app/details/BILLS-119hr11443ih",
@@ -747,17 +758,6 @@
    "date": "2026-12-22T07:11:00Z",
    "feed": "gpo-bills",
    "retrieved": "2026-12-23"
-  },
-  {
-   "section": "privacy",
-   "title": "FTC Warns Four Companies About Compliance with Children’s Privacy Law",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQW90Nm9JVXpnUTh5YjBzbEN2aVpWdFUzTXFNZ0NCQzk0OEZGVE5MRFhrUWxaamZmS3hFRndVRnllRWVMS0JCMUJWSjNZXzRXVWxDajlSd0NlLS13c2t1VVVnemVrY0lKenVqY3hJcEluekh3eVI4bEhMckFqTGl4UTFmM29CQkJPd3JUVG9wS3o4WUVSRzBWZTAxS3gwMURSV1ZsT25wUUZKaWtDa3kwd2JaLXJ5OF84ZWJFMU8zMUE?oc=5",
-   "date": "2026-12-22T01:48:56Z",
-   "source": "FTC via Google News",
-   "feed": "ftc-index",
-   "indexed": true,
-   "retrieved": "2027-01-02",
-   "privacy": true
   },
   {
    "section": "regs",
